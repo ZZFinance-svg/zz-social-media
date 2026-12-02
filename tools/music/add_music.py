@@ -99,7 +99,7 @@ def synth(duration, seed):
         buf[i] *= g
         buf[n - 1 - i] *= g
     peak = max(1e-9, max(abs(x) for x in buf))
-    gain = 0.5 / peak  # about -6 dBFS peak
+    gain = 0.125 / peak  # about -18 dBFS peak (quiet background)
     return [x * gain for x in buf]
 
 
