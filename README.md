@@ -11,12 +11,17 @@ reels/
   YYYY-MM-DD-topic/     one folder per reel
     caption.md
     src/                Remotion project (if built with code)
-    out/                rendered MP4 files
+    out/                rendered MP4 files (not committed)
+media/
+  YYYY-MM-DD-topic/     final files published via Buffer (committed, linked as raw URL)
+tools/music/
+  add_music.py          generates background music and muxes it into an MP4
 ```
 
 ## Video format
 
-- Animated MP4, no audio (music is added on Instagram), 1080x1920, 30 fps
+- Animated MP4 with embedded background music, 1080x1920, 30 fps
+- Music: `python tools/music/add_music.py in.mp4 out.mp4 --seed N` (needs ffmpeg; use a different seed per video)
 - Instagram version ~32 s (TikTok ~22 s, YouTube ~48 s when needed)
 - Brand colors: dark blue `#113057`, gold `#EEAD2C`
 - Contact block: +994 55 260 06 88, @muhasib_zahir_bagirov
