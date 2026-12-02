@@ -7,3 +7,5 @@ Thumbs.db
 out/
 *.mp4
 *.jpg
+!media/**/*.mp4
+!media/**/*.jpg
