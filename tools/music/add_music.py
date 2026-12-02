@@ -78,7 +78,7 @@ def synth(duration, seed):
         notes = chord_notes(key, prog[idx % len(prog)])
         # Soft pad: whole bar, slow attack.
         for m in notes:
-            add_tone(t, bar, freq(m + 12), 0.05, 0.4, 0.6, [(1, 1.0), (2, 0.15)])
+            add_tone(t, bar, freq(m + 12), 0.06, 0.4, 0.6, [(1, 1.0), (2, 0.15)])
         # Bass: root, half notes.
         for k in range(2):
             add_tone(t + k * beat * 2, beat * 2, freq(notes[0] - 12), 0.10, 0.02, 0.3,
@@ -86,9 +86,9 @@ def synth(duration, seed):
         # Arpeggio: eighth notes, plucky decay.
         arp = notes + [notes[0] + 12]
         for k in range(8):
-            m = arp[arp_pattern[k % 4]] + 24
-            add_tone(t + k * beat / 2, beat / 2, freq(m), 0.04, 0.005, beat / 2 * 0.9,
-                     [(1, 1.0), (3, 0.08)])
+            m = arp[arp_pattern[k % 4]] + 12
+            add_tone(t + k * beat / 2, beat / 2, freq(m), 0.03, 0.02, beat / 2 * 0.9,
+                     [(1, 1.0)])
         t += bar
         idx += 1
 
@@ -129,6 +129,7 @@ def main():
         subprocess.check_call([
             "ffmpeg", "-y", "-v", "error", "-i", args.input, "-i", wav,
             "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
+            "-af", "lowpass=f=3000",
             "-c:a", "aac", "-b:a", "128k", "-shortest",
             "-movflags", "+faststart", args.output,
         ])
