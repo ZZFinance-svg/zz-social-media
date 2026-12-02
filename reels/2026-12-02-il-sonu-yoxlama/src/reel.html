@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<!-- Z And Z Finance reel: year-end accounting checklist.
+     Frame-driven animation: render.js calls window.setFrame(n) for n = 0..TOTAL-1
+     and screenshots each frame. 1080x1920, 30 fps, no audio. -->
+<style>
+  :root { --blue:#113057; --gold:#EEAD2C; --white:#ffffff; --soft:#c9d4e3; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--blue);
+    font-family:'Montserrat', 'Inter', sans-serif; color:var(--white); }
+  .stage { position:absolute; inset:0; }
+  .scene { position:absolute; inset:0; padding:230px 90px 300px; display:flex; flex-direction:column;
+    justify-content:center; opacity:0; }
+  .brand { position:absolute; top:120px; left:90px; right:90px; display:flex; justify-content:space-between;
+    font-weight:700; font-size:34px; letter-spacing:2px; color:var(--gold); }
+  .brand span:last-child { color:var(--soft); font-weight:500; }
+  .bar { position:absolute; left:90px; height:8px; background:var(--gold); border-radius:4px; top:180px; }
+  .glow { position:absolute; width:900px; height:900px; border-radius:50%;
+    background:radial-gradient(circle, rgba(238,173,44,.18), rgba(238,173,44,0) 65%); }
+  h1 { font-size:104px; line-height:1.08; font-weight:800; }
+  h2 { font-size:72px; line-height:1.15; font-weight:800; }
+  .gold { color:var(--gold); }
+  .sub { font-size:52px; line-height:1.3; font-weight:500; color:var(--soft); margin-top:40px; }
+  .big { font-size:330px; font-weight:900; color:var(--gold); line-height:1; }
+  .item { display:flex; align-items:center; gap:36px; margin:26px 0; font-size:50px; font-weight:600; line-height:1.2; }
+  .box { flex:0 0 84px; height:84px; border:5px solid var(--gold); border-radius:18px; display:flex;
+    align-items:center; justify-content:center; font-size:60px; font-weight:900; color:var(--blue); }
+  .card { background:var(--white); color:var(--blue); border-radius:36px; padding:60px 56px; }
+  .card h2 { color:var(--blue); }
+  .contact { margin-top:56px; font-size:50px; font-weight:700; line-height:1.6; }
+  .cta { display:inline-block; margin-top:50px; background:var(--gold); color:var(--blue); font-weight:800;
+    font-size:46px; padding:30px 44px; border-radius:24px; line-height:1.25; }
+  .slogan { margin-top:40px; font-size:44px; font-style:italic; color:var(--gold); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="glow" id="glow"></div>
+  <div class="brand"><span>Z AND Z FINANCE</span><span>@muhasib_zahir_bagirov</span></div>
+  <div class="bar" id="bar"></div>
+
+  <!-- 1. Hook -->
+  <div class="scene" id="s1">
+    <h1 id="s1a">İl bitir.</h1>
+    <h1 class="gold" id="s1b" style="margin-top:30px">Mühasibatınız hazırdır?</h1>
+    <p class="sub" id="s1c">Yanvarda tələsməmək üçün 5 işi indi görün.</p>
+  </div>
+
+  <!-- 2. Countdown -->
+  <div class="scene" id="s2" style="align-items:center;text-align:center">
+    <h2>31 dekabra qədər</h2>
+    <div class="big" id="count">0</div>
+    <h2 class="gold">gün qaldı</h2>
+  </div>
+
+  <!-- 3. Checklist -->
+  <div class="scene" id="s3">
+    <h2 style="margin-bottom:40px">İli bağlamadan <span class="gold">yoxlayın:</span></h2>
+    <div class="item" id="i1"><div class="box" id="b1"></div><div>Kassa və bank qalıqlarını uzlaşdırın</div></div>
+    <div class="item" id="i2"><div class="box" id="b2"></div><div>Alınan və verilən e-qaimələri tutuşdurun</div></div>
+    <div class="item" id="i3"><div class="box" id="b3"></div><div>Anbarda inventarizasiya aparın</div></div>
+    <div class="item" id="i4"><div class="box" id="b4"></div><div>Borcları üzləşmə aktı ilə təsdiqləyin</div></div>
+    <div class="item" id="i5"><div class="box" id="b5"></div><div>Xərc sənədlərini bir yerə toplayın</div></div>
+  </div>
+
+  <!-- 4. Key fact -->
+  <div class="scene" id="s4">
+    <div class="card" id="card">
+      <h2>Yanvar — <span style="color:#c8901a">hesabat ayıdır.</span></h2>
+      <p class="sub" style="color:#3b5677">Sənədlər dekabrda qaydasında olsa, bəyannamələr vaxtında və səhvsiz təqdim olunur.</p>
+    </div>
+  </div>
+
+  <!-- 5. CTA -->
+  <div class="scene" id="s5">
+    <h1>İli <span class="gold">təmiz</span> bağlayın.</h1>
+    <div class="cta" id="cta">Pulsuz məsləhət üçün<br>WhatsApp-a yazın</div>
+    <div class="contact" id="contact">📞 +994 55 260 06 88<br>📲 @muhasib_zahir_bagirov</div>
+    <div class="slogan">Z And Z Finance — Sizin etibarlı müttəfiqiniz</div>
+  </div>
+</div>
+
+<script>
+  const FPS = 30, TOTAL = 30 * FPS;          // 30 s
+  const S = { s1:[0,120], s2:[120,240], s3:[240,660], s4:[660,780], s5:[780,900] };
+  const clamp = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+  const lerp = (f,[f0,f1],[v0,v1]) => v0 + (v1-v0)*clamp((f-f0)/(f1-f0));
+  const ease = t => 1 - Math.pow(1-t, 3);
+  const $ = id => document.getElementById(id);
+
+  function sceneAlpha(f,[a,b]) {
+    if (f < a || f >= b) return 0;
+    const fin = clamp((f-a)/10), fout = b === TOTAL ? 1 : clamp((b-f)/8);
+    return Math.min(fin, fout);
+  }
+  function rise(el, f, start, dur=14) {
+    const t = ease(clamp((f-start)/dur));
+    el.style.opacity = t; el.style.transform = `translateY(${(1-t)*60}px)`;
+  }
+
+  window.setFrame = function(f) {
+    for (const k in S) $(k).style.opacity = sceneAlpha(f, S[k]);
+    $('bar').style.width = (900 * f / (TOTAL-1)) + 'px';
+    $('glow').style.left = (90 + 200*Math.sin(f/70)) + 'px';
+    $('glow').style.top = (500 + 300*Math.cos(f/90)) + 'px';
+
+    // 1. hook
+    rise($('s1a'), f, 4); rise($('s1b'), f, 26); rise($('s1c'), f, 58);
+    // 2. countdown 0 -> 29 (2 Dec -> 31 Dec)
+    $('count').textContent = Math.round(lerp(f, [130, 200], [0, 29]));
+    const pop = f > 200 ? 1 + 0.08*Math.sin(clamp((f-200)/12)*Math.PI) : 1;
+    $('count').style.transform = `scale(${pop})`;
+    // 3. checklist: item every 72 frames, tick 30 frames later
+    for (let i = 1; i <= 5; i++) {
+      const st = 250 + (i-1)*72;
+      rise($('i'+i), f, st);
+      const done = f >= st + 30;
+      $('b'+i).style.background = done ? 'var(--gold)' : 'transparent';
+      $('b'+i).textContent = done ? '✓' : '';
+      const s = done ? 1 + 0.25*Math.sin(clamp((f-st-30)/8)*Math.PI) : 1;
+      $('b'+i).style.transform = `scale(${s})`;
+    }
+    // 4. card
+    const c = ease(clamp((f-664)/16));
+    $('card').style.transform = `scale(${0.85+0.15*c})`; $('card').style.opacity = c;
+    // 5. CTA
+    rise($('cta'), f, 800); rise($('contact'), f, 820);
+    const pulse = f > 840 ? 1 + 0.03*Math.sin((f-840)/5) : 1;
+    $('cta').style.transform += ` scale(${pulse})`;
+  };
+  window.TOTAL = TOTAL;
+  setFrame(0);
+</script>
+</body>
+</html>
