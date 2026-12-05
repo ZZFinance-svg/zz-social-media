@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<!-- Z And Z Finance reel: cost of filing / paying taxes late.
+     Frame-driven animation: render.js calls window.setFrame(n) for n = 0..TOTAL-1.
+     reel.html#ig -> 32 s (960 frames), reel.html#tt -> 22 s (660 frames).
+     The timeline is written in "IG frames" and scaled for the shorter version.
+     Facts: Tax Code art. 57.1 (40 AZN) and art. 59.1 (0.1% per day, max 1 year),
+     taxes.gov.az booklet "Maliyyə sanksiyaları, faizlər..." (2025). -->
+<style>
+  :root { --blue:#113057; --gold:#EEAD2C; --white:#ffffff; --soft:#c9d4e3; --red:#e2574c; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--blue);
+    font-family:'Montserrat', 'Inter', sans-serif; color:var(--white); }
+  .stage { position:absolute; inset:0; }
+  .scene { position:absolute; inset:0; padding:250px 90px 300px; display:flex; flex-direction:column;
+    justify-content:center; opacity:0; }
+  .brand { position:absolute; top:120px; left:90px; right:90px; display:flex; justify-content:space-between;
+    font-weight:700; font-size:34px; letter-spacing:2px; color:var(--gold); }
+  .brand span:last-child { color:var(--soft); font-weight:500; letter-spacing:0; }
+  .bar { position:absolute; left:90px; height:8px; background:var(--gold); border-radius:4px; top:180px; }
+  .glow { position:absolute; width:900px; height:900px; border-radius:50%;
+    background:radial-gradient(circle, rgba(238,173,44,.18), rgba(238,173,44,0) 65%); }
+  h1 { font-size:100px; line-height:1.1; font-weight:800; }
+  h2 { font-size:70px; line-height:1.15; font-weight:800; }
+  .gold { color:var(--gold); }
+  .sub { font-size:50px; line-height:1.3; font-weight:500; color:var(--soft); margin-top:40px; }
+  .law { font-size:40px; font-weight:600; color:var(--soft); margin-top:34px; }
+  .big { font-size:250px; font-weight:900; color:var(--gold); line-height:1; }
+  /* tax return blank */
+  .doc { position:relative; background:var(--white); color:var(--blue); border-radius:28px; padding:56px 56px 64px;
+    width:760px; align-self:center; box-shadow:0 30px 80px rgba(0,0,0,.35); }
+  .doc .t { font-size:46px; font-weight:800; margin-bottom:12px; }
+  .doc .d { font-size:32px; font-weight:600; color:#5a6f8c; margin-bottom:34px; }
+  .line { height:22px; background:#dfe6ef; border-radius:11px; margin:20px 0; }
+  .doc .t, .stamp { font-family:'Inter', sans-serif; }
+  .stamp { position:absolute; right:40px; bottom:60px; border:8px solid var(--red); color:var(--red);
+    font-size:64px; font-weight:900; padding:10px 30px; border-radius:16px; letter-spacing:4px; opacity:0; }
+  .pill { display:inline-block; background:var(--gold); color:var(--blue); font-weight:900; font-size:96px;
+    padding:18px 48px; border-radius:28px; margin-top:60px; align-self:flex-start; }
+  .calc { background:rgba(255,255,255,.08); border:3px solid rgba(238,173,44,.5); border-radius:32px; padding:50px 54px; }
+  .row { display:flex; justify-content:space-between; font-size:52px; font-weight:600; margin:18px 0; }
+  .row b { color:var(--gold); }
+  .res { font-size:150px; font-weight:900; color:var(--gold); text-align:center; margin-top:30px; line-height:1; }
+  .contact { margin-top:56px; font-size:52px; font-weight:700; line-height:1.6; }
+  .cta { display:inline-block; margin-top:50px; background:var(--gold); color:var(--blue); font-weight:800;
+    font-size:48px; padding:30px 44px; border-radius:24px; line-height:1.25; align-self:flex-start; }
+  .slogan { margin-top:40px; font-size:44px; font-style:italic; color:var(--gold); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="glow" id="glow"></div>
+  <div class="brand"><span>Z AND Z FINANCE</span><span>@muhasib_zahir_bagirov</span></div>
+  <div class="bar" id="bar"></div>
+
+  <!-- 1. Hook -->
+  <div class="scene" id="s1">
+    <h1 id="s1a">Bəyannaməni</h1>
+    <h1 id="s1b">vaxtında</h1>
+    <h1 class="gold" id="s1c">vermədiniz?</h1>
+    <p class="sub" id="s1d">Gecikmənin bir qiyməti var.</p>
+  </div>
+
+  <!-- 2. Late filing: 40 AZN -->
+  <div class="scene" id="s2">
+    <div class="doc" id="doc">
+      <div class="t">VERGİ BƏYANNAMƏSİ</div>
+      <div class="d">Hesabat dövrü: ____</div>
+      <div class="line" style="width:90%"></div>
+      <div class="line" style="width:75%"></div>
+      <div class="line" style="width:84%"></div>
+      <div class="line" style="width:60%"></div>
+      <div class="stamp" id="stamp">GECİKİB</div>
+    </div>
+    <h2 id="s2a" style="margin-top:70px">Vaxtında təqdim edilməyən bəyannaməyə görə</h2>
+    <div class="pill" id="s2b">40 ₼ sanksiya</div>
+    <div class="law" id="s2c">Vergi Məcəlləsi, maddə 57.1</div>
+  </div>
+
+  <!-- 3. Late payment: 0.1% per day -->
+  <div class="scene" id="s3">
+    <h2 id="s3a">Vergi vaxtında <span class="gold">ödənilməsə</span>, hər gecikən gün üçün:</h2>
+    <div class="big" id="s3b" style="margin-top:50px">0,1%</div>
+    <p class="sub" id="s3c">ödənilməmiş məbləğin faizi hesablanır<br>(1 ilədək müddətə)</p>
+    <div class="law" id="s3d">Vergi Məcəlləsi, maddə 59.1</div>
+  </div>
+
+  <!-- 4. Example -->
+  <div class="scene" id="s4">
+    <h2 id="s4a" style="margin-bottom:50px">Sadə <span class="gold">nümunə:</span></h2>
+    <div class="calc" id="calc">
+      <div class="row"><span>Ödənilməmiş vergi</span><b>1 000 ₼</b></div>
+      <div class="row"><span>Gecikmə</span><b><span id="days">0</span> gün</b></div>
+      <div class="row"><span>Faiz dərəcəsi</span><b>0,1% / gün</b></div>
+      <div class="res" id="res">0 ₼</div>
+      <p class="sub" style="text-align:center;margin-top:16px">faiz — boş yerə itən pul</p>
+    </div>
+  </div>
+
+  <!-- 5. CTA -->
+  <div class="scene" id="s5">
+    <h1 id="s5a">Son tarixləri <span class="gold">biz izləyək.</span></h1>
+    <p class="sub" id="s5b">Bəyannamə və ödənişlər vaxtında — siz işinizlə məşğul olun.</p>
+    <div class="cta" id="cta">Pulsuz məsləhət üçün<br>WhatsApp-a yazın</div>
+    <div class="contact" id="contact">📞 +994 55 260 06 88<br>📲 @muhasib_zahir_bagirov</div>
+    <div class="slogan" id="slogan">Z And Z Finance — Sizin etibarlı müttəfiqiniz</div>
+  </div>
+</div>
+
+<script>
+  const FPS = 30, IG = 960;
+  const TOTAL = location.hash === '#tt' ? 660 : 960;
+  const K = IG / TOTAL;                       // real frame -> IG timeline frame
+  const S = { s1:[0,150], s2:[150,390], s3:[390,600], s4:[600,780], s5:[780,960] };
+  const clamp = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+  const ease = t => 1 - Math.pow(1-t, 3);
+  const $ = id => document.getElementById(id);
+
+  function sceneAlpha(f,[a,b]) {
+    if (f < a || f >= b) return 0;
+    const fin = clamp((f-a)/10), fout = b === IG ? 1 : clamp((b-f)/8);
+    return Math.min(fin, fout);
+  }
+  function rise(el, f, start, dur=14) {
+    const t = ease(clamp((f-start)/dur));
+    el.style.opacity = t; el.style.transform = `translateY(${(1-t)*60}px)`;
+  }
+
+  window.setFrame = function(real) {
+    const f = real * K;
+    for (const k in S) $(k).style.opacity = sceneAlpha(f, S[k]);
+    $('bar').style.width = (900 * real / (TOTAL-1)) + 'px';
+    $('glow').style.left = (90 + 200*Math.sin(f/70)) + 'px';
+    $('glow').style.top = (500 + 300*Math.cos(f/90)) + 'px';
+
+    // 1. hook
+    rise($('s1a'), f, 4); rise($('s1b'), f, 20); rise($('s1c'), f, 36); rise($('s1d'), f, 70);
+    // 2. document + stamp
+    const d = ease(clamp((f-154)/16));
+    $('doc').style.opacity = d; $('doc').style.transform = `scale(${0.85+0.15*d}) rotate(${(1-d)*-4}deg)`;
+    const st = clamp((f-190)/10);
+    $('stamp').style.opacity = st;
+    $('stamp').style.transform = `rotate(-12deg) scale(${1.8 - 0.8*ease(st)})`;
+    rise($('s2a'), f, 225); rise($('s2b'), f, 255); rise($('s2c'), f, 280);
+    // 3. 0.1%
+    rise($('s3a'), f, 394); rise($('s3b'), f, 430, 18); rise($('s3c'), f, 470); rise($('s3d'), f, 500);
+    const p = f > 448 ? 1 + 0.06*Math.sin(clamp((f-448)/12)*Math.PI) : 1;
+    $('s3b').style.transform += ` scale(${p})`;
+    // 4. example: 0 -> 30 days, 0 -> 30 AZN
+    rise($('s4a'), f, 604); rise($('calc'), f, 620);
+    const days = Math.round(30 * ease(clamp((f-650)/70)));
+    $('days').textContent = days;
+    $('res').textContent = days + ' ₼';
+    const rp = f > 720 ? 1 + 0.08*Math.sin(clamp((f-720)/12)*Math.PI) : 1;
+    $('res').style.transform = `scale(${rp})`;
+    // 5. CTA
+    rise($('s5a'), f, 784); rise($('s5b'), f, 800); rise($('cta'), f, 816); rise($('contact'), f, 832); rise($('slogan'), f, 846);
+    const pulse = f > 860 ? 1 + 0.03*Math.sin((f-860)/5) : 1;
+    $('cta').style.transform += ` scale(${pulse})`;
+  };
+  window.TOTAL = TOTAL;
+  setFrame(0);
+</script>
+</body>
+</html>
