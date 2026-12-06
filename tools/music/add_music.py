@@ -1,12 +1,20 @@
-"""Generate a calm royalty-free background track and mux it into an MP4.
+"""Generate a royalty-free background track and mux it into an MP4.
 
 Usage:
-    python tools/music/add_music.py IN.mp4 OUT.mp4 [--seed N]
+    python tools/music/add_music.py IN.mp4 OUT.mp4 [--seed N] [--info]
 
 Standard library only + ffmpeg/ffprobe on PATH (works on Windows and Linux).
-The same seed always gives the same melody; use a different seed per video.
+
+The seed decides the music. Use the publishing date as the seed (YYYYMMDD):
+for a date seed the style, key and tempo rotate by calendar day, so two
+consecutive days never share the same style, key or tempo. Other seeds pick
+everything at random. The chosen style/key/bpm is printed so it can be noted
+in caption.md ("Musiqi: seed N, style S, key K, bpm B").
+
+--info prints the choice for the seed without rendering anything.
 """
 import argparse
+import datetime
 import math
 import os
 import random
@@ -16,15 +24,35 @@ import tempfile
 import wave
 
 RATE = 44100
+NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 
-# Semitone offsets from the key root for diatonic chords (major key).
-PROGRESSIONS = [
+# Semitone offsets from the key root for diatonic chords.
+MAJOR_PROGRESSIONS = [
     [0, 7, 9, 5],   # I - V - vi - IV
-    [9, 5, 0, 7],   # vi - IV - I - V
     [0, 9, 5, 7],   # I - vi - IV - V
     [0, 5, 9, 7],   # I - IV - vi - V
+    [0, 5, 0, 7],   # I - IV - I - V
+    [5, 0, 7, 9],   # IV - I - V - vi
 ]
-MINOR_ROOTS = {9}  # vi chord is minor
+MINOR_PROGRESSIONS = [
+    [9, 5, 0, 7],   # vi - IV - I - V   (i - VI - III - VII)
+    [9, 2, 5, 4],   # vi - ii - IV - iii
+    [9, 7, 5, 7],   # vi - V - IV - V
+]
+MINOR_DEGREES = {2, 4, 9}
+MAJOR_SCALE = [0, 2, 4, 5, 7, 9, 11]
+
+# Each style: tempo range, whether it uses the minor progressions, and layers.
+STYLES = {
+    "calm_pad":     {"bpm": (84, 96),   "minor": False},
+    "piano":        {"bpm": (76, 88),   "minor": False},
+    "lofi":         {"bpm": (70, 82),   "minor": True},
+    "marimba":      {"bpm": (104, 116), "minor": False},
+    "ambient_bell": {"bpm": (64, 74),   "minor": True},
+    "upbeat":       {"bpm": (112, 124), "minor": False},
+}
+STYLE_ORDER = list(STYLES)                      # 6 styles
+KEYS = [0, 2, 4, 5, 7, 9, 10]                   # C D E F G A Bb (7 keys)
 
 
 def freq(midi):
@@ -32,7 +60,7 @@ def freq(midi):
 
 
 def chord_notes(root_midi, degree):
-    third = 3 if degree in MINOR_ROOTS else 4
+    third = 3 if degree in MINOR_DEGREES else 4
     base = root_midi + degree
     return [base, base + third, base + 7]
 
@@ -45,50 +73,159 @@ def video_duration(path):
     return float(out.decode().strip())
 
 
-def synth(duration, seed):
+def seed_date(seed):
+    try:
+        return datetime.date(seed // 10000, seed // 100 % 100, seed % 100)
+    except ValueError:
+        return None
+
+
+def choose(seed):
+    """Return (style, key_offset, bpm, rnd). Date seeds rotate by day."""
     rnd = random.Random(seed)
-    key = 48 + rnd.choice([0, 2, 5, 7, 9])        # C, D, F, G, A (3rd octave)
-    prog = rnd.choice(PROGRESSIONS)
-    bpm = rnd.choice([84, 90, 96, 100])
+    d = seed_date(seed)
+    if d is not None:
+        day = d.toordinal()
+        style = STYLE_ORDER[day % len(STYLE_ORDER)]
+        key = KEYS[(day * 3) % len(KEYS)]       # step of 3 -> adjacent days far apart
+        lo, hi = STYLES[style]["bpm"]
+        bpm = lo + (day * 5) % (hi - lo + 1)
+    else:
+        style = rnd.choice(STYLE_ORDER)
+        key = rnd.choice(KEYS)
+        bpm = rnd.randint(*STYLES[style]["bpm"])
+    return style, key, bpm, rnd
+
+
+def synth(duration, seed):
+    style, key_off, bpm, rnd = choose(seed)
+    cfg = STYLES[style]
+    key = 48 + key_off
+    prog = rnd.choice(MINOR_PROGRESSIONS if cfg["minor"] else MAJOR_PROGRESSIONS)
     beat = 60.0 / bpm
     bar = beat * 4
-    arp_pattern = rnd.choice([[0, 1, 2, 1], [0, 2, 1, 2], [0, 1, 2, 3]])
 
     n = int(duration * RATE)
     buf = [0.0] * n
 
-    def add_tone(start, length, f, amp, attack, release, harmonics):
+    def add_tone(start, length, f, amp, attack, release, harmonics, decay=0.0):
         s0 = int(start * RATE)
+        if s0 >= n:
+            return
         s1 = min(n, int((start + length) * RATE))
         a = max(1, int(attack * RATE))
         r = max(1, int(release * RATE))
         total = s1 - s0
         w = 2 * math.pi * f / RATE
+        k = decay / RATE
         for i in range(total):
             env = min(1.0, i / a) * min(1.0, (total - i) / r)
+            if decay:
+                env *= math.exp(-k * i)
             ph = w * i
             v = 0.0
             for h, ha in harmonics:
                 v += ha * math.sin(ph * h)
             buf[s0 + i] += amp * env * v
 
+    def kick(start, amp=0.22):
+        s0 = int(start * RATE)
+        length = int(0.25 * RATE)
+        ph = 0.0
+        for i in range(min(length, n - s0)):
+            t = i / RATE
+            f = 50 + 90 * math.exp(-t * 30)
+            ph += 2 * math.pi * f / RATE
+            buf[s0 + i] += amp * math.exp(-t * 14) * math.sin(ph)
+
+    noise_rnd = random.Random(seed + 7)
+
+    def hat(start, amp=0.025, dec=60.0):
+        s0 = int(start * RATE)
+        length = int(0.08 * RATE)
+        prev = 0.0
+        for i in range(min(length, n - s0)):
+            x = noise_rnd.uniform(-1, 1)
+            hp = x - prev                      # crude high-pass
+            prev = x
+            buf[s0 + i] += amp * math.exp(-i / RATE * dec) * hp
+
+    # Short melody motif from the major scale, reused every 2 bars.
+    motif = [rnd.choice(MAJOR_SCALE) + 12 * rnd.choice([0, 0, 1]) for _ in range(8)]
+    rhythm = rnd.choice([[1, 0, 1, 1, 0, 1, 1, 0], [1, 1, 0, 1, 1, 0, 1, 0], [1, 0, 0, 1, 0, 1, 0, 1]])
+
     t = 0.0
     idx = 0
     while t < duration:
         notes = chord_notes(key, prog[idx % len(prog)])
-        # Soft pad: whole bar, slow attack.
-        for m in notes:
-            add_tone(t, bar, freq(m + 12), 0.06, 0.4, 0.6, [(1, 1.0), (2, 0.15)])
-        # Bass: root, half notes.
-        for k in range(2):
-            add_tone(t + k * beat * 2, beat * 2, freq(notes[0] - 12), 0.10, 0.02, 0.3,
-                     [(1, 1.0), (2, 0.3)])
-        # Arpeggio: eighth notes, plucky decay.
+        root = notes[0]
         arp = notes + [notes[0] + 12]
-        for k in range(8):
-            m = arp[arp_pattern[k % 4]] + 12
-            add_tone(t + k * beat / 2, beat / 2, freq(m), 0.03, 0.02, beat / 2 * 0.9,
-                     [(1, 1.0)])
+
+        if style == "calm_pad":
+            for m in notes:
+                add_tone(t, bar, freq(m + 12), 0.06, 0.4, 0.6, [(1, 1.0), (2, 0.15)])
+            for k in range(2):
+                add_tone(t + k * beat * 2, beat * 2, freq(root - 12), 0.10, 0.02, 0.3, [(1, 1.0), (2, 0.3)])
+            pat = [0, 1, 2, 1]
+            for k in range(8):
+                add_tone(t + k * beat / 2, beat / 2, freq(arp[pat[k % 4]] + 12), 0.03, 0.02, beat / 2 * 0.9, [(1, 1.0)])
+
+        elif style == "piano":
+            # Piano-like: struck chords on beats 1 and 3, broken chord in between.
+            piano = [(1, 1.0), (2, 0.45), (3, 0.2), (4, 0.1)]
+            for k in (0, 2):
+                for m in notes:
+                    add_tone(t + k * beat, beat * 2, freq(m + 12), 0.045, 0.005, 0.3, piano, decay=2.5)
+            add_tone(t, bar, freq(root - 12), 0.09, 0.005, 0.5, piano, decay=1.2)
+            for k, j in enumerate([0, 2, 1, 3, 2, 1, 3, 2]):
+                if k % 2:
+                    add_tone(t + k * beat / 2, beat, freq(arp[j] + 24), 0.022, 0.005, 0.2, piano, decay=4)
+
+        elif style == "lofi":
+            # Electric-piano chords with lazy swing, soft kick and hats.
+            ep = [(1, 1.0), (2, 0.25), (3, 0.08)]
+            for m in notes + [notes[0] + 10]:
+                add_tone(t, bar * 0.95, freq(m + 12), 0.035, 0.03, 0.5, ep, decay=0.8)
+            add_tone(t, beat * 1.5, freq(root - 12), 0.11, 0.01, 0.2, [(1, 1.0), (2, 0.2)])
+            add_tone(t + beat * 2.5, beat * 1.5, freq(root - 12), 0.09, 0.01, 0.2, [(1, 1.0), (2, 0.2)])
+            kick(t, 0.16); kick(t + beat * 2.5, 0.12)
+            for k in range(4):
+                hat(t + k * beat + beat * 0.62, 0.02)
+
+        elif style == "marimba":
+            # Marimba-like sixteenth arpeggio over a light bass.
+            mar = [(1, 1.0), (4, 0.25), (10, 0.05)]
+            pat = rnd.choice([[0, 1, 2, 3, 2, 1, 2, 0], [0, 2, 1, 3, 0, 2, 1, 3]]) if idx == 0 else pat
+            for k in range(16):
+                add_tone(t + k * beat / 4, beat / 2, freq(arp[pat[k % 8]] + 12), 0.035, 0.002, 0.08, mar, decay=9)
+            for k in range(4):
+                add_tone(t + k * beat, beat * 0.9, freq(root - 12), 0.07, 0.01, 0.15, [(1, 1.0), (2, 0.2)])
+
+        elif style == "ambient_bell":
+            # Wide slow pad, bell melody notes, no drums.
+            for m in notes:
+                for det in (0.998, 1.002):
+                    add_tone(t, bar, freq(m) * det, 0.035, 0.9, 0.9, [(1, 1.0)])
+            add_tone(t, bar, freq(root - 12), 0.08, 0.5, 0.8, [(1, 1.0)])
+            for k in range(4):
+                if rhythm[(k * 2) % 8]:
+                    m = key + motif[(idx * 4 + k) % 8] + 24
+                    add_tone(t + k * beat, beat * 2, freq(m), 0.03, 0.003, 0.4, [(1, 1.0), (2.76, 0.3), (5.4, 0.1)], decay=2)
+
+        elif style == "upbeat":
+            # Four-on-the-floor, offbeat hats, pumping bass and a lead motif.
+            for k in range(4):
+                kick(t + k * beat, 0.17)
+                hat(t + k * beat + beat / 2, 0.03, 45)
+            for k in range(8):
+                add_tone(t + k * beat / 2, beat / 2 * 0.8, freq(root - 12 + (12 if k % 2 else 0)), 0.06, 0.005, 0.05, [(1, 1.0), (2, 0.4), (3, 0.2)])
+            for m in notes:
+                add_tone(t, bar, freq(m + 12), 0.025, 0.05, 0.3, [(1, 1.0), (2, 0.3), (3, 0.15)])
+            for k in range(8):
+                if rhythm[k]:
+                    m = key + motif[(idx * 8 + k) % 8] + 24
+                    add_tone(t + k * beat / 2, beat / 2, freq(m), 0.025, 0.005, 0.08, [(1, 1.0), (2, 0.5), (3, 0.25)], decay=5)
+
         t += bar
         idx += 1
 
@@ -99,7 +236,10 @@ def synth(duration, seed):
         buf[i] *= g
         buf[n - 1 - i] *= g
     peak = max(1e-9, max(abs(x) for x in buf))
-    gain = 0.125 / peak  # about -18 dBFS peak (quiet background)
+    rms = max(1e-9, math.sqrt(sum(x * x for x in buf) / n))
+    # Same loudness for every style: about -29 dBFS RMS (quiet background),
+    # with peaks kept below about -14 dBFS.
+    gain = min(0.035 / rms, 0.20 / peak)
     return [x * gain for x in buf]
 
 
@@ -112,15 +252,26 @@ def write_wav(samples, path):
                                for x in samples))
 
 
+def describe(seed):
+    style, key_off, bpm, _ = choose(seed)
+    return f"seed={seed} style={style} key={NOTE_NAMES[key_off]} bpm={bpm}"
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("input")
-    p.add_argument("output")
+    p.add_argument("input", nargs="?")
+    p.add_argument("output", nargs="?")
     p.add_argument("--seed", type=int, default=None,
-                   help="melody seed (default: random)")
+                   help="music seed; use the publishing date YYYYMMDD (default: random)")
+    p.add_argument("--info", action="store_true", help="print the choice for --seed and exit")
     args = p.parse_args()
 
     seed = args.seed if args.seed is not None else random.randrange(1_000_000)
+    if args.info:
+        print(describe(seed))
+        return
+    if not (args.input and args.output):
+        p.error("input and output are required")
     dur = video_duration(args.input)
     fd, wav = tempfile.mkstemp(suffix=".wav")
     os.close(fd)
@@ -135,7 +286,7 @@ def main():
         ])
     finally:
         os.remove(wav)
-    print(f"OK seed={seed} duration={dur:.1f}s -> {args.output}")
+    print(f"OK {describe(seed)} duration={dur:.1f}s -> {args.output}")
 
 
 if __name__ == "__main__":
