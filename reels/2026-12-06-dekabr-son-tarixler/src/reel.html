@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<!-- Z And Z Finance reel: two December 2026 deadlines (15 and 21 December).
+     Frame-driven animation: render.js calls window.setFrame(n) for n = 0..TOTAL-1.
+     reel.html#ig -> 32 s (960 frames), reel.html#tt -> 22 s (660 frames).
+     Facts: taxes.gov.az "Vergi təqvimi" (December 2026):
+       15 Dec - mandatory social insurance (DSMF), unemployment insurance and
+                mandatory health insurance (İTS) contributions for the previous month;
+       21 Dec - VAT return + payment, withholding income tax on employees' pay
+                (20 Dec is a Sunday, the deadline moves to the next working day). -->
+<style>
+  :root { --blue:#113057; --gold:#EEAD2C; --white:#ffffff; --soft:#c9d4e3; --red:#e2574c; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--blue);
+    font-family:'Montserrat', 'Inter', sans-serif; color:var(--white); }
+  .stage { position:absolute; inset:0; }
+  .scene { position:absolute; inset:0; padding:250px 90px 300px; display:flex; flex-direction:column;
+    justify-content:center; opacity:0; }
+  .brand { position:absolute; top:120px; left:90px; right:90px; display:flex; justify-content:space-between;
+    font-weight:700; font-size:34px; letter-spacing:2px; color:var(--gold); }
+  .brand span:last-child { color:var(--soft); font-weight:500; letter-spacing:0; }
+  .bar { position:absolute; left:90px; height:8px; background:var(--gold); border-radius:4px; top:180px; }
+  .glow { position:absolute; width:900px; height:900px; border-radius:50%;
+    background:radial-gradient(circle, rgba(238,173,44,.18), rgba(238,173,44,0) 65%); }
+  h1 { font-size:100px; line-height:1.1; font-weight:800; }
+  h2 { font-size:68px; line-height:1.15; font-weight:800; }
+  .gold { color:var(--gold); }
+  .sub { font-size:48px; line-height:1.3; font-weight:500; color:var(--soft); margin-top:36px; }
+  .src { font-size:34px; font-weight:600; color:var(--soft); margin-top:34px; }
+  .dates { display:flex; gap:40px; margin-top:60px; }
+  .chip { background:var(--gold); color:var(--blue); font-weight:900; font-size:84px; padding:22px 40px; border-radius:28px; }
+  /* calendar card */
+  .cal { background:var(--white); color:var(--blue); border-radius:28px; padding:40px 44px 44px; width:900px;
+    align-self:center; box-shadow:0 30px 80px rgba(0,0,0,.35); font-family:'Inter', sans-serif; }
+  .cal .t { font-size:44px; font-weight:800; margin-bottom:22px; display:flex; justify-content:space-between; }
+  .cal .t span { color:#5a6f8c; font-weight:700; }
+  .grid { display:grid; grid-template-columns:repeat(7, 1fr); gap:10px; text-align:center; }
+  .grid div { font-size:34px; font-weight:700; height:70px; line-height:70px; border-radius:16px; position:relative; }
+  .grid .h { font-size:24px; color:#5a6f8c; height:40px; line-height:40px; }
+  .grid .we { color:#9aa9bd; }
+  .grid .on { background:var(--gold); color:var(--blue); }
+  .grid .x::after { content:''; position:absolute; left:14%; right:14%; top:50%; height:6px; background:var(--red);
+    transform:rotate(-30deg); border-radius:3px; }
+  .label { font-size:60px; font-weight:900; color:var(--gold); margin-top:54px; }
+  ul.items { list-style:none; margin-top:20px; }
+  ul.items li { font-size:46px; font-weight:600; line-height:1.3; margin:16px 0; padding-left:60px; position:relative; }
+  ul.items li::before { content:'✓'; position:absolute; left:0; color:var(--gold); font-weight:900; }
+  .note { margin-top:26px; font-size:36px; font-weight:600; color:var(--soft); }
+  .note b { color:var(--gold); }
+  .contact { margin-top:56px; font-size:52px; font-weight:700; line-height:1.6; }
+  .cta { display:inline-block; margin-top:50px; background:var(--gold); color:var(--blue); font-weight:800;
+    font-size:48px; padding:30px 44px; border-radius:24px; line-height:1.25; align-self:flex-start; }
+  .slogan { margin-top:40px; font-size:44px; font-style:italic; color:var(--gold); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="glow" id="glow"></div>
+  <div class="brand"><span>Z AND Z FINANCE</span><span>@muhasib_zahir_bagirov</span></div>
+  <div class="bar" id="bar"></div>
+
+  <!-- 1. Hook -->
+  <div class="scene" id="s1">
+    <h1 id="s1a">Dekabrda</h1>
+    <h1 id="s1b">bu 2 tarixi</h1>
+    <h1 class="gold" id="s1c">unutmayın!</h1>
+    <div class="dates" id="s1d"><div class="chip">15</div><div class="chip">21</div></div>
+    <p class="sub" id="s1e">Sahibkarlar üçün xatırlatma</p>
+  </div>
+
+  <!-- 2. 15 December -->
+  <div class="scene" id="s2">
+    <div class="cal" id="cal1"></div>
+    <div class="label" id="s2a">15 dekabr</div>
+    <ul class="items" id="s2b">
+      <li>Məcburi dövlət sosial sığorta haqqı (DSMF)</li>
+      <li>İşsizlikdən sığorta haqqı</li>
+      <li>İcbari tibbi sığorta haqqı</li>
+    </ul>
+    <p class="note" id="s2c">Noyabr ayı üzrə — son ödəniş günü</p>
+  </div>
+
+  <!-- 3. 21 December -->
+  <div class="scene" id="s3">
+    <div class="cal" id="cal2"></div>
+    <div class="label" id="s3a">21 dekabr</div>
+    <ul class="items" id="s3b">
+      <li>ƏDV bəyannaməsi və ödənişi (noyabr üzrə)</li>
+      <li>Əməkhaqqından tutulan gəlir vergisinin ödənişi</li>
+    </ul>
+    <p class="note" id="s3c"><b>20 dekabr bazar gününə düşür</b> — son gün növbəti iş günü, 21 dekabrdır</p>
+  </div>
+
+  <!-- 4. Benefit -->
+  <div class="scene" id="s4">
+    <h2 id="s4a">Tarixləri izləmək <span class="gold">sizin işiniz olmasın.</span></h2>
+    <ul class="items" id="s4b" style="margin-top:50px">
+      <li>Haqları və vergiləri hesablayırıq</li>
+      <li>Bəyannamələri vaxtında təqdim edirik</li>
+      <li>Ödəniş tarixini əvvəlcədən xatırladırıq</li>
+    </ul>
+    <p class="src" id="s4c">Mənbə: taxes.gov.az — Vergi təqvimi</p>
+  </div>
+
+  <!-- 5. CTA -->
+  <div class="scene" id="s5">
+    <h1 id="s5a">Hesabatlar <span class="gold">bizdə,</span> biznes sizdə.</h1>
+    <div class="cta" id="cta">Pulsuz məsləhət üçün<br>WhatsApp-a yazın</div>
+    <div class="contact" id="contact">📞 +994 55 260 06 88<br>📲 @muhasib_zahir_bagirov</div>
+    <div class="slogan" id="slogan">Z And Z Finance — Sizin etibarlı müttəfiqiniz</div>
+  </div>
+</div>
+
+<script>
+  // December 2026 starts on Tuesday.
+  function calendar(el, title, mark, cross) {
+    const days = ['B.e.','Ç.a.','Ç.','C.a.','C.','Ş.','B.'];
+    let h = `<div class="t">Dekabr 2026<span>${title}</span></div><div class="grid">`;
+    h += days.map(d => `<div class="h">${d}</div>`).join('');
+    h += '<div></div>';
+    for (let d = 1; d <= 31; d++) {
+      const col = (d) % 7;           // 1 Dec -> Tuesday (col 1); col 5,6 = Sat, Sun
+      const cls = [col === 5 || col === 6 ? 'we' : '', d === mark ? 'on' : '', d === cross ? 'x' : ''].join(' ');
+      h += `<div class="${cls}" ${d===mark?'id="mark-'+el+'"':''}>${d}</div>`;
+    }
+    document.getElementById(el).innerHTML = h + '</div>';
+  }
+  calendar('cal1', 'sığorta haqları', 15, 0);
+  calendar('cal2', 'ƏDV · gəlir vergisi', 21, 20);
+
+  const FPS = 30, IG = 960;
+  const TOTAL = location.hash === '#tt' ? 660 : 960;
+  const K = IG / TOTAL;
+  const S = { s1:[0,150], s2:[150,390], s3:[390,600], s4:[600,780], s5:[780,960] };
+  const clamp = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+  const ease = t => 1 - Math.pow(1-t, 3);
+  const $ = id => document.getElementById(id);
+
+  function sceneAlpha(f,[a,b]) {
+    if (f < a || f >= b) return 0;
+    const fin = clamp((f-a)/10), fout = b === IG ? 1 : clamp((b-f)/8);
+    return Math.min(fin, fout);
+  }
+  function rise(el, f, start, dur=14) {
+    const t = ease(clamp((f-start)/dur));
+    el.style.opacity = t; el.style.transform = `translateY(${(1-t)*60}px)`;
+  }
+  function pop(el, f, start) {
+    const t = clamp((f-start)/12);
+    const s = t <= 0 ? 1 : 1 + 0.35*Math.sin(t*Math.PI);
+    el.style.transform = `scale(${s})`;
+  }
+
+  window.setFrame = function(real) {
+    const f = real * K;
+    for (const k in S) $(k).style.opacity = sceneAlpha(f, S[k]);
+    $('bar').style.width = (900 * real / (TOTAL-1)) + 'px';
+    $('glow').style.left = (90 + 200*Math.sin(f/70)) + 'px';
+    $('glow').style.top = (500 + 300*Math.cos(f/90)) + 'px';
+
+    rise($('s1a'), f, 4); rise($('s1b'), f, 20); rise($('s1c'), f, 36); rise($('s1d'), f, 60); rise($('s1e'), f, 84);
+    rise($('cal1'), f, 154, 16); pop($('mark-cal1'), f, 185);
+    rise($('s2a'), f, 205); rise($('s2b'), f, 225); rise($('s2c'), f, 260);
+    rise($('cal2'), f, 394, 16); pop($('mark-cal2'), f, 425);
+    rise($('s3a'), f, 440); rise($('s3b'), f, 458); rise($('s3c'), f, 490);
+    rise($('s4a'), f, 604); rise($('s4b'), f, 630); rise($('s4c'), f, 680);
+    rise($('s5a'), f, 784); rise($('cta'), f, 806); rise($('contact'), f, 826); rise($('slogan'), f, 842);
+    const pulse = f > 860 ? 1 + 0.03*Math.sin((f-860)/5) : 1;
+    $('cta').style.transform += ` scale(${pulse})`;
+  };
+  window.TOTAL = TOTAL;
+  setFrame(0);
+</script>
+</body>
+</html>
