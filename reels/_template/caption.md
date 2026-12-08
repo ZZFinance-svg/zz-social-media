@@ -20,6 +20,12 @@ Z And Z Finance — Sizin etibarlı müttəfiqiniz
 
 TikTok başlığı: <!-- short title -->
 
+## YouTube Shorts
+
+Başlıq: <!-- max 70 chars, keywords first, ends with #shorts -->
+
+Təsvir: <!-- 2–4 sentences + CTA + WhatsApp +994 55 260 06 88 + 3–5 hashtags -->
+
 ---
 
 ## Mənbələr
