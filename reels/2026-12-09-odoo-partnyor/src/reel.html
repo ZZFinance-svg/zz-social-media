@@ -6,6 +6,8 @@
      Facts (odoo.com home page, opened 2026-12-09): "All your business on one platform";
      "Join 28 million happy users"; apps incl. Accounting, Sales, Inventory, Purchase, CRM, HR.
      Partner status stated by Zahir (official Odoo partner).
+     Z And Z Finance tile: Zahir's logo (Drive 1_esas_logo.png).
+     Odoo logo: odoo.com/page/brand-assets (official partners may use Odoo marketing material).
      Based on the short reel template (retention-first).
      Frame-driven: render.js calls window.setFrame(n) for n = 0..TOTAL-1.
      reel.html#ig -> 18 s (540 frames), reel.html#tt -> 12 s (360 frames).
@@ -44,6 +46,16 @@
   ul.items { list-style:none; margin-top:36px; }
   ul.items li { font-size:54px; font-weight:700; line-height:1.25; margin:20px 0; padding-left:70px; position:relative; opacity:0; }
   ul.items li::before { content:'✓'; position:absolute; left:0; color:var(--gold); font-weight:900; }
+  .logo-card { align-self:flex-start; background:#fff; border-radius:28px; padding:6px 30px; margin-bottom:40px;
+    box-shadow:0 20px 50px rgba(0,0,0,.30); }
+  .logo-card img { display:block; height:230px; margin:-30px 0; }
+  .logo-card.sm { padding:4px 22px; margin-bottom:30px; }
+  .logo-card.sm img { height:150px; margin:-20px 0; }
+  .lockup { display:flex; align-items:center; gap:30px; margin-bottom:40px; }
+  .lockup .zz { height:170px; width:170px; border-radius:40px; box-shadow:0 20px 50px rgba(0,0,0,.30); }
+  .lockup .x { font-size:84px; font-weight:300; color:var(--gold); }
+  .lockup .logo-card.lk { margin:0; padding:4px 26px; border-radius:36px; height:170px; display:flex; align-items:center; }
+  .lockup .logo-card.lk img { height:240px; margin:0; }
   .contact { margin-top:44px; font-size:50px; font-weight:700; line-height:1.55; }
 </style>
 </head>
@@ -60,6 +72,7 @@
 
   <!-- 2. Fact -->
   <div class="scene" id="s2">
+    <div class="logo-card" id="s2l"><img src="../../../assets/odoo/odoo_logo.svg" alt="Odoo"></div>
     <h2 id="s2t"><span class="gold">Odoo</span> — bütün biznesiniz bir platformada</h2>
     <p class="sub" id="s2s">Mühasibat · Satış · Anbar<br>Satınalma · CRM · Kadrlar</p>
     <div class="stat" id="s2n"><b>28 milyon</b> istifadəçi</div>
@@ -68,6 +81,7 @@
 
   <!-- 3. Services -->
   <div class="scene" id="s3">
+    <div class="lockup" id="s3lg"><img class="zz" src="../../../assets/zz/zz_tile.png" alt="Z And Z Finance"><span class="x">×</span><div class="logo-card lk"><img src="../../../assets/odoo/odoo_logo.svg" alt="Odoo"></div></div>
     <h2 id="s3t">Rəsmi <span class="gold">Odoo partnyoru</span> olaraq:</h2>
     <ul class="items" id="s3l">
       <li>Odoo qurulması və tətbiqi</li>
@@ -80,6 +94,7 @@
 
   <!-- 4. Question + CTA -->
   <div class="scene" id="s4">
+    <div class="lockup" id="s4l"><img class="zz" src="../../../assets/zz/zz_tile.png" alt="Z And Z Finance"><span class="x">×</span><div class="logo-card lk"><img src="../../../assets/odoo/odoo_logo.svg" alt="Odoo"></div></div>
     <div class="q" id="s4q">Biznesinizi hansı proqramda idarə edirsiniz?<br><span class="gold">Şərhdə yazın 👇</span></div>
     <div class="contact" id="s4c">Odoo üzrə pulsuz məsləhət:<br>📞 WhatsApp: +994 55 260 06 88<br>📲 @muhasib_zahir_bagirov</div>
   </div>
@@ -117,10 +132,10 @@
     $('s1k').style.opacity = 1; $('s1t').style.opacity = 1;
     const p = 1 + 0.06*Math.abs(Math.sin(f/7));
     $('s1n').style.transform = `scale(${f < 75 ? p : 1})`; $('s1n').style.transformOrigin = 'left center';
-    rise($('s2t'), f, 77); rise($('s2s'), f, 100); rise($('s2n'), f, 128); pop($('s2n'), f, 128); rise($('s2r'), f, 150);
-    rise($('s3t'), f, 227);
+    rise($('s2l'), f, 76); pop($('s2l'), f, 76); rise($('s2t'), f, 84); rise($('s2s'), f, 100); rise($('s2n'), f, 128); pop($('s2n'), f, 128); rise($('s2r'), f, 150);
+    rise($('s3lg'), f, 226); pop($('s3lg'), f, 226); rise($('s3t'), f, 232);
     document.querySelectorAll('#s3l li').forEach((li, i) => rise(li, f, 245 + i*24));
-    rise($('s4q'), f, 422); rise($('s4c'), f, 446);
+    rise($('s4l'), f, 421); rise($('s4q'), f, 426); rise($('s4c'), f, 446);
     // Gold flash on each cut, and a fade to the hook colour at the very end (loop feel).
     const cuts = [75, 225, 420];
     let fl = 0; for (const c of cuts) if (f >= c && f < c+4) fl = 0.35*(1-(f-c)/4);
