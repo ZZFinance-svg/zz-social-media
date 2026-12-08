@@ -26,9 +26,21 @@ tools/music/
   days never share a track. The MP3 is downloaded at render time into `tools/music/.cache/` and is never committed
   (the Pixabay license forbids redistributing music on its own). If the download fails it falls back to synthesized music
   (`--synth` forces it). `--info --seed N` prints the choice; note it in caption.md.
-- Instagram version ~32 s (TikTok ~22 s, YouTube ~48 s when needed)
+- Instagram version 15–20 s, TikTok 10–15 s (template: `reels/_template/src`, 18 s / 12 s)
 - Brand colors: dark blue `#113057`, gold `#EEAD2C`
 - Contact block: +994 55 260 06 88, @muhasib_zahir_bagirov
+
+## Retention rules
+
+Stats of the first reels (Dec 2026): viewers left after 2–7 s, so videos stopped at ~150–170 views.
+Posts with a concrete fine, deadline or amount did best; a pure service ad did worst.
+
+- Frame 0 already shows the hook: a big number, fine or date plus 4–6 words. No fade-in from an empty screen.
+- One idea per scene, max ~8 words on screen. Hook 0–3 s, fact, takeaway, question + contact.
+- Topics: fines, deadlines, common mistakes, law changes, myths. The service offer is one line at the end, not the topic.
+- End with a question for the comments ("Şərhdə yazın 👇"); the last frames fade back to the hook (loop).
+- Instagram: post the same question as the first comment (Buffer `metadata.instagram.firstComment`).
+- The `₼` sign renders badly with the system fonts; write `AZN` or `manat` on screen.
 
 ## Rules
 
