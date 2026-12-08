@@ -1,18 +1,23 @@
-"""Generate a royalty-free background track and mux it into an MP4.
+"""Add background music to an MP4.
 
 Usage:
-    python tools/music/add_music.py IN.mp4 OUT.mp4 [--seed N] [--info]
+    python tools/music/add_music.py IN.mp4 OUT.mp4 [--seed N] [--info] [--synth]
 
-Standard library only + ffmpeg/ffprobe on PATH (works on Windows and Linux).
+Standard library only + ffmpeg/ffprobe/curl on PATH (works on Windows and Linux).
 
-The seed decides the music. Use the publishing date as the seed (YYYYMMDD):
-for a date seed the style, key and tempo rotate by calendar day, so two
-consecutive days never share the same style, key or tempo. Other seeds pick
-everything at random. The chosen style/key/bpm is printed so it can be noted
-in caption.md ("Musiqi: seed N, style S, key K, bpm B").
+Default: a Pixabay track from tools/music/tracks.json (Pixabay Content License,
+free for commercial use; only tracks without "Content ID Registered"). The MP3
+is downloaded at render time into tools/music/.cache/ and never committed,
+because the license does not allow redistributing the music on its own.
+For a date seed (YYYYMMDD) the track rotates by calendar day, so two consecutive
+days never get the same track. If the download fails, the script falls back to
+the synthesized music below.
 
---info prints the choice for the seed without rendering anything.
+--synth forces the old generator: style, key and tempo rotate by day.
+--info prints the choice for the seed without rendering anything; note it in
+caption.md ("Musiqi: seed N, track T — artist A, page URL").
 """
+import json
 import argparse
 import datetime
 import math
@@ -257,6 +262,44 @@ def describe(seed):
     return f"seed={seed} style={style} key={NOTE_NAMES[key_off]} bpm={bpm}"
 
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def choose_track(seed):
+    with open(os.path.join(HERE, "tracks.json"), encoding="utf-8") as f:
+        tracks = json.load(f)
+    d = seed_date(seed)
+    if d is not None:
+        return tracks[d.toordinal() % len(tracks)]
+    return random.Random(seed).choice(tracks)
+
+
+def describe_track(seed):
+    t = choose_track(seed)
+    return f"seed={seed} track={t['id']} \"{t['title']}\" artist={t['artist']} page={t['page']}"
+
+
+def fetch_track(t):
+    cache = os.path.join(HERE, ".cache")
+    os.makedirs(cache, exist_ok=True)
+    path = os.path.join(cache, f"{t['id']}.mp3")
+    if not os.path.exists(path) or os.path.getsize(path) < 100_000:
+        subprocess.check_call(["curl", "-sSfL", "-m", "120", "-o", path, t["mp3"]])
+    video_duration(path)  # raises if the file is not readable audio
+    return path
+
+
+def mux_track(inp, mp3, dur, out):
+    fade_out = max(0.0, dur - 1.5)
+    subprocess.check_call([
+        "ffmpeg", "-y", "-v", "error", "-i", inp, "-i", mp3,
+        "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
+        "-af", f"loudnorm=I=-18:TP=-2:LRA=11,afade=t=in:d=0.5,afade=t=out:st={fade_out:.2f}:d=1.5",
+        "-ar", "44100", "-c:a", "aac", "-b:a", "160k", "-t", f"{dur:.3f}",
+        "-movflags", "+faststart", out,
+    ])
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("input", nargs="?")
@@ -264,15 +307,23 @@ def main():
     p.add_argument("--seed", type=int, default=None,
                    help="music seed; use the publishing date YYYYMMDD (default: random)")
     p.add_argument("--info", action="store_true", help="print the choice for --seed and exit")
+    p.add_argument("--synth", action="store_true", help="use the synthesized music instead of a Pixabay track")
     args = p.parse_args()
 
     seed = args.seed if args.seed is not None else random.randrange(1_000_000)
     if args.info:
-        print(describe(seed))
+        print(describe(seed) if args.synth else describe_track(seed))
         return
     if not (args.input and args.output):
         p.error("input and output are required")
     dur = video_duration(args.input)
+    if not args.synth:
+        try:
+            mux_track(args.input, fetch_track(choose_track(seed)), dur, args.output)
+            print(f"OK {describe_track(seed)} duration={dur:.1f}s -> {args.output}")
+            return
+        except (subprocess.CalledProcessError, OSError, ValueError, KeyError) as e:
+            print(f"FALLBACK to synth: Pixabay track failed ({e})")
     fd, wav = tempfile.mkstemp(suffix=".wav")
     os.close(fd)
     try:
