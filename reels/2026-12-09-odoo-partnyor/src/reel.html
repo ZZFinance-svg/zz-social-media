@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<!-- Z And Z Finance reel 2026-12-09: official Odoo partner, Odoo ERP services.
+     Facts (odoo.com home page, opened 2026-12-09): "All your business on one platform";
+     "Join 28 million happy users"; apps incl. Accounting, Sales, Inventory, Purchase, CRM, HR.
+     Partner status stated by Zahir (official Odoo partner).
+     Based on the short reel template (retention-first).
+     Frame-driven: render.js calls window.setFrame(n) for n = 0..TOTAL-1.
+     reel.html#ig -> 18 s (540 frames), reel.html#tt -> 12 s (360 frames).
+     The timeline is written in IG frames and scaled for TikTok.
+     Rules (see README "Retention rules"):
+       - frame 0 already shows the hook (no fade-in from an empty screen): big number / fine / date;
+       - one idea per scene, max ~8 words on screen at once;
+       - the last scene asks a question for the comments, then fades back to the hook look (loop).
+     Replace every TEXT below; keep only verified facts and note the source in caption.md. -->
+<style>
+  :root { --blue:#113057; --gold:#EEAD2C; --white:#ffffff; --soft:#c9d4e3; --red:#e2574c; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--blue);
+    font-family:'Montserrat', 'Inter', sans-serif; color:var(--white); }
+  .scene { position:absolute; inset:0; padding:260px 80px 320px; display:flex; flex-direction:column;
+    justify-content:center; opacity:0; }
+  .brand { position:absolute; top:120px; left:80px; right:80px; display:flex; justify-content:space-between;
+    font-weight:700; font-size:34px; letter-spacing:2px; color:var(--gold); }
+  .brand span:last-child { color:var(--soft); font-weight:500; letter-spacing:0; }
+  .bar { position:absolute; left:80px; height:8px; background:var(--gold); border-radius:4px; top:180px; }
+  .flash { position:absolute; inset:0; background:var(--gold); opacity:0; pointer-events:none; }
+  .kicker { font-size:52px; font-weight:800; color:var(--blue); background:var(--gold); align-self:flex-start;
+    padding:14px 28px; border-radius:16px; }
+  .huge { font-size:210px; white-space:nowrap; font-weight:900; line-height:1; color:var(--gold); margin-top:30px; }
+  h1 { font-size:104px; line-height:1.08; font-weight:900; }
+  h2 { font-size:78px; line-height:1.12; font-weight:800; }
+  .gold { color:var(--gold); }
+  .red { color:var(--red); }
+  .sub { font-size:54px; line-height:1.25; font-weight:600; color:var(--soft); margin-top:36px; }
+  .src { font-size:34px; font-weight:600; color:var(--soft); margin-top:30px; }
+  .q { font-size:64px; line-height:1.2; font-weight:800; background:rgba(255,255,255,.08);
+    border:4px solid var(--gold); border-radius:28px; padding:36px 40px; }
+  .stat { margin-top:44px; font-size:58px; font-weight:700; align-self:flex-start; background:var(--gold); color:var(--blue);
+    padding:18px 32px; border-radius:20px; }
+  .stat b { font-weight:900; }
+  ul.items { list-style:none; margin-top:36px; }
+  ul.items li { font-size:54px; font-weight:700; line-height:1.25; margin:20px 0; padding-left:70px; position:relative; opacity:0; }
+  ul.items li::before { content:'✓'; position:absolute; left:0; color:var(--gold); font-weight:900; }
+  .contact { margin-top:44px; font-size:50px; font-weight:700; line-height:1.55; }
+</style>
+</head>
+<body>
+  <div class="brand"><span>Z AND Z FINANCE</span><span>@muhasib_zahir_bagirov</span></div>
+  <div class="bar" id="bar"></div>
+
+  <!-- 1. Hook: visible on frame 0 -->
+  <div class="scene" id="s1">
+    <div class="kicker" id="s1k">SAHİBKAR, DİQQƏT</div>
+    <div class="huge" id="s1n">EXCEL?</div>
+    <h1 id="s1t">Qaimə, anbar, ƏDV <span class="gold">hələ <span style="white-space:nowrap">ayrı-ayrı?</span></span></h1>
+  </div>
+
+  <!-- 2. Fact -->
+  <div class="scene" id="s2">
+    <h2 id="s2t"><span class="gold">Odoo</span> — bütün biznesiniz bir platformada</h2>
+    <p class="sub" id="s2s">Mühasibat · Satış · Anbar<br>Satınalma · CRM · Kadrlar</p>
+    <div class="stat" id="s2n"><b>28 milyon</b> istifadəçi</div>
+    <p class="src" id="s2r">Mənbə: odoo.com</p>
+  </div>
+
+  <!-- 3. Services -->
+  <div class="scene" id="s3">
+    <h2 id="s3t">Rəsmi <span class="gold">Odoo partnyoru</span> olaraq:</h2>
+    <ul class="items" id="s3l">
+      <li>Odoo qurulması və tətbiqi</li>
+      <li>Azərbaycan uçotuna uyğunlaşdırma</li>
+      <li>E-Tax inteqrasiyası</li>
+      <li>Bank inteqrasiyası</li>
+      <li>Təlim və dəstək</li>
+    </ul>
+  </div>
+
+  <!-- 4. Question + CTA -->
+  <div class="scene" id="s4">
+    <div class="q" id="s4q">Biznesinizi hansı proqramda idarə edirsiniz?<br><span class="gold">Şərhdə yazın 👇</span></div>
+    <div class="contact" id="s4c">Odoo üzrə pulsuz məsləhət:<br>📞 WhatsApp: +994 55 260 06 88<br>📲 @muhasib_zahir_bagirov</div>
+  </div>
+  <div class="flash" id="flash"></div>
+
+<script>
+  const IG = 540;
+  const TOTAL = location.hash === '#tt' ? 360 : 540;
+  const K = IG / TOTAL;
+  // Scene ranges in IG frames: hook 0-2.5 s, fact 2.5-7.5 s, services 7.5-14 s, question 14-18 s.
+  const S = { s1:[0,75], s2:[75,225], s3:[225,420], s4:[420,540] };
+  const clamp = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+  const ease = t => 1 - Math.pow(1-t, 3);
+  const $ = id => document.getElementById(id);
+
+  function sceneAlpha(f,[a,b]) {
+    if (f < a || f >= b) return 0;
+    const fin = a === 0 ? 1 : clamp((f-a)/6), fout = clamp((b-f)/5);
+    return b === IG ? 1 : Math.min(fin, fout);
+  }
+  function rise(el, f, start, dur=10) {
+    const t = ease(clamp((f-start)/dur));
+    el.style.opacity = t; el.style.transform = `translateY(${(1-t)*50}px)`;
+  }
+  function pop(el, f, start, dur=10) {
+    const t = ease(clamp((f-start)/dur));
+    el.style.transform = `scale(${0.85 + 0.15*t + (f > start+dur ? 0.02*Math.sin((f-start)/4) : 0)})`;
+  }
+
+  window.setFrame = function(real) {
+    const f = real * K;
+    for (const k in S) $(k).style.opacity = sceneAlpha(f, S[k]);
+    $('bar').style.width = (920 * real / (TOTAL-1)) + 'px';
+    // Hook is fully readable at frame 0; the number pulses to stop the scroll.
+    $('s1k').style.opacity = 1; $('s1t').style.opacity = 1;
+    const p = 1 + 0.06*Math.abs(Math.sin(f/7));
+    $('s1n').style.transform = `scale(${f < 75 ? p : 1})`; $('s1n').style.transformOrigin = 'left center';
+    rise($('s2t'), f, 77); rise($('s2s'), f, 100); rise($('s2n'), f, 128); pop($('s2n'), f, 128); rise($('s2r'), f, 150);
+    rise($('s3t'), f, 227);
+    document.querySelectorAll('#s3l li').forEach((li, i) => rise(li, f, 245 + i*24));
+    rise($('s4q'), f, 422); rise($('s4c'), f, 446);
+    // Gold flash on each cut, and a fade to the hook colour at the very end (loop feel).
+    const cuts = [75, 225, 420];
+    let fl = 0; for (const c of cuts) if (f >= c && f < c+4) fl = 0.35*(1-(f-c)/4);
+    $('flash').style.opacity = fl;
+    if (f > IG-15) { const t = (f-(IG-15))/15; $('s4').style.opacity = 1-t; $('s1').style.opacity = t; }
+  };
+  window.TOTAL = TOTAL;
+  setFrame(0);
+</script>
+</body>
+</html>
