@@ -9,3 +9,6 @@ out/
 *.jpg
 !media/**/*.mp4
 !media/**/*.jpg
+
+# downloaded Pixabay tracks (license: no standalone redistribution)
+tools/music/.cache/
