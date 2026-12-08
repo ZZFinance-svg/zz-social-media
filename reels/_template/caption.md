@@ -12,7 +12,7 @@ Z And Z Finance — Sizin etibarlı müttəfiqiniz
 
 <!-- 8–15 hashtags -->
 
-İlk şərh (Instagram firstComment): <!-- the same question as at the end of the video -->
+<!-- Put the same question as at the end of the video into the caption (Buffer first comment needs a paid plan) -->
 
 ## TikTok
 
