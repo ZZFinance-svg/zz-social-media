@@ -39,7 +39,7 @@ Posts with a concrete fine, deadline or amount did best; a pure service ad did w
 - One idea per scene, max ~8 words on screen. Hook 0–3 s, fact, takeaway, question + contact.
 - Topics: fines, deadlines, common mistakes, law changes, myths. The service offer is one line at the end, not the topic.
 - End with a question for the comments ("Şərhdə yazın 👇"); the last frames fade back to the hook (loop).
-- Instagram: post the same question as the first comment (Buffer `metadata.instagram.firstComment`).
+- Put the question in the caption too. Buffer first comment needs a paid plan, so it is not used.
 - The `₼` sign renders badly with the system fonts; write `AZN` or `manat` on screen.
 
 ## Rules
