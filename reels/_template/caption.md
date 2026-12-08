@@ -1,10 +1,29 @@
-# Caption
+# Caption — YYYY-MM-DD — topic (reels)
 
-<!-- Hook: one sentence about the problem -->
+## Instagram
 
-<!-- 2-3 short lines: the key point -->
+<!-- Hook: one strong first sentence with the number / fine / date -->
 
-📞 +994 55 260 06 88
+<!-- 3–6 short paragraphs: the fact, an example, why it matters; the service in one line at the end -->
+
+👉 Pulsuz məsləhət üçün WhatsApp-a yazın: +994 55 260 06 88
 📲 @muhasib_zahir_bagirov
+Z And Z Finance — Sizin etibarlı müttəfiqiniz
 
-#mühasibat #vergi #ƏDV #sahibkar #azərbaycan
+<!-- 8–15 hashtags -->
+
+İlk şərh (Instagram firstComment): <!-- the same question as at the end of the video -->
+
+## TikTok
+
+<!-- 1–2 sentences + CTA + question + 5–8 hashtags -->
+
+TikTok başlığı: <!-- short title -->
+
+---
+
+## Mənbələr
+
+- <!-- official source URL — what was checked, date opened -->
+
+Musiqi: seed N, trek ID "Title" — artist, Pixabay link
