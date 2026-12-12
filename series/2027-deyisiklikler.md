@@ -1,0 +1,56 @@
+# Seriya: "2027-də nə dəyişir?"
+
+Zahir 13.12.2026-da istəyib: 2027-ci il dəyişiklikləri hissə-hissə paylaşılsın,
+hər videonun sonunda növbəti hissə elan olunsun.
+
+- Slot: AXŞAM slotu (YouTube 19:00, Instagram 20:00, TikTok 21:00), hər gün bir hissə, 13.12.2026-dan.
+- Hər hissənin rəqəmləri paylaşımdan əvvəl rəsmi mənbədə (taxes.gov.az, e-qanun.az, president.az, azertac.az) yenidən yoxlanır.
+  Aşağıdakı rəqəmlər xəbər saytlarından toplanıb — rəsmi mənbədə təsdiqlənməyən rəqəm videoya düşmür.
+- Video başlığında / hook-da: "2027 dəyişiklikləri — 1-ci hissə" kimi nişan.
+- Son səhnə (əlaqə blokundan əvvəl, ~2 san): "Növbəti hissədə: <növbəti mövzu>" + "İzləməyi unutmayın".
+  Son hissədə: "Seriyanın sonu. Yeni dəyişikliklər qəbul olunduqca paylaşacağıq."
+- Caption-da da bir sətir: "👉 Növbəti hissə: <mövzu> — sabah".
+- Hissə paylaşılandan sonra aşağıdakı cədvəldə statusu "paylaşıldı (YYYY-MM-DD)" et və həmin PR-da commit et.
+
+## Hissələr
+
+| # | Mövzu | Status |
+|---|-------|--------|
+| 1 | Əmək haqqından gəlir vergisi 3% → 5% | gözləyir |
+| 2 | DSMF haqqını ƏDV depozitindən ödəmək | gözləyir |
+| 3 | Texnopark rezidentlərinə 20 illik güzəştlər | gözləyir |
+| 4+ | Layihədəki dəyişikliklər (aşağıda) — yalnız rəsmi qəbul olunub dərc edilibsə | gözləyir |
+
+### 1. Əmək haqqından gəlir vergisi 3% → 5%
+- Qeyri-neft-qaz, qeyri-dövlət sektoru işçiləri, aylıq gəlir 2500 AZN-dək: 2026 — 3%, 2027 — 5%, 2028-dən — 7%.
+- 2500–8000 AZN: 2027 — 125 AZN + 2500-dən artıq hissənin 10%-i; 8000-dən çox: 675 AZN + 14%.
+- 200 AZN azadolma qalır. Nümunə: 1500 AZN maaş → 2026: 39 AZN, 2027: 65 AZN ((1500−200)×3% / ×5%).
+- Mənbə (xəbər): https://news.day.az/azerinews/1801017.html (09.12.2025 paketi, III oxunuş),
+  https://www.bakupost.az/maasimizin-ne-qederi-vergiye-gedecek-2027-ci-ilden-yeni-qaydalar-quvveye-minir,
+  https://banker.az/2027-ci-ild%C9%99n-vergil%C9%99r-d%C9%99yisir-kiml%C9%99r-daha-cox-kiml%C9%99r-daha-az-od%C9%99y%C9%99c%C9%99k/
+- Rəsmi yoxlama: Vergi Məcəlləsi 101-ci maddə (e-qanun.az), taxes.gov.az FAQ: https://www.taxes.gov.az/uploads/2026/faq/FAQ2026.pdf
+- Növbəti hissə elanı: "ƏDV depozitindən DSMF ödənişi"
+
+### 2. DSMF haqqını ƏDV depozitindən ödəmək
+- Qeyri-neft-qaz özəl sektor: ƏDV depozit hesabındakı sərbəst vəsaitlə işçilərin məcburi DSMF haqqı ödənilə bilər.
+- 01.01.2027-dən 4 il müddətinə; qaydanı icra hakimiyyəti orqanı müəyyən edir.
+- Mənbə (xəbər): https://www.muhasibat.az/milli-meclis-vergi-mecellesi/ (13.07.2026, III oxunuş),
+  https://nettax.az/news-detail/Vergi-Mecellesine-muhum-deyisiklik-qebul-edildi/122
+- Rəsmi yoxlama: 13.07.2026 tarixli 445-VIIQD qanun və fərman — https://www.taxes.gov.az/az/post/4939, https://e-qanun.az/framework/62319
+- Növbəti hissə elanı: "Texnopark rezidentlərinə 20 illik güzəştlər"
+
+### 3. Texnopark rezidentlərinə 20 illik güzəştlər
+- 01.01.2027-dən sertifikat alan özəl texnopark rezidentləri: 20 il mənfəət, əmlak, torpaq vergisindən azad;
+  işçilərin əmək haqqına 20 il 0% gəlir vergisi; sənaye parkı — 10 il.
+- Startaplara innovasiya güzəşti 3 ildən 7 ilə.
+- Mənbə: qanun 476-VIIQD (30.09.2026) — https://amcham.az/en/post/1963,
+  https://www.deloitte.com/az/az/services/tax/perspectives/legislative-news.html
+- Rəsmi yoxlama: president.az / e-qanun.az-da 476-VIIQD mətni.
+- Növbəti hissə elanı: 4-cü hissə rəsmi təsdiqlənibsə onun mövzusu, yoxdursa — bu son hissədir.
+
+### 4+. Layihədə olanlar (noyabr 2026, qəbul statusu təsdiqlənməyib)
+Mənbə: https://banker.az/az%C9%99rbaycanda-2027-ci-ild%C9%99n-vergil%C9%99rd%C9%99-n%C9%99l%C9%99r-d%C9%99yisir/
+- Vergi borcuna gecikmə faizi gündəlik 0,1% → 0,05%
+- Kiçik sahibkarlara 5 il 25% gəlir/mənfəət vergisi güzəşti (şərtlərlə)
+- Sadələşdirilmiş vergi: gözəllik xidməti nağd 8% / nağdsız 6%; kuryer aylıq 15 AZN; taksi 1%
+Bunlar yalnız qanun qəbul olunub rəsmi dərc ediləndən sonra hissə kimi paylaşılır.
