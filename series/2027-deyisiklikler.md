@@ -17,7 +17,7 @@ hər videonun sonunda növbəti hissə elan olunsun.
 | # | Mövzu | Status |
 |---|-------|--------|
 | 1 | Əmək haqqından gəlir vergisi 3% → 5% | paylaşıldı (2026-12-13) |
-| 2 | DSMF haqqını ƏDV depozitindən ödəmək | gözləyir |
+| 2 | DSMF haqqını ƏDV depozitindən ödəmək | paylaşıldı (2026-12-14) |
 | 3 | Texnopark rezidentlərinə 20 illik güzəştlər | gözləyir |
 | 4+ | Layihədəki dəyişikliklər (aşağıda) — yalnız rəsmi qəbul olunub dərc edilibsə | gözləyir |
 
