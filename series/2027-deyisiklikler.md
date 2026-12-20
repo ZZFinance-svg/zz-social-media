@@ -19,7 +19,7 @@ hər videonun sonunda növbəti hissə elan olunsun.
 | 1 | Əmək haqqından gəlir vergisi 3% → 5% | paylaşıldı (2026-12-13) |
 | 2 | DSMF haqqını ƏDV depozitindən ödəmək | paylaşıldı (2026-12-14) |
 | 3 | Texnopark rezidentlərinə 20 illik güzəştlər | paylaşıldı (2026-12-15) |
-| 4+ | Layihədəki dəyişikliklər (aşağıda) — yalnız rəsmi qəbul olunub dərc edilibsə | gözləyir (15.12.2026-da III oxunuşda qəbul edilib; dərc olunmuş mətn 19.12.2026-da tapılmadı) |
+| 4+ | Layihədəki dəyişikliklər (aşağıda) — yalnız rəsmi qəbul olunub dərc edilibsə | gözləyir (15.12.2026-da III oxunuşda qəbul edilib; dərc olunmuş mətn 20.12.2026-da tapılmadı) |
 
 ### 1. Əmək haqqından gəlir vergisi 3% → 5%
 - Qeyri-neft-qaz, qeyri-dövlət sektoru işçiləri, aylıq gəlir 2500 AZN-dək: 2026 — 3%, 2027 — 5%, 2028-dən — 7%.
@@ -50,7 +50,7 @@ hər videonun sonunda növbəti hissə elan olunsun.
 
 ### 4+. Layihədə olanlar (noyabr 2026)
 Status 18.12.2026: Vergi Məcəlləsinə dəyişikliklər büdcə zərfi ilə 15.12.2026-da III oxunuşda qəbul edilib (https://www.meclis.gov.az/news.php?id=7117&lang=az).
-Dərc olunmuş qanun mətni hələ tapılmadı (19.12.2026, 17:45: president.az qanunlar siyahısında — https://president.az/az/documents/category/laws — 19.12.2026-da dərc olunan 3 qanun var, Vergi Məcəlləsi onların arasında yoxdur). President.az / e-qanun.az-da dərc olunan kimi rəqəmlər mətndən yoxlanılıb 4-cü hissə paylaşılır.
+Dərc olunmuş qanun mətni hələ tapılmadı (20.12.2026, 17:42: president.az qanunlar siyahısında — https://president.az/az/documents/category/laws — 19.12.2026-da dərc olunan 3 qanun var, Vergi Məcəlləsi onların arasında yoxdur). President.az / e-qanun.az-da dərc olunan kimi rəqəmlər mətndən yoxlanılıb 4-cü hissə paylaşılır.
 Diqqət: Trend-ə görə 0,1% → 0,05% artıq ödənilmiş verginin gec qaytarılmasına aiddir, vergi borcuna yox (https://az.trend.az/azerbaijan/society/4257757.html).
 Mənbə: https://banker.az/az%C9%99rbaycanda-2027-ci-ild%C9%99n-vergil%C9%99rd%C9%99-n%C9%99l%C9%99r-d%C9%99yisir/
 - Vergi borcuna gecikmə faizi gündəlik 0,1% → 0,05%
