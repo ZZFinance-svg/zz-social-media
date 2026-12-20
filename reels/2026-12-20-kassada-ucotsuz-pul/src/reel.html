@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<!-- Z And Z Finance short reel template (retention-first).
+     Frame-driven: render.js calls window.setFrame(n) for n = 0..TOTAL-1.
+     reel.html#ig -> 18 s (540 frames), reel.html#tt -> 12.5 s (375 frames, no takeaway scene).
+     Each version has its own timeline in real frames.
+     Rules (see README "Retention rules"):
+       - frame 0 already shows the hook (no fade-in from an empty screen): big number / fine / date;
+       - one idea per scene, max ~8 words on screen at once;
+       - the last scene asks a question for the comments, then fades back to the hook look (loop).
+     Replace every TEXT below; keep only verified facts and note the source in caption.md. -->
+<style>
+  :root { --blue:#113057; --gold:#EEAD2C; --white:#ffffff; --soft:#c9d4e3; --red:#e2574c; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--blue);
+    font-family:'Montserrat', 'Inter', sans-serif; color:var(--white); }
+  .scene { position:absolute; inset:0; padding:260px 80px 320px; display:flex; flex-direction:column;
+    justify-content:center; opacity:0; }
+  .brand { position:absolute; top:120px; left:80px; right:80px; display:flex; justify-content:space-between;
+    font-weight:700; font-size:34px; letter-spacing:2px; color:var(--gold); }
+  .brand span:last-child { color:var(--soft); font-weight:500; letter-spacing:0; }
+  .bar { position:absolute; left:80px; height:8px; background:var(--gold); border-radius:4px; top:180px; }
+  .flash { position:absolute; inset:0; background:var(--gold); opacity:0; pointer-events:none; }
+  .kicker { font-size:52px; font-weight:800; color:var(--blue); background:var(--gold); align-self:flex-start;
+    padding:14px 28px; border-radius:16px; }
+  .huge { font-size:210px; white-space:nowrap; font-weight:900; line-height:1; color:var(--gold); margin-top:30px; }
+  h1 { font-size:104px; line-height:1.08; font-weight:900; }
+  h2 { font-size:78px; line-height:1.12; font-weight:800; }
+  .gold { color:var(--gold); }
+  .red { color:var(--red); }
+  .sub { font-size:54px; line-height:1.25; font-weight:600; color:var(--soft); margin-top:36px; }
+  .src { font-size:34px; font-weight:600; color:var(--soft); margin-top:30px; }
+  .q { font-size:64px; line-height:1.2; font-weight:800; background:rgba(255,255,255,.08);
+    border:4px solid var(--gold); border-radius:28px; padding:36px 40px; }
+  .contact { margin-top:44px; font-size:50px; font-weight:700; line-height:1.55; }
+</style>
+</head>
+<body>
+  <div class="brand"><span>Z AND Z FINANCE</span><span>@muhasib_zahir_bagirov</span></div>
+  <div class="bar" id="bar"></div>
+
+  <!-- 1. Hook: visible on frame 0 -->
+  <div class="scene" id="s1">
+    <div class="kicker">Vergi yoxlaması gəldi</div>
+    <div class="huge" id="s1n" style="font-size:380px;margin-top:60px;line-height:.95">10%</div>
+    <div class="huge" style="font-size:130px;margin-top:0;margin-bottom:50px">sanksiya</div>
+    <h1 style="font-size:98px">Kassanızda <span class="gold">uçotsuz pul</span> var?</h1>
+  </div>
+
+  <!-- 2. Fact -->
+  <div class="scene" id="s2">
+    <h2 id="s2t">Uçota alınmayan pulun <span class="gold" style="white-space:nowrap">1000 AZN-dən</span> çox hissəsindən:</h2>
+    <p class="sub" id="s2s" style="font-size:72px;color:#fff;line-height:1.15">1-ci dəfə:<br><span class="gold" style="font-size:190px;font-weight:900">10%</span></p>
+    <p class="sub" id="s2r" style="font-size:72px;color:#fff;line-height:1.15">İl ərzində təkrar:<br><span class="red" style="font-size:190px;font-weight:900">20%</span><span class="src" style="display:block">Mənbə: Vergi Məcəlləsi, 58.8.1 · e-qanun.az</span></p>
+  </div>
+
+  <!-- 3. Example -->
+  <div class="scene" id="s3">
+    <h2 id="s3t">Nümunə: uçotsuz <span class="gold" style="white-space:nowrap">6000 AZN</span></h2>
+    <p class="sub" id="s3s" style="font-size:72px;color:#fff;line-height:1.25">1-ci dəfə:<br><span class="gold" style="font-size:150px;font-weight:900;white-space:nowrap">500 AZN</span></p>
+    <p class="sub" id="s3r" style="font-size:72px;color:#fff;line-height:1.25">Təkrar:<br><span class="red" style="font-size:150px;font-weight:900;white-space:nowrap">1000 AZN</span></p>
+  </div>
+
+  <!-- 4. Takeaway (Instagram / YouTube cut only) -->
+  <div class="scene" id="s6">
+    <h2 id="s6t">Hər gün tutuşdurun:</h2>
+    <p class="sub" id="s6n" style="font-size:92px;color:#fff;font-weight:800;line-height:1.2">kassadakı pul<br><span class="gold">= uçotdakı pul</span></p>
+    <p class="sub" id="s6s" style="font-size:64px"><span class="gold">Fərqi həmin gün tapın ✅</span></p>
+  </div>
+
+  <!-- 5. Question + CTA -->
+  <div class="scene" id="s4">
+    <div class="q" id="s4q">Kassanı nə vaxt sayırsınız: hər gün, yoxsa ayda bir?<br><span class="gold">Şərhdə yazın 👇</span></div>
+    <div class="contact" id="s4c">📞 WhatsApp: +994 55 260 06 88<br>📲 @muhasib_zahir_bagirov<br><span style="font-size:40px;color:var(--soft)">Z And Z Finance — mühasibat</span></div>
+  </div>
+  <div class="flash" id="flash"></div>
+
+<script>
+  const TT = location.hash === '#tt';
+  const TOTAL = TT ? 375 : 540;
+  const S = TT
+    ? { s1:[0,75], s2:[75,170], s3:[170,275], s4:[275,375] }
+    : { s1:[0,80], s2:[80,195], s3:[195,310], s6:[310,420], s4:[420,540] };
+  const clamp = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+  const ease = t => 1 - Math.pow(1-t, 3);
+  const $ = id => document.getElementById(id);
+
+  function sceneAlpha(f,[a,b]) {
+    if (f < a || f >= b) return 0;
+    const fin = a === 0 ? 1 : clamp((f-a)/6), fout = clamp((b-f)/5);
+    return b === TOTAL ? 1 : Math.min(fin, fout);
+  }
+  function rise(el, f, start, dur=10) {
+    const t = ease(clamp((f-start)/dur));
+    el.style.opacity = t; el.style.transform = `translateY(${(1-t)*50}px)`;
+  }
+  window.setFrame = function(f) {
+    for (const k in S) $(k).style.opacity = sceneAlpha(f, S[k]);
+    $('bar').style.width = (920 * f / (TOTAL-1)) + 'px';
+    // Hook is fully readable at frame 0; the number pulses to stop the scroll.
+    const p = 1 + 0.06*Math.abs(Math.sin(f/7));
+    $('s1n').style.transform = `scale(${f < S.s1[1] ? p : 1})`; $('s1n').style.transformOrigin = 'left center';
+    const at = (id, k, d) => S[k] && rise($(id), f, S[k][0] + d);
+    at('s2t','s2',1); at('s2s','s2',14); at('s2r','s2',28);
+    at('s3t','s3',1); at('s3s','s3',10); at('s3r','s3',34);
+    at('s6t','s6',1); at('s6n','s6',8); at('s6s','s6',18);
+    at('s4q','s4',1); at('s4c','s4',16);
+    // Gold flash on each cut, and a fade to the hook at the very end (loop feel).
+    let fl = 0;
+    for (const k in S) { const c = S[k][0]; if (c && f >= c && f < c+4) fl = 0.35*(1-(f-c)/4); }
+    $('flash').style.opacity = fl;
+    if (f > TOTAL-15) { const t = (f-(TOTAL-15))/14; $('s4').style.opacity = 1-t; $('s1').style.opacity = t; }
+  };
+  window.TOTAL = TOTAL;
+  setFrame(0);
+</script>
+</body>
+</html>
