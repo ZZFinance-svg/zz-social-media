@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<!-- 2026-12-21 morning reel: employee entertainment/social expenses (e.g. a New Year party) are not deductible (Tax Code 109.3). reel.html#ig = 18 s, reel.html#tt = 13 s. -->
+<style>
+  :root { --blue:#113057; --gold:#EEAD2C; --white:#ffffff; --soft:#c9d4e3; --red:#e2574c; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--blue);
+    font-family:'Montserrat', 'Inter', sans-serif; color:var(--white); }
+  .scene { position:absolute; inset:0; padding:260px 80px 320px; display:flex; flex-direction:column;
+    justify-content:center; opacity:0; }
+  .brand { position:absolute; top:120px; left:80px; right:80px; display:flex; justify-content:space-between;
+    font-weight:700; font-size:34px; letter-spacing:2px; color:var(--gold); }
+  .brand span:last-child { color:var(--soft); font-weight:500; letter-spacing:0; }
+  .bar { position:absolute; left:80px; height:8px; background:var(--gold); border-radius:4px; top:180px; }
+  .flash { position:absolute; inset:0; background:var(--gold); opacity:0; pointer-events:none; }
+  .kicker { font-size:52px; font-weight:800; color:var(--blue); background:var(--gold); align-self:flex-start;
+    padding:14px 28px; border-radius:16px; }
+  .huge { font-size:210px; white-space:nowrap; font-weight:900; line-height:1; color:var(--gold); margin-top:30px; }
+  h1 { font-size:104px; line-height:1.08; font-weight:900; }
+  h2 { font-size:78px; line-height:1.12; font-weight:800; }
+  .gold { color:var(--gold); }
+  .red { color:var(--red); }
+  .sub { font-size:54px; line-height:1.25; font-weight:600; color:var(--soft); margin-top:36px; }
+  .src { font-size:34px; font-weight:600; color:var(--soft); margin-top:30px; }
+  .q { font-size:64px; line-height:1.2; font-weight:800; background:rgba(255,255,255,.08);
+    border:4px solid var(--gold); border-radius:28px; padding:36px 40px; }
+  .row { display:flex; justify-content:space-between; align-items:center; white-space:nowrap; font-size:56px; font-weight:700;
+    background:rgba(255,255,255,.08); border-radius:24px; padding:34px 36px; margin-bottom:26px; }
+  .row b { font-size:74px; font-weight:900; color:var(--gold); }
+  .row b.red { color:#ff7d72; }
+  .contact { margin-top:44px; font-size:50px; font-weight:700; line-height:1.55; }
+</style>
+</head>
+<body>
+  <div class="brand"><span>Z AND Z FINANCE</span><span>@muhasib_zahir_bagirov</span></div>
+  <div class="bar" id="bar"></div>
+
+  <!-- 1. Hook: visible on frame 0 -->
+  <div class="scene" id="s1">
+    <div class="kicker" id="s1k">MİF YOXSA FAKT?</div>
+    <h1 id="s1t" style="font-size:100px;margin-top:50px">Yeni il korporativi <span class="gold">vergini azaldır?</span></h1>
+    <div class="huge" id="s1n" style="font-size:260px;margin-top:60px;color:#ff7d72">YOX!</div>
+  </div>
+
+  <!-- 2. Fact: Tax Code 109.3 -->
+  <div class="scene" id="s2">
+    <div class="kicker" id="s2k">VERGİ MƏCƏLLƏSİ, 109.3</div>
+    <h2 id="s2t" style="margin-top:50px">İşçilərin <span class="gold">əyləncə</span> və <span class="gold">sosial</span> xərcləri</h2>
+    <h1 id="s2s" style="margin-top:40px;color:#ff7d72">gəlirdən çıxılmır</h1>
+    <p class="src" id="s2r">Mənbə: Vergi Məcəlləsi, maddə 109.3</p>
+  </div>
+
+  <!-- 3. Takeaway -->
+  <div class="scene" id="s3">
+    <h2 id="s3t">Korporativ ziyafət,<br><span class="gold">şou proqramı:</span></h2>
+    <div id="s3a" style="margin-top:50px">
+      <div class="row"><span>Mənfəət vergisi</span><b class="red">azalmır</b></div>
+    </div>
+    <p class="sub" id="s3b">Ödəyin, amma vergi bazası<br>üçün <span class="gold">xərc saymayın.</span></p>
+  </div>
+
+  <!-- 4. Question + CTA -->
+  <div class="scene" id="s4">
+    <div class="q" id="s4q">Şirkətiniz bu il korporativ keçirir?<br><span class="gold">Şərhdə yazın 👇</span></div>
+    <div class="contact" id="s4c">📞 WhatsApp: +994 55 260 06 88<br>📲 @muhasib_zahir_bagirov<br><span style="font-size:40px;color:var(--soft)">Mühasibat uçotu — Z And Z Finance</span></div>
+  </div>
+  <div class="flash" id="flash"></div>
+
+<script>
+  const IG = 540;
+  const TOTAL = location.hash === '#tt' ? 390 : 540;
+  const K = IG / TOTAL;
+  // Scene ranges in IG frames: hook 0-3 s, fact 3-7.7 s, takeaway 7.7-13.7 s, question 13.7-18 s.
+  const S = { s1:[0,90], s2:[90,230], s3:[230,410], s4:[410,540] };
+  const clamp = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+  const ease = t => 1 - Math.pow(1-t, 3);
+  const $ = id => document.getElementById(id);
+
+  function sceneAlpha(f,[a,b]) {
+    if (f < a || f >= b) return 0;
+    const fin = a === 0 ? 1 : clamp((f-a)/6), fout = clamp((b-f)/5);
+    return b === IG ? 1 : Math.min(fin, fout);
+  }
+  function rise(el, f, start, dur=10) {
+    const t = ease(clamp((f-start)/dur));
+    el.style.opacity = t; el.style.transform = `translateY(${(1-t)*50}px)`;
+  }
+  function pop(el, f, start, dur=10) {
+    const t = ease(clamp((f-start)/dur));
+    el.style.transform = `scale(${0.85 + 0.15*t + (f > start+dur ? 0.02*Math.sin((f-start)/4) : 0)})`;
+  }
+
+  window.setFrame = function(real) {
+    const f = real * K;
+    for (const k in S) $(k).style.opacity = sceneAlpha(f, S[k]);
+    $('bar').style.width = (920 * real / (TOTAL-1)) + 'px';
+    // Hook is fully readable at frame 0; the number pulses to stop the scroll.
+    $('s1k').style.opacity = 1; $('s1t').style.opacity = 1;
+    const p = 1 + 0.06*Math.abs(Math.sin(f/7));
+    $('s1n').style.transform = `scale(${f < 90 ? p : 1})`; $('s1n').style.transformOrigin = 'left center';
+    $('s2k').style.opacity = 1;
+    rise($('s2t'), f, 92); rise($('s2s'), f, 110); rise($('s2r'), f, 130);
+    rise($('s3t'), f, 232); rise($('s3a'), f, 244); rise($('s3b'), f, 280);
+    rise($('s4q'), f, 412); rise($('s4c'), f, 428);
+    // Gold flash on each cut, and a fade to the hook colour at the very end (loop feel).
+    const cuts = [90, 230, 410];
+    let fl = 0; for (const c of cuts) if (f >= c && f < c+4) fl = 0.35*(1-(f-c)/4);
+    $('flash').style.opacity = fl;
+    if (f > IG-15) { const t = (f-(IG-15))/15; $('s4').style.opacity = 1-t; $('s1').style.opacity = t; }
+  };
+  window.TOTAL = TOTAL;
+  setFrame(0);
+</script>
+</body>
+</html>
