@@ -19,7 +19,7 @@ hər videonun sonunda növbəti hissə elan olunsun.
 | 1 | Əmək haqqından gəlir vergisi 3% → 5% | paylaşıldı (2026-12-13) |
 | 2 | DSMF haqqını ƏDV depozitindən ödəmək | paylaşıldı (2026-12-14) |
 | 3 | Texnopark rezidentlərinə 20 illik güzəştlər | paylaşıldı (2026-12-15) |
-| 4+ | Layihədəki dəyişikliklər (aşağıda) — yalnız rəsmi qəbul olunub dərc edilibsə | gözləyir (15.12.2026-da III oxunuşda qəbul edilib; dərc olunmuş mətn 21.12.2026-da tapılmadı) |
+| 4+ | Layihədəki dəyişikliklər (aşağıda) — yalnız rəsmi qəbul olunub dərc edilibsə | gözləyir (15.12.2026-da III oxunuşda qəbul edilib; dərc olunmuş mətn 22.12.2026, 17:45-də tapılmadı) |
 
 ### 1. Əmək haqqından gəlir vergisi 3% → 5%
 - Qeyri-neft-qaz, qeyri-dövlət sektoru işçiləri, aylıq gəlir 2500 AZN-dək: 2026 — 3%, 2027 — 5%, 2028-dən — 7%.
