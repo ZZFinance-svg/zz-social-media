@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<!-- 2026-12-25 morning reel: overpaid tax is first offset against other tax debts, the rest is refunded within 45 days of a written application (Tax Code 87.1.1, 87.3); 0.1% per day is paid to the taxpayer if late (59.3); the claim can be made within 5 years (85.5). reel.html#ig = 18 s, reel.html#tt = 8 s. Animated background (odd date). -->
+<style>
+  :root { --blue:#113057; --gold:#EEAD2C; --white:#ffffff; --soft:#c9d4e3; --red:#ff7d72; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--blue);
+    font-family:'Montserrat', 'Inter', sans-serif; color:var(--white); }
+  .bg { position:absolute; border-radius:50%; background:radial-gradient(circle, rgba(238,173,44,.18), rgba(238,173,44,0) 70%); }
+  .scene { position:absolute; inset:0; padding:260px 80px 320px; display:flex; flex-direction:column;
+    justify-content:center; opacity:0; }
+  .brand { position:absolute; top:120px; left:80px; right:80px; display:flex; justify-content:space-between;
+    font-weight:700; font-size:34px; letter-spacing:2px; color:var(--gold); z-index:2; }
+  .brand span:last-child { color:var(--soft); font-weight:500; letter-spacing:0; }
+  .bar { position:absolute; left:80px; height:8px; background:var(--gold); border-radius:4px; top:180px; z-index:2; }
+  .flash { position:absolute; inset:0; background:var(--gold); opacity:0; pointer-events:none; }
+  .kicker { font-size:50px; font-weight:800; color:var(--blue); background:var(--gold); align-self:flex-start;
+    padding:14px 28px; border-radius:16px; }
+  .huge { font-size:300px; white-space:nowrap; font-weight:900; line-height:1; color:var(--gold); }
+  h1 { font-size:110px; line-height:1.08; font-weight:900; }
+  h2 { font-size:80px; line-height:1.12; font-weight:800; }
+  .gold { color:var(--gold); }
+  .red { color:var(--red); }
+  .sub { font-size:56px; line-height:1.25; font-weight:700; color:var(--soft); }
+  .src { font-size:36px; font-weight:600; color:var(--soft); margin-top:30px; }
+  .loop { font-size:56px; font-weight:800; color:var(--blue); background:var(--white); align-self:flex-start;
+    padding:16px 30px; border-radius:18px; margin-top:50px; }
+  .q { font-size:62px; line-height:1.2; font-weight:800; background:rgba(255,255,255,.08);
+    border:4px solid var(--gold); border-radius:28px; padding:36px 40px; }
+  .row { display:flex; justify-content:space-between; align-items:center; white-space:nowrap; font-size:56px; font-weight:700;
+    background:rgba(255,255,255,.08); border-radius:24px; padding:34px 36px; margin-bottom:26px; }
+  .row b { font-size:76px; font-weight:900; color:var(--gold); }
+  .row b.red { color:var(--red); }
+  .send { font-size:52px; font-weight:800; color:var(--gold); margin-top:40px; }
+  .contact { margin-top:30px; font-size:50px; font-weight:700; line-height:1.55; }
+</style>
+</head>
+<body>
+  <div class="bg" id="bg1" style="width:900px;height:900px"></div>
+  <div class="bg" id="bg2" style="width:700px;height:700px"></div>
+  <div class="brand"><span>Z AND Z FINANCE</span><span>@z_z_finance</span></div>
+  <div class="bar" id="bar"></div>
+
+  <!-- 1. Hook (5 words, visible on frame 0) + open loop -->
+  <div class="scene" id="s1">
+    <h1 id="s1t">Artıq verginiz</h1>
+    <div class="huge" id="s1n" style="margin-top:30px;font-size:340px">45</div>
+    <h1 id="s1s" style="margin-top:20px">gündə <span class="gold">qayıdır</span></h1>
+    <div class="loop" id="s1l">1 şərtlə! Cavab sonda 👀</div>
+  </div>
+
+  <!-- 2. Offset first: 87.1.1 -->
+  <div class="scene" id="s2">
+    <div class="kicker">VERGİ MƏCƏLLƏSİ, 87.1.1</div>
+    <h2 id="s2t" style="margin-top:50px">Vergini <span class="gold">artıq</span> ödəmisiniz?</h2>
+    <h2 id="s2s" style="margin-top:50px">Əvvəlcə digər <span class="gold">vergi borcunuza</span> silinir</h2>
+  </div>
+
+  <!-- 3. Refund 45 days: 87.3 -->
+  <div class="scene" id="s3">
+    <div class="kicker">MADDƏ 87.3</div>
+    <h2 id="s3t" style="margin-top:50px">Qalan məbləğ</h2>
+    <div class="huge" id="s3n" style="margin-top:20px;font-size:220px">45 gün</div>
+    <h2 id="s3s" style="margin-top:20px">ərzində <span class="gold">qaytarılır</span></h2>
+  </div>
+
+  <!-- 4. Interest + 5 years: 59.3, 85.5 -->
+  <div class="scene" id="s4">
+    <div class="kicker">MADDƏ 59.3 · 85.5</div>
+    <div id="s4a" style="margin-top:50px">
+      <div class="row"><span>Gecikərsə, sizə</span><b>0,1%/gün</b></div>
+    </div>
+    <div id="s4b">
+      <div class="row"><span>Tələb müddəti</span><b>5 il</b></div>
+    </div>
+    <p class="src" id="s4r">Faiz ərizə tarixindən hesablanır</p>
+  </div>
+
+  <!-- 5. Answer to the open loop -->
+  <div class="scene" id="s5">
+    <div class="kicker">ŞƏRT</div>
+    <h1 id="s5t" style="margin-top:50px"><span class="gold">YAZILI ƏRİZƏ</span> verin</h1>
+    <p class="sub" id="s5s" style="margin-top:40px">Pul vergi ödəyicisinin yazılı ərizəsinə əsasən qaytarılır.</p>
+    <p class="src" id="s5r">Mənbə: Vergi Məcəlləsi, 87.3</p>
+  </div>
+
+  <!-- 6. Choice question + share + contact -->
+  <div class="scene" id="s6">
+    <div class="q" id="s6q">Artıq vergini geri istəmisiniz?<br>1) Bəli 2) Xeyr<br><span class="gold">1 yoxsa 2? Şərhdə yazın 👇</span></div>
+    <div class="send" id="s6s">📤 Sahibkar dostunuza göndərin</div>
+    <div class="contact" id="s6c">📞 WhatsApp: +994 55 260 06 88<br>📲 Instagram: @z_z_finance<br><span style="font-size:40px;color:var(--soft)">Mühasibat və vergi — Z And Z Finance</span></div>
+  </div>
+  <div class="flash" id="flash"></div>
+
+<script>
+  const TT = location.hash === '#tt';
+  const TOTAL = TT ? 240 : 540;
+  // Scene ranges in frames (30 fps). IG 18 s, TT 8 s (s2 and s4 skipped). A visible change at least every ~2 s.
+  const S = TT ? { s1:[0,60], s3:[60,115], s5:[115,170], s6:[170,240], s2:[-1,-1], s4:[-1,-1] }
+               : { s1:[0,90], s2:[90,180], s3:[180,255], s4:[255,345], s5:[345,435], s6:[435,540] };
+  const clamp = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+  const ease = t => 1 - Math.pow(1-t, 3);
+  const $ = id => document.getElementById(id);
+  const at = (k, p) => S[k][0] + p * (S[k][1] - S[k][0]);
+
+  function sceneAlpha(f,[a,b]) {
+    if (f < a || f >= b) return 0;
+    const fin = a === 0 ? 1 : clamp((f-a)/5), fout = clamp((b-f)/4);
+    return b === TOTAL ? 1 : Math.min(fin, fout);
+  }
+  function rise(el, f, start, dur=8) {
+    const t = ease(clamp((f-start)/dur));
+    el.style.opacity = t; el.style.transform = `translateY(${(1-t)*50}px)`;
+  }
+
+  window.setFrame = function(f) {
+    for (const k in S) $(k).style.opacity = sceneAlpha(f, S[k]);
+    $('bar').style.width = (920 * f / (TOTAL-1)) + 'px';
+    $('bg1').style.left = (200 + 260*Math.sin(f/60)) + 'px'; $('bg1').style.top = (300 + 200*Math.cos(f/80)) + 'px';
+    $('bg2').style.left = (-100 + 200*Math.cos(f/70)) + 'px'; $('bg2').style.top = (1100 + 180*Math.sin(f/50)) + 'px';
+    // Hook: fully readable at frame 0; number pulses (stays within the frame); loop badge at half of scene 1.
+    $('s1t').style.opacity = 1; $('s1s').style.opacity = 1;
+    $('s1n').style.transformOrigin = 'left center';
+    $('s1n').style.transform = `scale(${f < S.s1[1] ? 1 + 0.05*Math.abs(Math.sin(f/7)) : 1})`;
+    if (f < S.s1[1]) rise($('s1l'), f, at('s1', 0.45)); else $('s1l').style.opacity = 1;
+    if (!TT) { rise($('s2t'), f, S.s2[0]+2); rise($('s2s'), f, at('s2', 0.4)); }
+    rise($('s3t'), f, S.s3[0]+2); rise($('s3n'), f, at('s3', 0.2)); rise($('s3s'), f, at('s3', 0.45));
+    if (!TT) { rise($('s4a'), f, S.s4[0]+2); rise($('s4b'), f, at('s4', 0.4)); rise($('s4r'), f, at('s4', 0.6)); }
+    rise($('s5t'), f, S.s5[0]+2); rise($('s5s'), f, at('s5', 0.3)); rise($('s5r'), f, at('s5', 0.55));
+    rise($('s6q'), f, S.s6[0]+2); rise($('s6s'), f, at('s6', 0.3)); rise($('s6c'), f, at('s6', 0.45));
+    let fl = 0; for (const k of ['s2','s3','s4','s5','s6']) { const c = S[k][0]; if (c > 0 && f >= c && f < c+4) fl = 0.35*(1-(f-c)/4); }
+    $('flash').style.opacity = fl;
+    const L = TT ? 10 : 15;
+    if (f > TOTAL-L) { const t = (f-(TOTAL-L))/L; $('s6').style.opacity = 1-t; $('s1').style.opacity = t; $('s1l').style.opacity = 0; }
+  };
+  window.TOTAL = TOTAL;
+  setFrame(0);
+</script>
+</body>
+</html>
