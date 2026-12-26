@@ -6,6 +6,7 @@ Hook analizi (son 14 gün, Buffer "Avg. Watch Time"): ən yaxşı 3 — IG 16.12
 (hookscore.py / beats.py / caption.py işlədilmədi — ZZFinance-svg/Zahir reposu bu sessiyada əlavə olunmadı: add_repo aləti yoxdur.)
 Seriya "2027-də nə dəyişir?": 4-cü hissə gözləyir — e-qanun.az-dakı Vergi Məcəlləsinin cari mətnində 26.12.2026, ~17:50-də son dəyişiklik qanunu hələ 492-VIIQD-dir (büdcə zərfi ilə qəbul olunan dəyişikliklər daxil edilməyib). Bu gün adi axşam mövzusu.
 Format: Instagram/YouTube 18 san, TikTok 8 san; hər ~2 saniyədə vizual dəyişiklik; son kadrlar hook-a qayıdır.
+Buffer: TikTok 6b2fc5796a8dfd2bf73c68d1 (19:00), YouTube 6b2fc57a6a8dfd2bf73c68e1 (limitə görə 19:00-dan 22:25-ə keçirildi: son 24 saatda kanalda 2 video). Instagram/Facebook/LinkedIn — Composio, 19:00 (publish/2026-12-26-axsam.json).
 Fon: real kadr — Pixabay "Calculator, Numeric Keypad, Number" (video 9788), https://pixabay.com/videos/calculator-numeric-keypad-number-9788/ — üzərində #113057, 72% qat.
 
 ## Instagram
@@ -40,7 +41,7 @@ TikTok başlığı: Sizə 100 AZN sanksiya gəlir?
 
 ## YouTube Shorts
 
-Başlıq: ƏDV ödəyicisi: debitor-kreditor məlumatı verilməsə 100 AZN cərimə #shorts
+Başlıq: ƏDV: debitor-kreditor məlumatı verilməsə 100 AZN cərimə #shorts
 
 Təsvir: ƏDV ödəyiciləri vergi ili üzrə debitor və kreditor borcları barədə məlumatı vergi orqanına təqdim edir (Vergi Məcəlləsi, 16.10) — mənfəət vergisi bəyannaməsi ilə eyni gündə, yəni 31 martadək (149.2). Təqdim edilməsə, 100 manat maliyyə sanksiyası (57.6). Borc siyahınız hazırdır? 1) Bəli 2) Yox — 1 yoxsa 2? Şərhdə yazın 👇
 Pulsuz məsləhət: WhatsApp +994 55 260 06 88 · Instagram @z_z_finance
