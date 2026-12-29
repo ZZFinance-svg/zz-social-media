@@ -7,7 +7,7 @@
 <!-- 3–6 short paragraphs: the fact, an example, why it matters; the service in one line at the end -->
 
 👉 Pulsuz məsləhət üçün WhatsApp-a yazın: +994 55 260 06 88
-📲 @muhasib_zahir_bagirov
+📲 @z_z_finance
 Z And Z Finance — Sizin etibarlı müttəfiqiniz
 
 <!-- 8–15 hashtags -->

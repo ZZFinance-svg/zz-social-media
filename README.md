@@ -28,7 +28,7 @@ tools/music/
   (`--synth` forces it). `--info --seed N` prints the choice; note it in caption.md.
 - Instagram version 15–20 s, TikTok 10–15 s (template: `reels/_template/src`, 18 s / 12 s)
 - Brand colors: dark blue `#113057`, gold `#EEAD2C`
-- Contact block: +994 55 260 06 88, @muhasib_zahir_bagirov
+- Contact block: +994 55 260 06 88, @z_z_finance
 
 ## Retention rules
 
