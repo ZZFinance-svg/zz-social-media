@@ -19,7 +19,9 @@ hər videonun sonunda növbəti hissə elan olunsun.
 | 1 | Əmək haqqından gəlir vergisi 3% → 5% | paylaşıldı (2026-12-13) |
 | 2 | DSMF haqqını ƏDV depozitindən ödəmək | paylaşıldı (2026-12-14) |
 | 3 | Texnopark rezidentlərinə 20 illik güzəştlər | paylaşıldı (2026-12-15) |
-| 4+ | Layihədəki dəyişikliklər (aşağıda) — yalnız rəsmi qəbul olunub dərc edilibsə | gözləyir (15.12.2026-da III oxunuşda qəbul edilib; e-qanun.az-dakı Vergi Məcəlləsi mətnində 26.12.2026, 17:50-də hələ yoxdur — son dəyişiklik 492-VIIQD; president.az qanunlar siyahısında 27.12.2026, 17:50-də də yoxdur — son dərc 25.12.2026) |
+| 4 | Elektron əmtəə-nəqliyyat qaiməsi olmayan yükə 2% sanksiya | paylaşıldı (2026-12-29) |
+| 5 | Beynəlxalq yükdaşımaya 50% vergi güzəşti (3 il) | gözləyir (rəsmi dərc olunub: 554-VIIQD, 29.12.2026) |
+| 6+ | Digər layihədəki dəyişikliklər (aşağıda) — yalnız rəsmi qəbul olunub dərc edilibsə | gözləyir (15.12.2026-da III oxunuşda qəbul edilib; e-qanun.az-dakı Vergi Məcəlləsi mətnində 26.12.2026, 17:50-də hələ yoxdur — son dəyişiklik 492-VIIQD; president.az qanunlar siyahısında 27.12.2026, 17:50-də də yoxdur — son dərc 25.12.2026; 29.12.2026-da dərc olunan 553-VIIQD və 554-VIIQD qanunlarında bu rəqəmlər yoxdur) |
 
 ### 1. Əmək haqqından gəlir vergisi 3% → 5%
 - Qeyri-neft-qaz, qeyri-dövlət sektoru işçiləri, aylıq gəlir 2500 AZN-dək: 2026 — 3%, 2027 — 5%, 2028-dən — 7%.
@@ -48,7 +50,18 @@ hər videonun sonunda növbəti hissə elan olunsun.
 - Rəsmi yoxlama: president.az / e-qanun.az-da 476-VIIQD mətni.
 - Növbəti hissə elanı: 4-cü hissə rəsmi təsdiqlənibsə onun mövzusu, yoxdursa — bu son hissədir.
 
-### 4+. Layihədə olanlar (noyabr 2026)
+### 4. Elektron əmtəə-nəqliyyat qaiməsi olmayan yükə 2% sanksiya
+- Vergi Məcəlləsi 58.13-2: qaimə tərtib edilmədən avtomobillə daşınıb təqdim edilən malların ümumi dəyərinin 2%-i, malı təqdim edən vergi ödəyicisinə.
+- Orta və iri: 01.07.2027-dən; digər (mikro, kiçik): 01.08.2028-dən.
+- Mənbə (rəsmi): 554-VIIQD, 22.12.2026 — https://president.az/az/articles/view/75753
+- Növbəti hissə elanı: "Beynəlxalq yükdaşımaya 50% vergi güzəşti"
+
+### 5. Beynəlxalq yükdaşımaya 50% vergi güzəşti
+- Avtomobillə beynəlxalq yük daşıyan fərdi sahibkarın gəlirinin (102.1.54), hüquqi şəxsin mənfəətinin (106.1.45) 50%-i 01.01.2027-dən 3 il vergidən azaddır (yalnız həmin fəaliyyətdən).
+- Əlavə: Avro-6 dartıcı, qoşqu və yarımqoşquların (7 ilədək) idxalı 01.02.2027-dən 3 il ƏDV-dən azaddır (164.1.67; siyahını Nazirlər Kabineti təsdiq edir).
+- Mənbə (rəsmi): 554-VIIQD — https://president.az/az/articles/view/75753
+
+### 6+. Layihədə olanlar (noyabr 2026)
 Status 18.12.2026: Vergi Məcəlləsinə dəyişikliklər büdcə zərfi ilə 15.12.2026-da III oxunuşda qəbul edilib (https://www.meclis.gov.az/news.php?id=7117&lang=az).
 Dərc olunmuş qanun mətni hələ tapılmadı (21.12.2026, 17:45: president.az qanunlar siyahısında — https://president.az/az/documents/category/laws — 19.12 və 21.12.2026-da dərc olunan qanunlar arasında Vergi Məcəlləsi yoxdur). President.az / e-qanun.az-da dərc olunan kimi rəqəmlər mətndən yoxlanılıb 4-cü hissə paylaşılır.
 Diqqət: Trend-ə görə 0,1% → 0,05% artıq ödənilmiş verginin gec qaytarılmasına aiddir, vergi borcuna yox (https://az.trend.az/azerbaijan/society/4257757.html).
