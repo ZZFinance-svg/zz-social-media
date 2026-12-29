@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<!-- 2026-12-29 morning reel: late salary = at least 1% per day compensation to the employee (Labor Code 172.5); payday on a holiday = pay the day before (172.3). reel.html#ig = 19 s, reel.html#tt = 8.6 s. Scenes and subtitles follow the voiceover word timings. Animated background (odd date). -->
+<style>
+  :root { --blue:#113057; --gold:#EEAD2C; --white:#ffffff; --soft:#c9d4e3; --red:#ff7d72; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--blue);
+    font-family:'Montserrat', 'Inter', sans-serif; color:var(--white); }
+  .bg { position:absolute; border-radius:50%; background:radial-gradient(circle, rgba(238,173,44,.18), rgba(238,173,44,0) 70%); }
+  .scene { position:absolute; inset:0; padding:230px 80px 500px; display:flex; flex-direction:column;
+    justify-content:center; opacity:0; }
+  .brand { position:absolute; top:120px; left:80px; right:80px; display:flex; justify-content:space-between;
+    font-weight:700; font-size:34px; letter-spacing:2px; color:var(--gold); z-index:2; }
+  .brand span:last-child { color:var(--soft); font-weight:500; letter-spacing:0; }
+  .bar { position:absolute; left:80px; height:8px; background:var(--gold); border-radius:4px; top:180px; z-index:2; }
+  .flash { position:absolute; inset:0; background:var(--gold); opacity:0; pointer-events:none; }
+  .kicker { font-size:50px; font-weight:800; color:var(--blue); background:var(--gold); align-self:flex-start;
+    padding:14px 28px; border-radius:16px; }
+  .huge { font-size:134px; white-space:nowrap; font-weight:900; line-height:1.1; color:var(--gold); align-self:flex-start; }
+  h1 { font-size:108px; line-height:1.08; font-weight:900; }
+  h2 { font-size:84px; line-height:1.14; font-weight:800; }
+  .gold { color:var(--gold); }
+  .red { color:var(--red); }
+  .sub { font-size:56px; line-height:1.25; font-weight:700; color:var(--soft); }
+  .src { font-size:36px; font-weight:600; color:var(--soft); margin-top:36px; }
+  .loop { font-size:51px; white-space:nowrap; font-weight:800; color:var(--blue); background:var(--white); align-self:flex-start;
+    padding:16px 30px; border-radius:18px; margin-top:50px; }
+  .q { font-size:57px; line-height:1.25; font-weight:800; background:rgba(255,255,255,.08);
+    border:4px solid var(--gold); border-radius:28px; padding:36px 40px; }
+  .row { display:flex; justify-content:space-between; align-items:center; white-space:nowrap; font-size:58px; font-weight:700;
+    background:rgba(255,255,255,.08); border-radius:24px; padding:34px 36px; margin-bottom:28px; }
+  .row b { font-size:76px; font-weight:900; }
+  .row.total { background:var(--gold); color:var(--blue); }
+  .send { font-size:52px; font-weight:800; color:var(--gold); margin-top:36px; }
+  .contact { margin-top:26px; font-size:50px; font-weight:700; line-height:1.5; }
+  .cap { position:absolute; left:60px; right:60px; top:1480px; height:120px; display:flex; align-items:center;
+    justify-content:center; gap:16px; font-size:52px; font-weight:800; white-space:nowrap; z-index:3; }
+  .cap div { background:rgba(5,16,32,.82); border-radius:20px; padding:16px 30px; }
+</style>
+</head>
+<body>
+  <div class="bg" id="bg1" style="width:900px;height:900px"></div>
+  <div class="bg" id="bg2" style="width:700px;height:700px"></div>
+  <div class="brand"><span>Z AND Z FINANCE</span><span>@z_z_finance</span></div>
+  <div class="bar" id="bar"></div>
+
+  <!-- 1. Hook, visible on frame 0 + open loop -->
+  <div class="scene" id="s1">
+    <h1>Maaşı gecikdirir&shy;siniz?</h1>
+    <div class="huge" id="s1n" style="margin-top:40px">1 GÜN = 1%</div>
+    <div class="loop" id="s1l">Pul kimə çatır? Cavab sonda 👀</div>
+  </div>
+
+  <!-- 2. Fact: Labor Code 172.5 -->
+  <div class="scene" id="s2">
+    <div class="kicker">MADDƏ 172.5</div>
+    <h2 id="s2t" style="margin-top:50px">Hər gecikən gün üçün ödənc:</h2>
+    <h2 id="s2s" style="margin-top:36px">maaşın <span class="gold">ən azı 1%-i</span></h2>
+    <p class="src" id="s2r">Mənbə: Əmək Məcəlləsi, 172.5 (e-qanun.az)</p>
+  </div>
+
+  <!-- 3. Example -->
+  <div class="scene" id="s3">
+    <div class="kicker">NÜMUNƏ</div>
+    <div style="margin-top:50px">
+      <div class="row" id="s3a"><span>Maaş</span><b>1 000 AZN</b></div>
+      <div class="row" id="s3b"><span>Gecikmə</span><b>10 gün</b></div>
+      <div class="row total" id="s3c"><span>Ən azı</span><b id="s3n">100 AZN</b></div>
+    </div>
+  </div>
+
+  <!-- 4. Payday on a holiday: Labor Code 172.3 -->
+  <div class="scene" id="s4">
+    <div class="kicker">MADDƏ 172.3</div>
+    <h2 id="s4t" style="margin-top:50px">Ödəniş günü bayrama düşür?</h2>
+    <h2 id="s4s" style="margin-top:40px"><span class="gold">Əvvəlki gün verin</span></h2>
+  </div>
+
+  <!-- 5. Answer to the open loop -->
+  <div class="scene" id="s5">
+    <div class="kicker">PUL KİMƏ ÇATIR?</div>
+    <h1 id="s5t" style="margin-top:50px">Dövlətə yox,</h1>
+    <h1 id="s5s" style="margin-top:20px;font-size:150px;line-height:1.25"><span class="gold">İŞÇİYƏ</span></h1>
+    <p class="sub" id="s5u" style="margin-top:36px">işəgötürənin təqsiri olanda</p>
+  </div>
+
+  <!-- 6. Choice question + share + contact -->
+  <div class="scene" id="s6">
+    <div class="q" id="s6q">Maaşı ayda neçə dəfə verirsiniz?<br><span class="gold">1 yoxsa 2? Şərhdə yazın 👇</span></div>
+    <div class="send" id="s6s">📤 Sahibkar dostunuza göndərin</div>
+    <div class="contact" id="s6c">📞 WhatsApp: +994 55 260 06 88<br>📲 Instagram: @z_z_finance</div>
+  </div>
+  <div class="cap" id="cap"></div>
+  <div class="flash" id="flash"></div>
+
+<script>
+  const TT = location.hash === '#tt';
+  const TOTAL = TT ? 258 : 570;
+  // Scene ranges in frames (30 fps), cut on the voiceover.
+  const S = TT ? { s1:[0,55], s2:[55,126], s5:[126,190], s6:[190,258] }
+               : { s1:[0,68], s2:[68,140], s3:[140,269], s4:[269,361], s5:[361,459], s6:[459,570] };
+  // Subtitle lines: [word, start s, end s], from the ElevenLabs word timings.
+  const W = TT ? [
+    [['Maaşı',0,.4],['gecikdirirsiniz?',.48,1.76]],
+    [['Hər',1.84,2],['gün',2.08,2.32],['ən',2.4,2.48],['azı',2.56,2.8],['1%',2.88,3.36],['ödənc.',3.44,4.16]],
+    [['Dövlətə',4.2,4.64],['yox,',4.72,5.2],['işçiyə!',5.32,6.32]],
+    [['Sualınız',6.36,6.8],['varsa,',6.88,7.44],['yazın.',7.48,8.08]] ]
+  : [
+    [['Maaşı',0,.32],['gecikdirirsiniz?',.4,1.6]],
+    [['Hər',1.84,2],['gün',2.08,2.16],['üçün',2.24,2.56],['ən',2.6,2.72],['azı',2.88,3.04]],
+    [['1%',3.12,3.6],['ödənc',3.64,4],['var.',4.12,4.64]],
+    [['1000',4.72,4.8],['manat',4.88,5.2],['maaş',5.28,5.68]],
+    [['10',5.76,5.84],['gün',5.92,6.08],['geciksə,',6.16,6.84]],
+    [['bu,',7.04,7.24],['ən',7.28,7.44],['azı',7.56,7.68],['100',7.76,7.92],['manatdır.',8,8.96]],
+    [['Ödəniş',9,9.36],['günü',9.44,9.6],['bayramdırsa,',9.68,10.64]],
+    [['əvvəlki',10.72,11.12],['gün',11.2,11.28],['verin.',11.36,12]],
+    [['Pul',12.04,12.16],['kimə',12.24,12.48],['çatır?',12.56,13.2]],
+    [['Dövlətə',13.28,13.76],['yox,',13.8,14.24],['işçiyə.',14.36,15.28]],
+    [['Sualınız',15.32,15.76],['varsa,',15.88,16.4],['bizə',16.48,16.64],['yazın.',16.68,17.28]] ];
+  const clamp = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+  const ease = t => 1 - Math.pow(1-t, 3);
+  const $ = id => document.getElementById(id);
+
+  function sceneAlpha(f,[a,b]) {
+    if (f < a || f >= b) return 0;
+    const fin = a === 0 ? 1 : clamp((f-a)/5), fout = clamp((b-f)/4);
+    return b === TOTAL ? 1 : Math.min(fin, fout);
+  }
+  function rise(id, f, start, dur=8) {
+    const el = $(id), t = ease(clamp((f-start)/dur));
+    el.style.opacity = t; el.style.transform = `translateY(${(1-t)*50}px)`;
+  }
+  const from = (k, d) => S[k] ? S[k][0] + d : 0;
+
+  window.setFrame = function(f) {
+    for (const k in S) $(k).style.opacity = sceneAlpha(f, S[k]);
+    $('bar').style.width = (920 * f / (TOTAL-1)) + 'px';
+    $('bg1').style.left = (200 + 260*Math.sin(f/60)) + 'px'; $('bg1').style.top = (300 + 200*Math.cos(f/80)) + 'px';
+    $('bg2').style.left = (-100 + 200*Math.cos(f/70)) + 'px'; $('bg2').style.top = (1100 + 180*Math.sin(f/50)) + 'px';
+    $('s1n').style.transformOrigin = 'left center';
+    $('s1n').style.transform = `scale(${f < S.s1[1] ? 1 + 0.05*Math.abs(Math.sin(f/7)) : 1})`;
+    if (f < S.s1[1]) rise('s1l', f, 20); else $('s1l').style.opacity = 1;
+    rise('s2t', f, from('s2',2)); rise('s2s', f, from('s2',22)); rise('s2r', f, from('s2',34));
+    rise('s3a', f, from('s3',2)); rise('s3b', f, from('s3',32)); rise('s3c', f, from('s3',72));
+    $('s3n').textContent = Math.round(100*ease(clamp((f-from('s3',72))/24))) + ' AZN';
+    rise('s4t', f, from('s4',2)); rise('s4s', f, from('s4',50));
+    const ans = TT ? 4 : 36;
+    rise('s5t', f, from('s5',ans)); rise('s5s', f, from('s5',ans+(TT?26:32))); rise('s5u', f, from('s5',ans+(TT?36:44)));
+    rise('s6q', f, from('s6',2)); rise('s6s', f, from('s6',16)); rise('s6c', f, from('s6',26));
+    // Subtitles: a line stays until the next one starts; a word turns gold when spoken.
+    const s = f/30, i = W.findLastIndex(l => s >= l[0][1]);
+    const line = i < 0 || s > W[W.length-1].at(-1)[2] + .2 ? null : W[i];
+    $('cap').innerHTML = line ? '<div>' + line.map(w => `<span style="color:${s >= w[1] ? 'var(--gold)' : '#fff'}">${w[0]}</span>`).join(' ') + '</div>' : '';
+    let fl = 0; for (const k in S) { const c = S[k][0]; if (c && f >= c && f < c+4) fl = 0.35*(1-(f-c)/4); }
+    $('flash').style.opacity = fl;
+    const L = 10;
+    if (f > TOTAL-L) { const t = (f-(TOTAL-L))/L; $('s6').style.opacity = 1-t; $('s1').style.opacity = t; $('s1l').style.opacity = 0; }
+  };
+  window.TOTAL = TOTAL;
+  setFrame(0);
+</script>
+</body>
+</html>
