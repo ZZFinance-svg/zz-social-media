@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<!-- 2026-12-31 morning reel: greeting for 31 December (World Azerbaijanis Solidarity Day) and New Year 2027.
+     Fully drawn in the page (night sky, snow, gold sparkles, fireworks, logo), no background video.
+     reel.html#ig = 21 s (Instagram / YouTube), reel.html#tt = 12 s (TikTok). Deterministic: window.setFrame(n). -->
+<style>
+  :root { --blue:#113057; --gold:#EEAD2C; --white:#ffffff; --soft:#c9d4e3; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:#0a1f3d;
+    font-family:'Montserrat', 'Inter', sans-serif; color:var(--white); }
+  #sky { position:absolute; inset:0; }
+  .brand { position:absolute; top:120px; left:80px; right:80px; display:flex; justify-content:space-between;
+    font-weight:700; font-size:34px; letter-spacing:2px; color:var(--gold); z-index:2; }
+  .brand span:last-child { color:var(--soft); font-weight:500; letter-spacing:0; }
+  .scene { position:absolute; inset:0; padding:260px 80px 420px; display:flex; flex-direction:column;
+    justify-content:center; align-items:center; text-align:center; opacity:0; z-index:2; }
+  .logo { width:300px; height:300px; border-radius:64px; box-shadow:0 0 90px rgba(238,173,44,.55); }
+  .year { font-size:300px; font-weight:900; line-height:1; color:var(--gold);
+    text-shadow:0 0 60px rgba(238,173,44,.6); letter-spacing:6px; }
+  h1 { font-size:96px; line-height:1.12; font-weight:900; }
+  h2 { font-size:70px; line-height:1.2; font-weight:800; }
+  .gold { color:var(--gold); }
+  .sub { font-size:56px; line-height:1.3; font-weight:700; color:var(--soft); }
+  .pill { font-size:50px; font-weight:800; color:var(--blue); background:var(--gold);
+    padding:16px 34px; border-radius:18px; }
+  .flag { display:flex; width:420px; height:26px; border-radius:13px; overflow:hidden; margin:44px 0; }
+  .flag i { flex:1; } .flag i:nth-child(1){background:#00b5e2} .flag i:nth-child(2){background:#ef3340} .flag i:nth-child(3){background:#509e2f}
+  .contact { margin-top:40px; font-size:48px; font-weight:700; line-height:1.5; color:var(--soft); }
+</style>
+</head>
+<body>
+  <canvas id="sky" width="1080" height="1920"></canvas>
+  <div class="brand"><span>Z AND Z FINANCE</span><span>@z_z_finance</span></div>
+
+  <!-- 1. Hook on frame 0: logo + 2027 -->
+  <div class="scene" id="s1">
+    <img class="logo" id="s1l" src="logo.png">
+    <div class="year" id="s1y" style="margin-top:60px">2027</div>
+    <h1 id="s1t" style="margin-top:30px">Hörmətli izləyicilər!</h1>
+  </div>
+
+  <!-- 2. Occasion -->
+  <div class="scene" id="s2">
+    <div class="pill" id="s2p">31 DEKABR</div>
+    <h2 id="s2t" style="margin-top:50px">Dünya Azərbaycanlılarının<br><span class="gold">Həmrəylik Günü</span></h2>
+    <div class="flag" id="s2f"><i></i><i></i><i></i></div>
+    <h2 id="s2u">və <span class="gold">Yeni il</span> münasibətilə!</h2>
+  </div>
+
+  <!-- 3. From the team -->
+  <div class="scene" id="s3">
+    <img class="logo" id="s3l" src="logo.png" style="width:220px;height:220px;border-radius:48px">
+    <h2 id="s3t" style="margin-top:60px"><span class="gold">Z And Z Finance</span><br>komandası adından</h2>
+    <h1 id="s3u" style="margin-top:30px">sizləri təbrik edirik!</h1>
+  </div>
+
+  <!-- 4. Wishes -->
+  <div class="scene" id="s4">
+    <h2 id="s4t">Yeni ildən işlərinizdə</h2>
+    <h1 id="s4u" class="gold" style="font-size:120px;margin:20px 0">uğurlar</h1>
+    <h2 id="s4v">və karyeranızda</h2>
+    <h1 id="s4w" class="gold" style="font-size:104px;margin:20px 0">müvəffəqiyyət</h1>
+    <h2 id="s4x">arzu edirik!</h2>
+  </div>
+
+  <!-- 5. Closing + contact, fades back to the hook -->
+  <div class="scene" id="s5">
+    <h1 id="s5t">Bizlər üçün<br><span class="gold">dəyərlisiniz!</span></h1>
+    <div class="pill" id="s5p" style="margin-top:60px">Yeni iliniz mübarək! 🎄</div>
+    <img class="logo" id="s5l" src="logo.png" style="width:180px;height:180px;border-radius:40px;margin-top:60px">
+    <div class="contact" id="s5c">WhatsApp: +994 55 260 06 88<br>@z_z_finance</div>
+  </div>
+
+<script>
+const FPS = 30;
+const TT = location.hash === '#tt';
+// Scene boundaries in seconds
+const S = TT ? [0, 2.4, 5.2, 7.6, 10.0, 12.0] : [0, 3.6, 8.4, 12.4, 16.8, 21.0];
+window.TOTAL = Math.round(S[5] * FPS);
+
+const $ = id => document.getElementById(id);
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+
+// Seeded random so every render is identical
+let seed = 20261231;
+const rnd = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
+const flakes = Array.from({length: 140}, () => ({ x: rnd()*1080, y: rnd()*1920, r: 2 + rnd()*6, v: 40 + rnd()*90, w: rnd()*6.28 }));
+const stars = Array.from({length: 90}, () => ({ x: rnd()*1080, y: rnd()*1100, r: 1 + rnd()*2.2, p: rnd()*6.28 }));
+const sparks = Array.from({length: 60}, () => ({ x: rnd()*1080, y: rnd()*1920, p: rnd()*6.28, s: 2 + rnd()*4 }));
+// Fireworks: launch time (s), x, peak y, colour
+const fw = [[0.0, 260, 520, '#EEAD2C'], [1.2, 820, 430, '#ffffff'], [3.0, 540, 360, '#EEAD2C'], [5.0, 220, 470, '#00b5e2'],
+            [6.4, 860, 520, '#EEAD2C'], [8.2, 380, 400, '#ef3340'], [10.2, 760, 380, '#EEAD2C'], [12.6, 300, 460, '#509e2f'],
+            [14.6, 800, 420, '#ffffff'], [16.8, 540, 380, '#EEAD2C'], [18.6, 260, 500, '#EEAD2C'], [19.8, 820, 440, '#00b5e2']]
+  .map(([t, x, y, c]) => ({ t: TT ? t * 12/21 : t, x, y, c, rays: Array.from({length: 36}, (_, i) => ({ a: i/36*6.28 + rnd()*0.1, v: 0.75 + rnd()*0.5 })) }));
+
+const ctx = $('sky').getContext('2d');
+function drawSky(t) {
+  const g = ctx.createLinearGradient(0, 0, 0, 1920);
+  g.addColorStop(0, '#061428'); g.addColorStop(0.55, '#113057'); g.addColorStop(1, '#1b3f6e');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
+  for (const s of stars) { ctx.globalAlpha = 0.35 + 0.45 * (0.5 + 0.5*Math.sin(t*2 + s.p)); ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.28); ctx.fill(); }
+  // fireworks
+  for (const f of fw) {
+    const d = t - f.t; if (d < 0 || d > 2.4) continue;
+    if (d < 0.6) { const y = 1920 - (1920 - f.y) * ease(d/0.6); ctx.globalAlpha = 0.9; ctx.fillStyle = f.c;
+      ctx.beginPath(); ctx.arc(f.x, y, 6, 0, 6.28); ctx.fill(); continue; }
+    const e = d - 0.6, R = 260 * ease(e/1.2), a = clamp(1 - e/1.8);
+    for (const r of f.rays) { const x = f.x + Math.cos(r.a)*R*r.v, y = f.y + Math.sin(r.a)*R*r.v + 60*e*e;
+      ctx.globalAlpha = a; ctx.fillStyle = f.c; ctx.beginPath(); ctx.arc(x, y, 5*a + 1.5, 0, 6.28); ctx.fill(); }
+  }
+  // gold sparkles
+  for (const s of sparks) { ctx.globalAlpha = clamp(Math.sin(t*3 + s.p)); ctx.fillStyle = '#EEAD2C';
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.s, 0, 6.28); ctx.fill(); }
+  // snow
+  ctx.fillStyle = '#ffffff';
+  for (const f of flakes) { const y = (f.y + f.v*t) % 1960 - 20, x = f.x + 25*Math.sin(t*0.8 + f.w);
+    ctx.globalAlpha = 0.55 + f.r/14; ctx.beginPath(); ctx.arc(x, y, f.r, 0, 6.28); ctx.fill(); }
+  ctx.globalAlpha = 1;
+}
+
+// element entrance: fade + rise, delay in seconds after scene start
+function enter(id, t, delay) { const el = $(id); if (!el) return; const k = ease((t - delay) / 0.5);
+  el.style.opacity = k; el.style.transform = `translateY(${(1-k)*50}px)`; }
+
+window.setFrame = n => {
+  const t = n / FPS; drawSky(t);
+  for (let i = 1; i <= 5; i++) {
+    const a = S[i-1], b = S[i], el = $('s' + i);
+    let o = (t >= a && t < b) ? 1 : 0;
+    if (o && i < 5 && t > b - 0.3) o = (b - t) / 0.3;          // fade out
+    if (i > 1 && o && t < a + 0.3) o = Math.min(o, (t - a) / 0.3); // fade in
+    el.style.opacity = o;
+  }
+  // scene 1 is visible on frame 0 (hook); on the last 0.5 s it fades back in for the loop
+  const loopK = clamp((t - (S[5] - 0.5)) / 0.5);
+  if (loopK > 0) { $('s5').style.opacity = 1 - loopK; $('s1').style.opacity = loopK; }
+  const l = t < S[1] ? t : (loopK > 0 ? 9 : t - S[0]);
+  $('s1l').style.transform = `scale(${1 + 0.04*Math.sin(t*3)})`;
+  $('s1y').style.transform = `scale(${1 + 0.03*Math.sin(t*2.4)})`;
+  const r = TT ? 0.6 : 1, s = i => t - S[i-1];
+  enter('s2p', s(2), 0.1*r); enter('s2t', s(2), 0.4*r); enter('s2f', s(2), 0.9*r); enter('s2u', s(2), 1.3*r);
+  enter('s3l', s(3), 0.1*r); enter('s3t', s(3), 0.4*r); enter('s3u', s(3), 1.0*r);
+  enter('s4t', s(4), 0.1*r); enter('s4u', s(4), 0.5*r); enter('s4v', s(4), 1.2*r); enter('s4w', s(4), 1.6*r); enter('s4x', s(4), 2.2*r);
+  enter('s5t', s(5), 0.1*r); enter('s5p', s(5), 0.7*r); enter('s5l', s(5), 1.1*r); enter('s5c', s(5), 1.4*r);
+};
+window.setFrame(0);
+</script>
+</body>
+</html>
