@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<!-- 2026-12-30 evening reel, series "2027" part 5: 50% of income/profit from international road freight is tax exempt for 3 years from 01.01.2027 (Tax Code 102.1.54, 106.1.45, law 554-VIIQD). reel.html#ig = 19.9 s, reel.html#tt = 8.7 s. Scenes and subtitles follow the voiceover word timings (IG voice sped up 1.1x, 1.6 s pause before the CTA). Real Pixabay video background (even date): transparent page, render.js composites it over the video. -->
+<style>
+  :root { --blue:#113057; --gold:#EEAD2C; --white:#ffffff; --soft:#c9d4e3; --red:#ff7d72; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:transparent;
+    font-family:'Montserrat', 'Inter', sans-serif; color:var(--white); }
+  .scene { position:absolute; inset:0; padding:230px 80px 500px; display:flex; flex-direction:column;
+    justify-content:center; opacity:0; }
+  .brand { position:absolute; top:120px; left:80px; right:80px; display:flex; justify-content:space-between;
+    font-weight:700; font-size:34px; letter-spacing:2px; color:var(--gold); z-index:2; }
+  .brand span:last-child { color:var(--soft); font-weight:500; letter-spacing:0; }
+  .bar { position:absolute; left:80px; height:8px; background:var(--gold); border-radius:4px; top:180px; z-index:2; }
+  .flash { position:absolute; inset:0; background:var(--gold); opacity:0; pointer-events:none; }
+  .kicker { font-size:50px; font-weight:800; color:var(--blue); background:var(--gold); align-self:flex-start;
+    padding:14px 28px; border-radius:16px; }
+  .huge { font-size:134px; white-space:nowrap; font-weight:900; line-height:1.1; color:var(--gold); align-self:flex-start; }
+  h1 { font-size:108px; line-height:1.08; font-weight:900; }
+  h2 { font-size:84px; line-height:1.14; font-weight:800; }
+  .gold { color:var(--gold); }
+  .red { color:var(--red); }
+  .sub { font-size:56px; line-height:1.25; font-weight:700; color:var(--soft); }
+  .src { font-size:36px; font-weight:600; color:var(--soft); margin-top:36px; }
+  .loop { font-size:51px; white-space:nowrap; font-weight:800; color:var(--blue); background:var(--white); align-self:flex-start;
+    padding:16px 30px; border-radius:18px; margin-top:50px; }
+  .q { font-size:57px; line-height:1.25; font-weight:800; background:rgba(255,255,255,.08);
+    border:4px solid var(--gold); border-radius:28px; padding:36px 40px; }
+  .row { display:flex; justify-content:space-between; align-items:center; white-space:nowrap; font-size:58px; font-weight:700;
+    background:rgba(255,255,255,.08); border-radius:24px; padding:34px 36px; margin-bottom:28px; }
+  .row b { font-size:76px; font-weight:900; }
+  .row.total { background:var(--gold); color:var(--blue); }
+  .send { font-size:52px; font-weight:800; color:var(--gold); margin-top:36px; }
+  .contact { margin-top:26px; font-size:50px; font-weight:700; line-height:1.5; }
+  .kicker.small { font-size:42px; white-space:nowrap; }
+  .card { background:rgba(17,48,87,.72); border:3px solid rgba(255,255,255,.18); border-radius:28px; padding:34px 40px; margin-top:34px; }
+  .card span { display:block; font-size:52px; font-weight:700; }
+  .card b { display:block; font-size:80px; line-height:1.2; font-weight:900; color:var(--gold); white-space:nowrap; }
+  .card.no { border-color:var(--red); } .card.no b { color:var(--red); }
+  .cap { position:absolute; left:60px; right:60px; top:1480px; height:120px; display:flex; align-items:center;
+    justify-content:center; gap:16px; font-size:52px; font-weight:800; white-space:nowrap; z-index:3; }
+  .cap div { background:rgba(5,16,32,.82); border-radius:20px; padding:16px 30px; }
+</style>
+</head>
+<body>
+  <div class="brand"><span>Z AND Z FINANCE</span><span>@z_z_finance</span></div>
+  <div class="bar" id="bar"></div>
+
+  <!-- 1. Hook, visible on frame 0 + open loop -->
+  <div class="scene" id="s1">
+    <div class="kicker small">2027 DƏYİŞİKLİKLƏRİ — 5-Cİ HİSSƏ</div>
+    <p class="sub" style="margin-top:44px;color:#fff">🚚 Beynəlxalq yükdaşıma</p>
+    <h1 style="margin-top:16px;font-size:112px">Gəlirinizin</h1>
+    <div class="huge" id="s1n" style="font-size:290px;line-height:1.05">50%-i</div>
+    <h1 style="font-size:104px;white-space:nowrap">vergidən azad?</h1>
+    <div class="loop" id="s1l"></div>
+  </div>
+
+  <!-- 2. When: Tax Code 102.1.54, 106.1.45 -->
+  <div class="scene" id="s2">
+    <div class="kicker">NƏ VAXTDAN?</div>
+    <h2 id="s2t" style="margin-top:50px">1 yanvar 2027-dən</h2>
+    <h1 id="s2s" style="margin-top:20px;font-size:260px;line-height:1.1"><span class="gold">3 İL</span></h1>
+    <h2 id="s2n" style="margin-top:20px;font-size:64px">Yalnız avtomobillə beynəlxalq yükdaşıma</h2>
+    <p class="src" id="s2r">Mənbə: 554-VIIQD (president.az)</p>
+  </div>
+
+  <!-- 3. Who -->
+  <div class="scene" id="s3">
+    <div class="kicker">NƏ AZADDIR?</div>
+    <div class="card" id="s3a" style="margin-top:50px"><span>Fərdi sahibkar</span><b>gəlirin 50%-i</b></div>
+    <div class="card" id="s3b"><span>Şirkət</span><b>mənfəətin 50%-i</b></div>
+    <p class="src" id="s3r">Mənbə: VM 102.1.54, 106.1.45 (554-VIIQD)</p>
+  </div>
+
+  <!-- 4. Answer to the open loop -->
+  <div class="scene" id="s4">
+    <div class="kicker">HANSI GƏLİR?</div>
+    <div class="card" id="s4a" style="margin-top:50px"><span>Avtomobillə beynəlxalq</span><b>✓ güzəşt var</b></div>
+    <div class="card no" id="s4b"><span>Ölkədaxili daşıma</span><b>✕ düşmür</b></div>
+  </div>
+
+  <!-- 5. Series teaser -->
+  <div class="scene" id="s5">
+    <div class="kicker">NÖVBƏTİ HİSSƏDƏ</div>
+    <h2 id="s5t" style="margin-top:50px">Vergi borcuna gecikmə faizi <span class="gold">2 dəfə azalır</span></h2>
+    <div class="send" id="s5s">🔔 İzləməyi unutmayın</div>
+  </div>
+
+  <!-- 6. Choice question + share + contact -->
+  <div class="scene" id="s6">
+    <div class="q" id="s6q">Yükü hara daşıyırsınız?<br>1 — xaricə<br>2 — ölkə daxilində<br><span class="gold">1 yoxsa 2? Şərhdə yazın 👇</span></div>
+    <div class="send" id="s6s">📤 Sahibkar dostunuza göndərin</div>
+    <div class="contact" id="s6c">📞 WhatsApp: +994 55 260 06 88<br>📲 Instagram: @z_z_finance</div>
+    <p class="src" id="s6n" style="font-size:33px;white-space:nowrap">Növbəti hissədə: gecikmə faizi 2 dəfə azalır</p>
+  </div>
+  <div class="cap" id="cap"></div>
+  <div class="flash" id="flash"></div>
+
+<script>
+  const TT = location.hash === '#tt';
+  const $ = id => document.getElementById(id);
+  const TOTAL = TT ? 261 : 597;
+  // Scene ranges in frames (30 fps), cut on the voiceover.
+  const S = TT ? { s1:[0,123], s2:[123,208], s6:[208,261] }
+               : { s1:[0,106], s2:[106,197], s3:[197,313], s4:[313,457], s5:[457,504], s6:[504,597] };
+  $('s1l').textContent = TT ? 'Hansı daşıma üzrə? 👀' : 'Hansı gəlir düşmür? 👀';
+  $('s2n').style.display = $('s6n').style.display = TT ? '' : 'none';
+  // Subtitle lines: [word, start s, end s], from the ElevenLabs word timings.
+  const W = TT ? [
+    [['Beynəlxalq',0.0,0.56],['yük',0.64,0.72],['daşıyırsınız?',0.8,1.76]],
+    [['Gəlirin',1.84,2.24],['yarısı',2.32,2.72]],
+    [['vergidən',2.8,3.28],['azad!',3.36,4.08]],
+    [['2027-ci',4.12,5.12],['ildən',5.2,5.6]],
+    [['3',5.68,5.8],['il',5.84,5.92],['müddətinə.',6.0,6.88]],
+    [['Bizə',6.96,7.2],['yazın.',7.25,7.8]] ]
+  : [
+    [['Beynəlxalq',0.0,0.51],['yük',0.58,0.65],['daşıyırsınız?',0.73,1.67]],
+    [['50%',1.71,2.33],['vergi',2.4,2.69],['güzəşti!',2.73,3.49]],
+    [['2027-ci',3.56,4.51],['ilin',4.55,4.65],['yanvarından',4.73,5.38]],
+    [['3',5.45,5.56],['il',5.6,5.67],['müddətinə.',5.75,6.55]],
+    [['Sahibkarın',6.58,7.13],['gəlirinin,',7.16,7.78]],
+    [['şirkətin',7.82,8.22],['mənfəətinin',8.25,8.87]],
+    [['yarısı',8.98,9.24],['vergidən',9.31,9.67],['azaddır.',9.75,10.4]],
+    [['Amma',10.47,10.69],['yalnız',10.76,11.2],['avtomobillə',11.31,11.85]],
+    [['beynəlxalq',11.89,12.29],['daşımadan.',12.36,13.09]],
+    [['Ölkədaxili',13.13,13.75],['daşıma',13.78,14.04]],
+    [['güzəştə',14.11,14.47],['düşmür.',14.51,15.2]],
+    [['Sualınız',16.84,17.24],['varsa,',17.31,17.89],['bizə',17.96,18.11],['yazın.',18.15,18.62]] ];
+  const clamp = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+  const ease = t => 1 - Math.pow(1-t, 3);
+
+  function sceneAlpha(f,[a,b]) {
+    if (f < a || f >= b) return 0;
+    const fin = a === 0 ? 1 : clamp((f-a)/5), fout = clamp((b-f)/4);
+    return b === TOTAL ? 1 : Math.min(fin, fout);
+  }
+  function rise(id, f, start, dur=8) {
+    const el = $(id), t = ease(clamp((f-start)/dur));
+    el.style.opacity = t; el.style.transform = `translateY(${(1-t)*50}px)`;
+  }
+  const from = (k, d) => S[k] ? S[k][0] + d : 0;
+
+  window.setFrame = function(f) {
+    for (const k in S) $(k).style.opacity = sceneAlpha(f, S[k]);
+    $('bar').style.width = (920 * f / (TOTAL-1)) + 'px';
+    $('s1n').style.transformOrigin = 'left center';
+    $('s1n').style.transform = `scale(${f < S.s1[1] ? 1 + 0.05*Math.abs(Math.sin(f/7)) : 1})`;
+    if (f < S.s1[1]) rise('s1l', f, TT ? 50 : 52); else $('s1l').style.opacity = 1;
+    rise('s2t', f, from('s2',2)); rise('s2s', f, from('s2',TT?46:56)); rise('s2n', f, from('s2',54)); rise('s2r', f, from('s2',66));
+    rise('s3a', f, from('s3',2)); rise('s3b', f, from('s3',37)); rise('s3r', f, from('s3',74));
+    rise('s4a', f, from('s4',2)); rise('s4b', f, from('s4',80));
+    // Pulse the active card so the long scenes keep moving.
+    const pulse = (id, k, d) => { const g = f - from(k, d); if (S[k] && g > 10) $(id).style.transform += ` scale(${1 + 0.02*Math.abs(Math.sin(g/12))})`; };
+    pulse('s2s','s2',56); pulse('s3b','s3',37); if (S.s4 && f < S.s4[0]+80) pulse('s4a','s4',2); pulse('s4b','s4',80);
+    rise('s5t', f, from('s5',2)); rise('s5s', f, from('s5',14));
+    rise('s6q', f, from('s6',1)); rise('s6s', f, from('s6',8)); rise('s6c', f, from('s6',12)); rise('s6n', f, from('s6',16));
+    // Subtitles: a line stays until the next one starts; a word turns gold when spoken.
+    const s = f/30, i = W.findLastIndex(l => s >= l[0][1]);
+    const line = i < 0 || s > W[i].at(-1)[2] + .5 ? null : W[i];
+    $('cap').innerHTML = line ? '<div>' + line.map(w => `<span style="color:${s >= w[1] ? 'var(--gold)' : '#fff'}">${w[0]}</span>`).join(' ') + '</div>' : '';
+    let fl = 0; for (const k in S) { const c = S[k][0]; if (c && f >= c && f < c+4) fl = 0.35*(1-(f-c)/4); }
+    $('flash').style.opacity = fl;
+    const L = 10;
+    if (f > TOTAL-L) { const t = (f-(TOTAL-L))/L; $('s6').style.opacity = 1-t; $('s1').style.opacity = t; $('s1l').style.opacity = 0; }
+  };
+  window.TOTAL = TOTAL;
+  setFrame(0);
+</script>
+</body>
+</html>
