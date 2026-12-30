@@ -20,8 +20,10 @@ hər videonun sonunda növbəti hissə elan olunsun.
 | 2 | DSMF haqqını ƏDV depozitindən ödəmək | paylaşıldı (2026-12-14) |
 | 3 | Texnopark rezidentlərinə 20 illik güzəştlər | paylaşıldı (2026-12-15) |
 | 4 | Elektron əmtəə-nəqliyyat qaiməsi olmayan yükə 2% sanksiya | paylaşıldı (2026-12-29) |
-| 5 | Beynəlxalq yükdaşımaya 50% vergi güzəşti (3 il) | gözləyir (rəsmi dərc olunub: 554-VIIQD, 29.12.2026) |
-| 6+ | Digər layihədəki dəyişikliklər (aşağıda) — yalnız rəsmi qəbul olunub dərc edilibsə | gözləyir (15.12.2026-da III oxunuşda qəbul edilib; e-qanun.az-dakı Vergi Məcəlləsi mətnində 26.12.2026, 17:50-də hələ yoxdur — son dəyişiklik 492-VIIQD; president.az qanunlar siyahısında 27.12.2026, 17:50-də də yoxdur — son dərc 25.12.2026; 29.12.2026-da dərc olunan 553-VIIQD və 554-VIIQD qanunlarında bu rəqəmlər yoxdur) |
+| 5 | Beynəlxalq yükdaşımaya 50% vergi güzəşti (3 il) | paylaşıldı (2026-12-30) |
+| 6 | Vergi borcuna gecikmə faizi gündəlik 0,1% → 0,05% | gözləyir (rəsmi dərc olunub: 535-VIIQD, 29.12.2026) |
+| 7 | Kiçik sahibkara 5 il 25% gəlir/mənfəət vergisi güzəşti (şərtlərlə) | gözləyir (rəsmi dərc olunub: 535-VIIQD, 29.12.2026) |
+| 8 | Sadələşdirilmiş vergi: gözəllik salonları, kuryer 15 AZN, taksi | gözləyir (rəsmi dərc olunub: 535-VIIQD; faizləri qanun mətnindən yoxla) |
 
 ### 1. Əmək haqqından gəlir vergisi 3% → 5%
 - Qeyri-neft-qaz, qeyri-dövlət sektoru işçiləri, aylıq gəlir 2500 AZN-dək: 2026 — 3%, 2027 — 5%, 2028-dən — 7%.
@@ -61,10 +63,16 @@ hər videonun sonunda növbəti hissə elan olunsun.
 - Əlavə: Avro-6 dartıcı, qoşqu və yarımqoşquların (7 ilədək) idxalı 01.02.2027-dən 3 il ƏDV-dən azaddır (164.1.67; siyahını Nazirlər Kabineti təsdiq edir).
 - Mənbə (rəsmi): 554-VIIQD — https://president.az/az/articles/view/75753
 
-### 6+. Layihədə olanlar (noyabr 2026)
+### 6–8. Büdcə zərfi: 535-VIIQD (15.12.2026)
+- Mənbə (rəsmi): 535-VIIQD, dərc 29.12.2026, 16:20 — https://president.az/az/articles/view/75757 (mətn PDF-dədir; başlığı "Meşə Məcəlləsində..." ilə başlayır, Vergi Məcəlləsi — maddə 3). Ümumi qüvvəyə minmə: 01.01.2027 (21.1; istisnalar 21.2–21.11).
+- 6-cı hissə: 3.19.1 — 59.1-ci maddədə (vaxtında ödənilməyən vergi) 0,1 → 0,05; 3.19.2 — 59.3-də də 0,1 → 0,05 və "2 ildən çox olmamaq şərti ilə".
+- 7-ci hissə: 3.28.10 (102.1.30-2) və 3.29.6 (106.1.20-1) — şərtləri paylaşımdan əvvəl tam oxu.
+- 8-ci hissə: 218.1.2.3, 220.10 (kuryer — 15) və taksi maddələri — paylaşımdan əvvəl tam oxu.
+
+### Köhnə qeydlər (noyabr–dekabr 2026)
 Status 18.12.2026: Vergi Məcəlləsinə dəyişikliklər büdcə zərfi ilə 15.12.2026-da III oxunuşda qəbul edilib (https://www.meclis.gov.az/news.php?id=7117&lang=az).
 Dərc olunmuş qanun mətni hələ tapılmadı (21.12.2026, 17:45: president.az qanunlar siyahısında — https://president.az/az/documents/category/laws — 19.12 və 21.12.2026-da dərc olunan qanunlar arasında Vergi Məcəlləsi yoxdur). President.az / e-qanun.az-da dərc olunan kimi rəqəmlər mətndən yoxlanılıb 4-cü hissə paylaşılır.
-Diqqət: Trend-ə görə 0,1% → 0,05% artıq ödənilmiş verginin gec qaytarılmasına aiddir, vergi borcuna yox (https://az.trend.az/azerbaijan/society/4257757.html).
+Köhnəlib (535-VIIQD 3.19.1 59.1-ci maddəni, yəni vergi borcunu da əhatə edir): Trend-ə görə 0,1% → 0,05% artıq ödənilmiş verginin gec qaytarılmasına aiddir, vergi borcuna yox (https://az.trend.az/azerbaijan/society/4257757.html).
 Mənbə: https://banker.az/az%C9%99rbaycanda-2027-ci-ild%C9%99n-vergil%C9%99rd%C9%99-n%C9%99l%C9%99r-d%C9%99yisir/
 - Vergi borcuna gecikmə faizi gündəlik 0,1% → 0,05%
 - Kiçik sahibkarlara 5 il 25% gəlir/mənfəət vergisi güzəşti (şərtlərlə)
