@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<!-- 2026-12-30 morning reel: probation period is max 3 months, but max 2 weeks for contracts of up to 6 months (Labor Code 51.1); no clause = no probation (51.3); 3 days written notice (53.1). reel.html#ig = 19 s, reel.html#tt = 8.5 s. Scenes and subtitles follow the voiceover word timings. Real Pixabay video background (even date): transparent page, render.js composites it over the video. -->
+<style>
+  :root { --blue:#113057; --gold:#EEAD2C; --white:#ffffff; --soft:#c9d4e3; --red:#ff7d72; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:transparent;
+    font-family:'Montserrat', 'Inter', sans-serif; color:var(--white); }
+  .scene { position:absolute; inset:0; padding:230px 80px 500px; display:flex; flex-direction:column;
+    justify-content:center; opacity:0; }
+  .brand { position:absolute; top:120px; left:80px; right:80px; display:flex; justify-content:space-between;
+    font-weight:700; font-size:34px; letter-spacing:2px; color:var(--gold); z-index:2; }
+  .brand span:last-child { color:var(--soft); font-weight:500; letter-spacing:0; }
+  .bar { position:absolute; left:80px; height:8px; background:var(--gold); border-radius:4px; top:180px; z-index:2; }
+  .flash { position:absolute; inset:0; background:var(--gold); opacity:0; pointer-events:none; }
+  .kicker { font-size:50px; font-weight:800; color:var(--blue); background:var(--gold); align-self:flex-start;
+    padding:14px 28px; border-radius:16px; }
+  .huge { font-size:134px; white-space:nowrap; font-weight:900; line-height:1.1; color:var(--gold); align-self:flex-start; }
+  h1 { font-size:108px; line-height:1.08; font-weight:900; }
+  h2 { font-size:84px; line-height:1.14; font-weight:800; }
+  .gold { color:var(--gold); }
+  .red { color:var(--red); }
+  .sub { font-size:56px; line-height:1.25; font-weight:700; color:var(--soft); }
+  .src { font-size:36px; font-weight:600; color:var(--soft); margin-top:36px; }
+  .loop { font-size:51px; white-space:nowrap; font-weight:800; color:var(--blue); background:var(--white); align-self:flex-start;
+    padding:16px 30px; border-radius:18px; margin-top:50px; }
+  .q { font-size:57px; line-height:1.25; font-weight:800; background:rgba(255,255,255,.08);
+    border:4px solid var(--gold); border-radius:28px; padding:36px 40px; }
+  .row { display:flex; justify-content:space-between; align-items:center; white-space:nowrap; font-size:58px; font-weight:700;
+    background:rgba(255,255,255,.08); border-radius:24px; padding:34px 36px; margin-bottom:28px; }
+  .row b { font-size:76px; font-weight:900; }
+  .row.total { background:var(--gold); color:var(--blue); }
+  .send { font-size:52px; font-weight:800; color:var(--gold); margin-top:36px; }
+  .contact { margin-top:26px; font-size:50px; font-weight:700; line-height:1.5; }
+  .cap { position:absolute; left:60px; right:60px; top:1480px; height:120px; display:flex; align-items:center;
+    justify-content:center; gap:16px; font-size:52px; font-weight:800; white-space:nowrap; z-index:3; }
+  .cap div { background:rgba(5,16,32,.82); border-radius:20px; padding:16px 30px; }
+</style>
+</head>
+<body>
+  <div class="brand"><span>Z AND Z FINANCE</span><span>@z_z_finance</span></div>
+  <div class="bar" id="bar"></div>
+
+  <!-- 1. Hook, visible on frame 0 + open loop -->
+  <div class="scene" id="s1">
+    <h1>İşçini</h1>
+    <div class="huge" id="s1n" style="font-size:300px;line-height:1.05">3 AY</div>
+    <h1 style="font-size:104px">sınayırsınız?</h1>
+    <div class="loop" id="s1l">Qısa müqavilədə neçədir? 👀</div>
+  </div>
+
+  <!-- 2. General limit: Labor Code 51.1 -->
+  <div class="scene" id="s2">
+    <div class="kicker">MADDƏ 51.1</div>
+    <h2 id="s2t" style="margin-top:50px">Müddətsiz müqavilə:</h2>
+    <h1 id="s2s" style="margin-top:30px;font-size:120px"><span class="gold">ən çoxu 3 ay</span></h1>
+    <p class="src" id="s2r">Mənbə: Əmək Məcəlləsi, 51.1 (e-qanun.az)</p>
+  </div>
+
+  <!-- 3. No clause = no probation: 51.3 -->
+  <div class="scene" id="s3">
+    <div class="kicker">MADDƏ 51.3</div>
+    <h2 id="s3t" style="margin-top:50px">Müqavilədə yazılmayıb?</h2>
+    <h1 id="s3s" style="margin-top:40px"><span class="red">Sınaq yoxdur</span></h1>
+  </div>
+
+  <!-- 4. Notice: 53.1 -->
+  <div class="scene" id="s4">
+    <div class="kicker">MADDƏ 53.1</div>
+    <h2 id="s4t" style="margin-top:50px">Sınaqda xitam:</h2>
+    <h1 id="s4s" style="margin-top:30px;font-size:140px"><span class="gold">3 gün əvvəl</span></h1>
+    <h2 id="s4u" style="margin-top:30px">yazılı xəbərdarlıq</h2>
+  </div>
+
+  <!-- 5. Answer to the open loop: 51.1 -->
+  <div class="scene" id="s5">
+    <div class="kicker">QISA MÜQAVİLƏ</div>
+    <h2 id="s5t" style="margin-top:50px">6 ayadək müqavilədə ən çoxu</h2>
+    <h1 id="s5s" style="margin-top:20px;font-size:176px;line-height:1.2;white-space:nowrap"><span class="gold">2 HƏFTƏ</span></h1>
+    <p class="src" id="s5u">Mənbə: Əmək Məcəlləsi, 51.1 (e-qanun.az)</p>
+  </div>
+
+  <!-- 6. Choice question + share + contact -->
+  <div class="scene" id="s6">
+    <div class="q" id="s6q">Siz neçə ay sınaq yazırsınız?<br><span class="gold">1 yoxsa 3? Şərhdə yazın 👇</span></div>
+    <div class="send" id="s6s">📤 Sahibkar dostunuza göndərin</div>
+    <div class="contact" id="s6c">📞 WhatsApp: +994 55 260 06 88<br>📲 Instagram: @z_z_finance</div>
+  </div>
+  <div class="cap" id="cap"></div>
+  <div class="flash" id="flash"></div>
+
+<script>
+  const TT = location.hash === '#tt';
+  const TOTAL = TT ? 255 : 570;
+  // Scene ranges in frames (30 fps), cut on the voiceover.
+  const S = TT ? { s1:[0,66], s5:[66,177], s6:[177,255] }
+               : { s1:[0,65], s2:[65,144], s3:[144,229], s4:[229,341], s5:[341,461], s6:[461,570] };
+  // Subtitle lines: [word, start s, end s], from the ElevenLabs word timings.
+  const W = TT ? [
+    [['İşçini',0,.48],['3',.56,.76],['ay',.8,.88],['sınayırsınız?',.92,2.08]],
+    [['6',2.24,2.45],['ayadək',2.51,2.8],['müqavilədə',2.88,3.52]],
+    [['sınaq',3.64,4],['ən',4.04,4.24],['çoxu',4.28,4.64]],
+    [['2',4.76,4.88],['həftədir!',4.92,5.84]],
+    [['Sualınız',5.92,6.4],['varsa,',6.52,7.04],['yazın.',7.08,7.68]] ]
+  : [
+    [['İşçini',0,.48],['3',.64,.8],['ay',.88,.96],['sınayırsınız?',1,2.16]],
+    [['Müddətsiz',2.2,2.72],['müqavilədə',2.8,3.36]],
+    [['hədd',3.52,3.84],['3',3.92,4.08],['aydır.',4.16,4.8]],
+    [['Müqavilədə',4.83,5.36],['yazılmayıbsa,',5.44,6.4]],
+    [['sınaq',6.52,6.72],['yoxdur.',6.8,7.6]],
+    [['Sınaqda',7.64,8.08],['xitam',8.16,8.4],['üçün',8.48,8.8]],
+    [['3',8.88,9],['gün',9.04,9.2],['əvvəl',9.28,9.6],['yazılı',9.68,10]],
+    [['xəbərdarlıq',10.04,10.68],['edin.',10.72,11.28]],
+    [['6',11.4,11.6],['ayadək',11.68,12],['müqavilədə',12.08,12.64],['isə',12.72,12.96]],
+    [['sınaq',13.2,13.6],['ən',13.68,13.84],['çoxu',13.92,14.24]],
+    [['2',14.36,14.48],['həftədir.',14.51,15.36]],
+    [['Sualınız',15.4,15.84],['varsa,',15.96,16.48],['bizə',16.56,16.72],['yazın.',16.76,17.36]] ];
+  const clamp = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+  const ease = t => 1 - Math.pow(1-t, 3);
+  const $ = id => document.getElementById(id);
+
+  function sceneAlpha(f,[a,b]) {
+    if (f < a || f >= b) return 0;
+    const fin = a === 0 ? 1 : clamp((f-a)/5), fout = clamp((b-f)/4);
+    return b === TOTAL ? 1 : Math.min(fin, fout);
+  }
+  function rise(id, f, start, dur=8) {
+    const el = $(id), t = ease(clamp((f-start)/dur));
+    el.style.opacity = t; el.style.transform = `translateY(${(1-t)*50}px)`;
+  }
+  const from = (k, d) => S[k] ? S[k][0] + d : 0;
+
+  window.setFrame = function(f) {
+    for (const k in S) $(k).style.opacity = sceneAlpha(f, S[k]);
+    $('bar').style.width = (920 * f / (TOTAL-1)) + 'px';
+    $('s1n').style.transformOrigin = 'left center';
+    $('s1n').style.transform = `scale(${f < S.s1[1] ? 1 + 0.05*Math.abs(Math.sin(f/7)) : 1})`;
+    if (f < S.s1[1]) rise('s1l', f, 20); else $('s1l').style.opacity = 1;
+    rise('s2t', f, from('s2',2)); rise('s2s', f, from('s2',34)); rise('s2r', f, from('s2',44));
+    rise('s3t', f, from('s3',2)); rise('s3s', f, from('s3',48));
+    rise('s4t', f, from('s4',2)); rise('s4s', f, from('s4',34)); rise('s4u', f, from('s4',58));
+    rise('s5t', f, from('s5',2)); rise('s5s', f, from('s5',TT?74:86)); rise('s5u', f, from('s5',TT?80:92));
+    rise('s6q', f, from('s6',2)); rise('s6s', f, from('s6',16)); rise('s6c', f, from('s6',26));
+    // Subtitles: a line stays until the next one starts; a word turns gold when spoken.
+    const s = f/30, i = W.findLastIndex(l => s >= l[0][1]);
+    const line = i < 0 || s > W[W.length-1].at(-1)[2] + .2 ? null : W[i];
+    $('cap').innerHTML = line ? '<div>' + line.map(w => `<span style="color:${s >= w[1] ? 'var(--gold)' : '#fff'}">${w[0]}</span>`).join(' ') + '</div>' : '';
+    let fl = 0; for (const k in S) { const c = S[k][0]; if (c && f >= c && f < c+4) fl = 0.35*(1-(f-c)/4); }
+    $('flash').style.opacity = fl;
+    const L = 10;
+    if (f > TOTAL-L) { const t = (f-(TOTAL-L))/L; $('s6').style.opacity = 1-t; $('s1').style.opacity = t; $('s1l').style.opacity = 0; }
+  };
+  window.TOTAL = TOTAL;
+  setFrame(0);
+</script>
+</body>
+</html>
