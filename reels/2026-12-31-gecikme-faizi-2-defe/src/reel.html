@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<!-- 2026-12-31 evening reel, series "2027" part 6: daily interest on unpaid tax drops from 0.1% to 0.05% from 01.01.2027 (Tax Code 59.1, law 535-VIIQD art. 3.19.1; cap of 1 year in 59.2 is unchanged). reel.html#ig = 19.4 s, reel.html#tt = 8.7 s. Scenes and subtitles follow the voiceover word timings (IG voice has a 2 s pause before the CTA). Animated background (odd date). -->
+<style>
+  :root { --blue:#113057; --gold:#EEAD2C; --white:#ffffff; --soft:#c9d4e3; --red:#ff7d72; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--blue);
+    font-family:'Montserrat', 'Inter', sans-serif; color:var(--white); }
+  .bg { position:absolute; border-radius:50%; background:radial-gradient(circle, rgba(238,173,44,.18), rgba(238,173,44,0) 70%); }
+  .scene { position:absolute; inset:0; padding:230px 80px 500px; display:flex; flex-direction:column;
+    justify-content:center; opacity:0; }
+  .brand { position:absolute; top:120px; left:80px; right:80px; display:flex; justify-content:space-between;
+    font-weight:700; font-size:34px; letter-spacing:2px; color:var(--gold); z-index:2; }
+  .brand span:last-child { color:var(--soft); font-weight:500; letter-spacing:0; }
+  .bar { position:absolute; left:80px; height:8px; background:var(--gold); border-radius:4px; top:180px; z-index:2; }
+  .flash { position:absolute; inset:0; background:var(--gold); opacity:0; pointer-events:none; }
+  .kicker { font-size:50px; font-weight:800; color:var(--blue); background:var(--gold); align-self:flex-start;
+    padding:14px 28px; border-radius:16px; }
+  .huge { font-size:94px; white-space:nowrap; font-weight:900; line-height:1.1; color:var(--gold); align-self:flex-start; }
+  h1 { font-size:108px; line-height:1.08; font-weight:900; }
+  h2 { font-size:84px; line-height:1.14; font-weight:800; }
+  .gold { color:var(--gold); }
+  .red { color:var(--red); }
+  .sub { font-size:56px; line-height:1.25; font-weight:700; color:var(--soft); }
+  .src { font-size:36px; font-weight:600; color:var(--soft); margin-top:36px; }
+  .loop { font-size:46px; white-space:nowrap; font-weight:800; color:var(--blue); background:var(--white); align-self:flex-start;
+    padding:16px 30px; border-radius:18px; margin-top:50px; }
+  .q { font-size:57px; line-height:1.25; font-weight:800; background:rgba(255,255,255,.08);
+    border:4px solid var(--gold); border-radius:28px; padding:36px 40px; }
+  .row { display:flex; justify-content:space-between; align-items:center; white-space:nowrap; font-size:58px; font-weight:700;
+    background:rgba(255,255,255,.08); border-radius:24px; padding:34px 36px; margin-bottom:28px; }
+  .row b { font-size:76px; font-weight:900; }
+  .row.total { background:var(--gold); color:var(--blue); }
+  .send { font-size:52px; font-weight:800; color:var(--gold); margin-top:36px; }
+  .contact { margin-top:26px; font-size:50px; font-weight:700; line-height:1.5; }
+  .kicker.small { font-size:42px; white-space:nowrap; }
+  .date { background:rgba(255,255,255,.08); border-radius:28px; padding:36px 40px; margin-bottom:32px; }
+  .date span { display:block; font-size:54px; font-weight:700; }
+  .date b { display:block; font-size:104px; line-height:1.2; font-weight:900; color:var(--gold); white-space:nowrap; }
+  .date.hot { background:var(--gold); color:var(--blue); }
+  .date.hot b { color:var(--blue); }
+  .cap { position:absolute; left:60px; right:60px; top:1480px; height:120px; display:flex; align-items:center;
+    justify-content:center; gap:16px; font-size:52px; font-weight:800; white-space:nowrap; z-index:3; }
+  .cap div { background:rgba(5,16,32,.82); border-radius:20px; padding:16px 30px; }
+  .old { color:var(--soft); text-decoration:line-through; text-decoration-color:var(--red); text-decoration-thickness:12px; }
+  .card.now { border-color:var(--gold); }
+  .card { background:rgba(255,255,255,.08); border:3px solid rgba(255,255,255,.18); border-radius:28px; padding:34px 40px; margin-top:34px; }
+  .card span { display:block; font-size:52px; font-weight:700; }
+  .card b { display:block; font-size:120px; line-height:1.15; font-weight:900; color:var(--gold); white-space:nowrap; }
+  .card b.old { font-size:92px; color:var(--soft); }
+  .card.no { border-color:var(--red); }
+</style>
+</head>
+<body>
+  <div class="bg" id="bg1" style="width:900px;height:900px"></div>
+  <div class="bg" id="bg2" style="width:1100px;height:1100px"></div>
+  <div class="brand"><span>Z AND Z FINANCE</span><span>@z_z_finance</span></div>
+  <div class="bar" id="bar"></div>
+
+  <!-- 1. Hook, visible on frame 0 + open loop -->
+  <div class="scene" id="s1">
+    <div class="kicker" style="font-size:42px;white-space:nowrap">2027 DƏYİŞİKLİKLƏRİ — 6-CI HİSSƏ</div>
+    <p class="sub" style="margin-top:44px;color:#fff">⏳ 10 000 AZN vergi borcu</p>
+    <h1 style="margin-top:16px;font-size:92px;white-space:nowrap">Borcunuza gündə</h1>
+    <h1 style="margin-top:14px;font-size:150px;white-space:nowrap"><span class="old">10</span> yox,</h1>
+    <div class="huge" id="s1n" style="font-size:250px;line-height:1.05">5 AZN</div>
+    <div class="loop" id="s1l"></div>
+  </div>
+
+  <!-- 2. The change: Tax Code 59.1 -->
+  <div class="scene" id="s2">
+    <div class="kicker">GECİKMƏ FAİZİ, GÜNDƏ</div>
+    <h1 id="s2a" style="margin-top:50px;font-size:150px"><span class="old">0,1%</span></h1>
+    <h1 id="s2b" style="margin-top:10px;font-size:270px;line-height:1.1"><span class="gold">0,05%</span></h1>
+    <h2 id="s2t" style="margin-top:24px;font-size:72px">1 yanvar 2027-dən</h2>
+    <p class="src" id="s2r">Mənbə: VM 59.1, Qanun 535-VIIQD</p>
+  </div>
+
+  <!-- 3. Example -->
+  <div class="scene" id="s3">
+    <div class="kicker">10 000 AZN BORCA, GÜNDƏ</div>
+    <div class="card" id="s3a" style="margin-top:50px"><span>2026</span><b class="old">10 AZN</b></div>
+    <div class="card now" id="s3b"><span>2027</span><b>5 AZN</b></div>
+    <p class="src" id="s3r"></p>
+  </div>
+
+  <!-- 4. Answer to the open loop: cap of 1 year (59.2) -->
+  <div class="scene" id="s4">
+    <div class="kicker">FAİZ ƏN ÇOX 1 İL</div>
+    <div class="card" id="s4a" style="margin-top:50px"><span>0,1% ilə 1 ildə</span><b class="old">3 650 AZN</b></div>
+    <div class="card now" id="s4b"><span>0,05% ilə 1 ildə</span><b>1 825 AZN</b></div>
+    <p class="src" id="s4r">Mənbə: VM 59.2. Borc: 10 000 AZN</p>
+  </div>
+
+  <!-- 5. Warning -->
+  <div class="scene" id="s5">
+    <div class="kicker">DİQQƏT</div>
+    <h1 id="s5a" style="margin-top:50px;font-size:130px">Borc<br><span class="red">silinmir</span></h1>
+    <h2 id="s5b" style="margin-top:30px;font-size:72px">Azalan yalnız faizdir</h2>
+  </div>
+
+  <!-- 6. Series teaser -->
+  <div class="scene" id="s6">
+    <div class="kicker">NÖVBƏTİ HİSSƏDƏ</div>
+    <h2 id="s6t" style="margin-top:50px">Kiçik sahibkara 5 il <span class="gold">25% vergi güzəşti</span></h2>
+    <div class="send" id="s6s">🔔 İzləməyi unutmayın</div>
+  </div>
+
+  <!-- 7. Choice question + share + contact -->
+  <div class="scene" id="s7">
+    <div class="q" id="s7q">Gündə 0,05% sizcə necədir?<br>1 — normaldır<br>2 — yenə çoxdur<br><span class="gold">1 yoxsa 2? Şərhdə yazın 👇</span></div>
+    <div class="send" id="s7s">📤 Sahibkar dostunuza göndərin</div>
+    <div class="contact" id="s7c">📞 WhatsApp: +994 55 260 06 88<br>📲 Instagram: @z_z_finance</div>
+    <p class="src" id="s7n" style="font-size:33px;white-space:nowrap">Növbəti hissədə: kiçik sahibkara 25% güzəşt</p>
+  </div>
+  <div class="cap" id="cap"></div>
+  <div class="flash" id="flash"></div>
+
+<script>
+  const TT = location.hash === '#tt';
+  const $ = id => document.getElementById(id);
+  const TOTAL = TT ? 261 : 582;
+  // Scene ranges in frames (30 fps), cut on the voiceover.
+  const S = TT ? { s1:[0,75], s2:[75,133], s3:[133,205], s7:[205,261] }
+               : { s1:[0,76], s2:[76,146], s3:[146,251], s4:[251,373], s5:[373,426], s6:[426,486], s7:[486,582] };
+  $('s1l').textContent = TT ? 'Nə vaxtdan? 👀' : '1 ildə neçə AZN? 👀';
+  $('s7n').style.display = TT ? '' : 'none';
+  $('s3r').textContent = TT ? 'Mənbə: VM 59.1, Qanun 535-VIIQD' : 'Sizin borcunuz neçədir?';
+  // Subtitle lines: [word, start s, end s], from the ElevenLabs word timings.
+  const W = TT ? [
+    [['Vergi',0,.32],['borcunuz',.44,.8],['var?',.88,1.32]],
+    [['Gecikmə',1.52,1.92],['faizi',2,2.4],['yanvardan',2.48,3.12]],
+    [['2',3.2,3.28],['dəfə',3.36,3.6],['azalır!',3.68,4.4]],
+    [['10 000',4.48,4.72],['manata',4.8,5.28]],
+    [['gündə',5.44,5.84],['5',5.92,6.08],['manat.',6.16,6.8]],
+    [['Bizə',6.88,7.04],['yazın.',7.08,7.68]] ]
+  : [
+    [['Vergi',0,.32],['borcunuz',.44,.8],['var?',.88,1.4]],
+    [['Yanvarın',1.6,2],['1-dən',2.08,2.48]],
+    [['gecikmə',2.56,2.96],['faizi',3.04,3.44]],
+    [['2',3.6,3.76],['dəfə',3.84,4.04],['azalır!',4.08,4.72]],
+    [['10 000',4.88,5.2],['manat',5.28,5.52],['borca',5.6,6]],
+    [['gündə',6.16,6.56],['10',6.64,6.72],['yox,',6.88,7.36],['5',7.44,7.6],['manat.',7.68,8.32]],
+    [['Faiz',8.4,8.72],['ən',8.8,8.96],['çox',9.04,9.2],['1',9.28,9.36],['il',9.44,9.52],['hesablanır:',9.6,10.4]],
+    [['1825',10.48,11.68],['manat.',11.76,12.4]],
+    [['Amma',12.48,12.64],['borc',12.8,13.12],['silinmir.',13.2,14.16]],
+    [['Sualınız',16.2,16.64],['varsa,',16.76,17.28],['bizə',17.36,17.52],['yazın.',17.57,18.08]] ];
+  const clamp = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+  const ease = t => 1 - Math.pow(1-t, 3);
+
+  function sceneAlpha(f,[a,b]) {
+    if (f < a || f >= b) return 0;
+    const fin = a === 0 ? 1 : clamp((f-a)/5), fout = clamp((b-f)/4);
+    return b === TOTAL ? 1 : Math.min(fin, fout);
+  }
+  function rise(id, f, start, dur=8) {
+    const el = $(id), t = ease(clamp((f-start)/dur));
+    el.style.opacity = t; el.style.transform = `translateY(${(1-t)*50}px)`;
+  }
+  const from = (k, d) => S[k] ? S[k][0] + d : 0;
+
+  window.setFrame = function(f) {
+    for (const k in S) $(k).style.opacity = sceneAlpha(f, S[k]);
+    $('bar').style.width = (920 * f / (TOTAL-1)) + 'px';
+    $('bg1').style.left = (200 + 260*Math.sin(f/60)) + 'px'; $('bg1').style.top = (300 + 200*Math.cos(f/80)) + 'px';
+    $('bg2').style.left = (-100 + 200*Math.cos(f/70)) + 'px'; $('bg2').style.top = (1100 + 180*Math.sin(f/50)) + 'px';
+    $('s1n').style.transformOrigin = 'left center';
+    $('s1n').style.transform = `scale(${f < S.s1[1] ? 1 + 0.05*Math.abs(Math.sin(f/7)) : 1})`;
+    if (f < S.s1[1]) rise('s1l', f, 26); else $('s1l').style.opacity = 1;
+    rise('s2a', f, from('s2',1)); rise('s2b', f, from('s2',12)); rise('s2t', f, from('s2',TT ? 24 : 30)); rise('s2r', f, from('s2',TT ? 24 : 30));
+    rise('s3a', f, from('s3',2)); rise('s3b', f, from('s3',TT ? 42 : 76)); rise('s3r', f, from('s3',TT ? 10 : 88));
+    rise('s4a', f, from('s4',2)); rise('s4b', f, from('s4',62)); rise('s4r', f, from('s4',74));
+    rise('s5a', f, from('s5',2)); rise('s5b', f, from('s5',22));
+    // Pulse the active number so the long scenes keep moving.
+    const pulse = (id, k, d) => { const g = f - from(k, d); if (S[k] && g > 10) $(id).style.transform += ` scale(${1 + 0.02*Math.abs(Math.sin(g/12))})`; };
+    if (S.s3 && f < from('s3', TT ? 42 : 76)) pulse('s3a','s3',2); pulse('s3b','s3',TT ? 42 : 76);
+    if (S.s4 && f < from('s4',62)) pulse('s4a','s4',2); pulse('s4b','s4',62);
+    rise('s6t', f, from('s6',2)); rise('s6s', f, from('s6',14));
+    rise('s7q', f, from('s7',1)); rise('s7s', f, from('s7',8)); rise('s7c', f, from('s7',12)); rise('s7n', f, from('s7',16));
+    // Subtitles: a line stays until the next one starts; a word turns gold when spoken.
+    const s = f/30, i = W.findLastIndex(l => s >= l[0][1]);
+    const line = i < 0 || s > W[i].at(-1)[2] + .5 ? null : W[i];
+    $('cap').innerHTML = line ? '<div>' + line.map(w => `<span style="color:${s >= w[1] ? 'var(--gold)' : '#fff'}">${w[0]}</span>`).join(' ') + '</div>' : '';
+    let fl = 0; for (const k in S) { const c = S[k][0]; if (c && f >= c && f < c+4) fl = 0.35*(1-(f-c)/4); }
+    $('flash').style.opacity = fl;
+    const L = 10;
+    if (f > TOTAL-L) { const t = (f-(TOTAL-L))/L; $('s7').style.opacity = 1-t; $('s1').style.opacity = t; $('s1l').style.opacity = 0; }
+  };
+  window.TOTAL = TOTAL;
+  setFrame(0);
+</script>
+</body>
+</html>
