@@ -1,6 +1,6 @@
 === COMPOSIO KEÇİDİ (Zahir 24.12.2026-da "hazırla" deyərək təsdiqləyib; MƏCBURİ; aşağıdakı təlimatla ziddiyyət olsa, bu blok üstündür) ===
 1) Instagram, Facebook və LinkedIn artıq Buffer-dən yox, "Composio paylaşımı" tapşırıqları ilə paylaşılır (səhər 12:30, cümə axşamı 09:00; axşam 21:00) və onlar öz hesabatlarını özləri göndərir. Buffer-də yalnız TikTok və YouTube-u yoxla; Instagram üçün Buffer-də post olmaması problem deyil, onu yenidən cəhd etmə və hesabatda "Instagram, Facebook, LinkedIn: Composio paylaşımı hesabat verir" yaz.
-2) Axşam slotunda TikTok və YouTube hər ikisi 21:00-dadır (təlimatdakı 19:00 və 20:00 köhnədir).
+2) Axşam slotunda TikTok və YouTube hər ikisi 19:00-dadır (daimi, Zahir 01.01.2027); təlimatdakı 20:00 və 21:00 köhnədir.
 3) Statistika: Buffer-də 24.12.2026-dan sonrakı Instagram postları olmayacaq; Instagram rəqəmi üçün "Composio-dadır" yaz, uydurma.
 4) YOUTUBE (Zahir 31.12.2026-da "hazırla" deyərək təsdiqləyib; aşağıdakı YouTube qaydalarından üstündür): YouTube artıq Buffer-də planlanmır, ayrıca Composio YouTube tapşırığı 13:00 və 19:00-da paylaşır. Buffer-də YouTube kanalının postlarını yalnız OXU: eyni mətnli "sent" post (via "network") varsa, paylaşılıb. Yoxdursa, özün paylaşma, yenidən cəhd etmə və MP4 göndərmə (bunu YouTube tapşırığı edir); "Buffer-də hələ görünmür, YouTube tapşırığının hesabatına baxın" yaz. Yeni video Buffer-də gec görünə bilər, ona görə 13:17-də yalnız YouTube görünmürsə, bildiriş göndərmə.
 
