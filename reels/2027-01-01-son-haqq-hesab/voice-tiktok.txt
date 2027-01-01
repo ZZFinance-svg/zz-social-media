@@ -1,0 +1,1 @@
+İşçiniz çıxır? 3 ödəniş, 1 gün. Maaş gününü gözləməyin: sonuncu iş günü verin! Sualınız varsa, yazın.
