@@ -22,7 +22,7 @@ hər videonun sonunda növbəti hissə elan olunsun.
 | 4 | Elektron əmtəə-nəqliyyat qaiməsi olmayan yükə 2% sanksiya | paylaşıldı (2026-12-29) |
 | 5 | Beynəlxalq yükdaşımaya 50% vergi güzəşti (3 il) | paylaşıldı (2026-12-30) |
 | 6 | Vergi borcuna gecikmə faizi gündəlik 0,1% → 0,05% | paylaşıldı (2026-12-31) |
-| 7 | Kiçik sahibkara 5 il 25% gəlir/mənfəət vergisi güzəşti (şərtlərlə) | gözləyir (rəsmi dərc olunub: 535-VIIQD, 29.12.2026) |
+| 7 | Kiçik sahibkara 5 il 25% gəlir/mənfəət vergisi güzəşti (şərtlərlə) | paylaşıldı (2027-01-01) |
 | 8 | Sadələşdirilmiş vergi: gözəllik salonları, kuryer 15 AZN, taksi | gözləyir (rəsmi dərc olunub: 535-VIIQD; faizləri qanun mətnindən yoxla) |
 
 ### 1. Əmək haqqından gəlir vergisi 3% → 5%
