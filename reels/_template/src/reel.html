@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <!-- Z And Z Finance short reel template (retention-first).
      Frame-driven: render.js calls window.setFrame(n) for n = 0..TOTAL-1.
-     reel.html#ig -> 18 s (540 frames), reel.html#tt -> 12 s (360 frames).
+     reel.html#ig -> 18 s (540 frames), reel.html#tt -> 12 s (360 frames),
+     reel.html#fb -> 50 s (1500 frames, Facebook only; add extra scenes for it, do not just stretch these four).
      The timeline is written in IG frames and scaled for TikTok.
      Rules (see README "Retention rules"):
        - frame 0 already shows the hook (no fade-in from an empty screen): big number / fine / date;
@@ -69,7 +70,7 @@
 
 <script>
   const IG = 540;
-  const TOTAL = location.hash === '#tt' ? 360 : 540;
+  const TOTAL = { '#tt': 360, '#fb': 1500 }[location.hash] || IG;
   const K = IG / TOTAL;
   // Scene ranges in IG frames: hook 0-3 s, fact 3-9 s, takeaway 9-13 s, question 13-18 s.
   const S = { s1:[0,90], s2:[90,270], s3:[270,390], s4:[390,540] };

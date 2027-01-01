@@ -1,6 +1,6 @@
 // Renders reel.html frame by frame with Playwright and encodes an MP4 with ffmpeg.
-// Usage: node render.js <out.mp4> [--tt] [--stills]
-// --tt renders the short TikTok cut (reel.html#tt); default is the Instagram cut (reel.html#ig).
+// Usage: node render.js <out.mp4> [--tt|--fb] [--stills]
+// --tt renders the short TikTok cut (reel.html#tt); --fb the long Facebook cut (reel.html#fb); default is the Instagram cut (reel.html#ig).
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const path = require('path');
@@ -10,7 +10,7 @@ const path = require('path');
   const stills = process.argv.includes('--stills');
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
-  const hash = process.argv.includes('--tt') ? '#tt' : '#ig';
+  const hash = process.argv.includes('--tt') ? '#tt' : process.argv.includes('--fb') ? '#fb' : '#ig';
   await page.goto('file://' + path.join(__dirname, 'reel.html') + hash);
   await page.evaluate(() => document.fonts.ready);
   const total = await page.evaluate(() => window.TOTAL);

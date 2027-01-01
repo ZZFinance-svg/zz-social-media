@@ -27,6 +27,7 @@ tools/music/
   (the Pixabay license forbids redistributing music on its own). If the download fails it falls back to synthesized music
   (`--synth` forces it). `--info --seed N` prints the choice; note it in caption.md.
 - Instagram version 15–20 s, TikTok 10–15 s (template: `reels/_template/src`, 18 s / 12 s)
+- Facebook version 45–60 s (`render.js --fb`, 50 s), with extra scenes; `facebook_video_path` in the publish manifest
 - Brand colors: dark blue `#113057`, gold `#EEAD2C`
 - Contact block: +994 55 260 06 88, @z_z_finance
 
