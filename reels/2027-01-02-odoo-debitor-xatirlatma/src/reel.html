@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<!-- 2027-01-02 morning reel (Odoo): overdue customer invoices and automatic payment reminders (Odoo 20.0 docs, follow_up.html).
+     reel.html#ig = 18 s, #tt = 9 s, #fb = 46.5 s. Scenes and subtitles follow the voiceover word timings.
+     Real Pixabay video background (even date): transparent page, render.js composites it over the video.
+     Scene ranges and element start times (data-ig / data-tt / data-fb) are in voice seconds. Customer names and days are samples. -->
+<style>
+  :root { --blue:#113057; --gold:#EEAD2C; --white:#ffffff; --soft:#c9d4e3; --red:#ff7d72; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:transparent;
+    font-family:'Montserrat', 'Inter', sans-serif; color:var(--white); }
+  .scene { position:absolute; inset:0; padding:230px 80px 500px; display:flex; flex-direction:column;
+    justify-content:center; opacity:0; }
+  .brand { position:absolute; top:120px; left:80px; right:80px; display:flex; justify-content:space-between;
+    font-weight:700; font-size:34px; letter-spacing:2px; color:var(--gold); z-index:2; }
+  .brand span:last-child { color:var(--soft); font-weight:500; letter-spacing:0; }
+  .bar { position:absolute; left:80px; height:8px; background:var(--gold); border-radius:4px; top:180px; z-index:2; }
+  .flash { position:absolute; inset:0; background:var(--gold); opacity:0; pointer-events:none; }
+  .kicker { font-size:50px; font-weight:800; color:var(--blue); background:var(--gold); align-self:flex-start;
+    padding:14px 28px; border-radius:16px; margin-bottom:46px; }
+  .huge { font-size:206px; white-space:nowrap; font-weight:900; line-height:1.1; color:var(--gold); align-self:flex-start; transform-origin:left center; }
+  h1 { font-size:108px; line-height:1.1; font-weight:900; }
+  h2 { font-size:80px; line-height:1.16; font-weight:800; }
+  .gold { color:var(--gold); } .red { color:var(--red); }
+  .sub { font-size:56px; line-height:1.3; font-weight:700; color:var(--soft); margin-top:34px; }
+  .src { font-size:36px; font-weight:600; color:var(--soft); margin-top:30px; }
+  .loop { font-size:52px; white-space:nowrap; font-weight:800; color:var(--blue); background:var(--white); align-self:flex-start;
+    padding:16px 30px; border-radius:18px; margin-top:50px; }
+  .q { font-size:56px; line-height:1.28; font-weight:800; background:rgba(17,48,87,.75);
+    border:4px solid var(--gold); border-radius:28px; padding:32px 38px; }
+  .row { display:flex; justify-content:space-between; align-items:center; white-space:nowrap; font-size:58px; font-weight:700;
+    background:rgba(255,255,255,.12); border-radius:24px; padding:32px 36px; margin-top:26px; }
+  .row b { font-size:64px; font-weight:900; }
+  .row.on { background:var(--gold); color:var(--blue); }
+  .track { height:44px; border-radius:22px; background:var(--gold); margin-top:12px; transform-origin:left center; }
+  .lbl { font-size:50px; font-weight:800; margin-top:34px; }
+  .send { font-size:50px; font-weight:800; color:var(--gold); margin-top:30px; }
+  .contact { margin-top:20px; font-size:48px; font-weight:700; line-height:1.45; }
+  .contact small { font-size:40px; color:var(--soft); }
+  .logo-card { align-self:flex-start; background:#fff; border-radius:28px; padding:6px 30px; margin-bottom:40px; overflow:hidden; }
+  .logo-card img { display:block; height:150px; margin:-20px 0; }
+  .lockup { display:flex; align-items:center; gap:28px; margin-bottom:30px; }
+  .lockup .zz { height:150px; width:150px; border-radius:36px; }
+  .lockup .x { font-size:76px; font-weight:300; color:var(--gold); }
+  .lockup .lk { background:#fff; border-radius:36px; height:150px; padding:0 24px; display:flex; align-items:center; overflow:hidden; }
+  .lockup .lk img { height:210px; }
+  .lockup p { font-size:38px; font-weight:800; line-height:1.2; }
+  .big .zz, .big .lk { height:230px; } .big .zz { width:230px; } .big .lk img { height:320px; }
+  .cap { position:absolute; left:40px; right:40px; top:1480px; height:120px; display:flex; align-items:center;
+    justify-content:center; font-size:52px; font-weight:800; white-space:nowrap; z-index:3; }
+  .cap div { background:rgba(5,16,32,.82); border-radius:20px; padding:16px 30px; }
+</style>
+</head>
+<body>
+  <div class="brand"><span>Z AND Z FINANCE</span><span>@z_z_finance</span></div>
+  <div class="bar" id="bar"></div>
+
+  <!-- Hook, visible on frame 0 + open loop -->
+  <div class="scene" id="hook">
+    <div class="huge" id="num">3 AYDIR</div>
+    <h1>sizə borcludur.</h1>
+    <h1 class="gold" style="font-size:150px;margin-top:20px">Kimdir?</h1>
+    <div class="loop" id="loop" data-ig="1.2" data-tt="1.2" data-fb="1.2">Ona kim yazır? Cavab sonda 👀</div>
+  </div>
+
+  <!-- FB only: the open question -->
+  <div class="scene" id="ask">
+    <h2 data-fb="2.8">Bəs borcunu ona</h2>
+    <h1 data-fb="3.7" class="gold" style="font-size:124px;margin-top:20px">kim xatırladır?</h1>
+    <div class="loop" data-fb="5">Cavab sondadır 👀</div>
+  </div>
+
+  <!-- FB only: who it is about -->
+  <div class="scene" id="who">
+    <div class="kicker">KİMƏ AİDDİR?</div>
+    <h2 data-fb="6.8">Nisyə satan <span class="gold">hər sahibkara</span></h2>
+    <div class="row" data-fb="9.6"><span>Mal verilib</span><b>✅</b></div>
+    <div class="row" data-fb="10.7"><span>Qaimə yazılıb</span><b>✅</b></div>
+    <div class="row" data-fb="11.8"><span>Pul gəlməyib</span><b class="red">❌</b></div>
+  </div>
+
+  <!-- Overdue invoices -->
+  <div class="scene" id="list">
+    <div class="logo-card"><img src="../../../assets/odoo/odoo_logo.svg" alt="Odoo"></div>
+    <h2 data-ig="2.9" data-fb="13.3">Vaxtı keçmiş<br><span class="gold" style="white-space:nowrap">hesab-fakturalar</span></h2>
+    <div class="row" data-ig="3.5" data-fb="14.5"><span>Müştəri A</span><b class="red">92 gün</b></div>
+    <div class="row" data-ig="4" data-fb="15.2"><span>Müştəri B</span><b class="red">41 gün</b></div>
+    <div class="row" data-ig="4.6" data-fb="15.9"><span>Müştəri C</span><b class="red">8 gün</b></div>
+    <p class="src" data-ig="4.9" data-fb="16.3">Nümunə siyahı. Mənbə: odoo.com</p>
+  </div>
+
+  <!-- FB only: Aged Receivable -->
+  <div class="scene" id="aged">
+    <div class="kicker">DEBİTOR HESABATI</div>
+    <h2 data-fb="17.2">Ödəniş gözləyən satışlar <span class="gold">aylar üzrə</span></h2>
+    <div data-fb="18.4"><div class="lbl">Dekabr</div><div class="track" style="width:900px"></div></div>
+    <div data-fb="19.3"><div class="lbl">Noyabr</div><div class="track" style="width:560px"></div></div>
+    <div data-fb="20.1"><div class="lbl">Oktyabr</div><div class="track" style="width:300px;background:var(--red)"></div></div>
+    <p class="src" data-fb="20.4">Nümunə qrafik. Mənbə: odoo.com (Aged Receivable)</p>
+  </div>
+
+  <!-- FB only: customer statement -->
+  <div class="scene" id="stmt">
+    <div class="kicker">ÜZLƏŞMƏ ÜÇÜN</div>
+    <h1 data-fb="21.5">Hesab <span class="gold">çıxarışı</span></h1>
+    <div class="row on" data-fb="23.1"><span>📄 PDF</span><b>faylı</b></div>
+    <div class="row on" data-fb="24"><span>📊 Excel (XLSX)</span><b>faylı</b></div>
+    <p class="src" data-fb="24.6">Mənbə: odoo.com (Customer Statement)</p>
+  </div>
+
+  <!-- FB only: reconcile first -->
+  <div class="scene" id="warn">
+    <div class="kicker" style="background:var(--red)">DİQQƏT!</div>
+    <h2 data-fb="26.9">Əvvəlcə <span class="gold">bank ödənişlərini</span> üzləşdirin</h2>
+    <h2 data-fb="29.3" style="margin-top:50px">Yoxsa xatırlatma</h2>
+    <h2 data-fb="30" class="red">pulu ödəmiş müştəriyə</h2>
+    <h2 data-fb="31.5">də gedə bilər</h2>
+  </div>
+
+  <!-- IG / FB: question; TT: payment is late -->
+  <div class="scene" id="who2">
+    <h2 data-ig="5.9" data-fb="32.45">Borclu müştəriyə</h2>
+    <h1 data-ig="7" data-fb="33.3" class="gold" style="font-size:170px;margin-top:20px">KİM</h1>
+    <h1 data-ig="7.3" data-fb="33.6">yazır?</h1>
+  </div>
+  <div class="scene" id="late">
+    <h1 data-tt="2.78">Ödəniş <span class="red">gecikir?</span></h1>
+    <h2 data-tt="3.9" style="margin-top:40px">Müştəriyə kim yazır?</h2>
+  </div>
+
+  <!-- Answer -->
+  <div class="scene" id="ans">
+    <div class="kicker">CAVAB</div>
+    <h1 style="font-size:170px" class="gold" data-ig="8.25" data-tt="4.68" data-fb="34.55">Odoo özü</h1>
+    <div class="row on" data-ig="9.5" data-tt="5.4" data-fb="35.4"><span>✉️ Avtomatik xatırlatma</span></div>
+    <p class="sub" data-ig="10.9" data-tt="6.1" data-fb="35.9">Günü siz seçirsiniz</p>
+    <p class="src" data-ig="11.3" data-tt="6.5" data-fb="36.2">Mənbə: odoo.com, Odoo 20 sənədləri</p>
+  </div>
+
+  <!-- Before / after the due date -->
+  <div class="scene" id="days">
+    <div class="kicker">NÜMUNƏ</div>
+    <div class="row" data-ig="12.5" data-fb="37.7"><span>Son tarixdən əvvəl</span><b class="gold">3 gün</b></div>
+    <div class="row on" data-ig="13.2" data-fb="38.5"><span>⏰ Son ödəniş tarixi</span></div>
+    <div class="row" data-ig="14.05" data-fb="38.95"><span>Son tarixdən sonra</span><b class="red">7 gün</b></div>
+  </div>
+
+  <!-- FB only: partner -->
+  <div class="scene" id="part">
+    <div class="lockup big" data-fb="40.25"><img class="zz" src="../../../assets/zz/zz_tile.png" alt="Z And Z Finance"><span class="x">×</span><div class="lk"><img src="../../../assets/odoo/odoo_logo.svg" alt="Odoo"></div></div>
+    <h1 data-fb="40.7">Rəsmi Odoo <span class="gold">partnyoru</span></h1>
+  </div>
+
+  <!-- Choice question + share + contact -->
+  <div class="scene" id="cta">
+    <div class="lockup" data-ig="15" data-tt="7.64" data-fb="42.4"><img class="zz" src="../../../assets/zz/zz_tile.png" alt="Z And Z Finance"><span class="x">×</span><div class="lk"><img src="../../../assets/odoo/odoo_logo.svg" alt="Odoo"></div><p>Rəsmi Odoo<br>partnyoru</p></div>
+    <div class="q" data-ig="15.1" data-tt="7.7" data-fb="42.6">Borcluya kim yazır?<br>1) Özüm &nbsp; 2) Proqram<br><span class="gold">1 yoxsa 2? Şərhdə yazın 👇</span></div>
+    <div class="send" data-ig="15.6" data-tt="8" data-fb="43.4">📤 Sahibkar dostunuza göndərin</div>
+    <div class="contact" data-ig="15.9" data-tt="8.2" data-fb="43.8">📞 WhatsApp: +994 55 260 06 88<br>📲 @z_z_finance &nbsp;<small>🔗 Odoo linki profildə</small></div>
+  </div>
+  <div class="cap" id="cap"></div>
+  <div class="flash" id="flash"></div>
+
+<script>
+  const M = { '#tt':'tt', '#fb':'fb' }[location.hash] || 'ig';
+  const TOTAL = { ig:540, tt:270, fb:1395 }[M];
+  const SPEED = M === 'tt' ? 1.08 : 1;   // the TikTok voice is sped up with ffmpeg atempo=1.08
+  const CUTS = {
+    ig: [['hook',0],['list',2.8],['who2',5.86],['ans',8.2],['days',12.4],['cta',14.97]],
+    tt: [['hook',0],['late',2.74],['ans',4.62],['cta',7.62]],
+    fb: [['hook',0],['ask',2.76],['who',6.7],['list',13.18],['aged',17.14],['stmt',21.45],['warn',26.12],['who2',32.42],['ans',34.5],['days',37.05],['part',40.2],['cta',42.34]],
+  }[M].map(([k,t]) => [k, Math.round(t / SPEED * 30)]);
+  // [word, start s, end s] from the ElevenLabs word timings.
+  const W = {
+    tt: [['3',0,.2],['aydır',.24,.56],['sizə',.6,.8],['borcludur.',.88,1.76],['Kimdir?',1.88,2.72],['Ödəniş',2.76,3.12],['gecikəndə',3.2,3.84],['müştəriyə',3.92,4.56],['Odoo',4.68,4.96],['özü',5.04,5.36],['avtomatik',5.44,5.92],['xatırlatma',6,6.56],['göndərir!',6.6,7.6],['Sualınız',7.64,8.08],['varsa,',8.2,8.72],['yazın.',8.76,9.36]],
+    ig: [['3',0,.24],['aydır',.32,.56],['sizə',.6,.88],['borcludur.',1,1.84],['Kimdir?',1.96,2.72],['Odoo',2.84,3.04],['vaxtı',3.12,3.44],['keçmiş',3.52,3.92],['hesab-fakturaları',4,4.88],['göstərir.',4.92,5.84],['Bəs',5.88,6.16],['borclu',6.32,6.64],['müştəriyə',6.72,7.2],['kim',7.28,7.36],['yazır?',7.44,8.16],['Odoo',8.28,8.48],['özü!',8.56,9.36],['Seçdiyiniz',9.44,9.92],['gün',10,10.24],['avtomatik',10.32,10.8],['xatırlatma',10.84,11.44],['göndərir.',11.48,12.32],['Son',12.44,12.56],['tarixdən',12.68,13.12],['əvvəl',13.2,13.56],['də,',13.6,14],['sonra',14.12,14.32],['da.',14.4,14.96],['Sualınız',15,15.44],['varsa,',15.56,16.08],['bizə',16.16,16.32],['yazın.',16.36,16.96]],
+    fb: [['3',0,.2],['aydır',.24,.56],['sizə',.6,.8],['borcludur.',.88,1.84],['Kimdir?',1.96,2.72],['Bəs',2.8,2.96],['borcunu',3.04,3.44],['ona',3.56,3.68],['kim',3.76,3.84],['xatırladır?',3.92,4.96],['Cavab',5,5.44],['sondadır.',5.68,6.64],['Bu,',6.76,7.04],['nisyə',7.12,7.44],['satan',7.52,7.84],['hər',7.92,8.08],['sahibkara',8.16,8.72],['aiddir:',8.76,9.6],['mal',9.68,9.84],['verilib,',9.92,10.64],['qaimə',10.75,11.04],['yazılıb,',11.09,11.68],['amma',11.8,11.92],['pul',12,12.16],['gəlməyib.',12.2,13.12],['Odoo-da',13.24,13.6],['vaxtı',13.68,14],['keçmiş',14.08,14.4],['hesab-fakturalar',14.52,15.44],['bir',15.6,15.76],['filtrlə',15.84,16.32],['görünür.',16.37,17.12],['Debitor',17.16,17.52],['hesabatı',17.6,18.24],['ödəniş',18.4,18.72],['gözləyən',18.8,19.24],['satışları',19.28,19.92],['aylar',20,20.24],['üzrə',20.32,20.52],['göstərir.',20.56,21.44],['Müştərinin',21.47,22],['hesab',22.08,22.32],['çıxarışını',22.4,22.96],['PDF',23.12,23.68],['və',23.76,23.84],['ya',23.92,24],['Excel',24.08,24.4],['faylı',24.48,24.72],['kimi',24.8,24.96],['götürürsünüz.',25,26.08],['Diqqət!',26.16,26.88],['Əvvəlcə',26.96,27.36],['bank',27.44,27.68],['ödənişlərini',27.72,28.32],['üzləşdirin,',28.36,29.2],['yoxsa',29.24,29.6],['pulu',29.76,29.92],['ödəmiş',30,30.32],['müştəriyə',30.4,30.84],['də',30.88,30.96],['xatırlatma',31,31.52],['gedə',31.6,31.76],['bilər.',31.84,32.4],['Bəs',32.44,32.64],['xatırlatmanı',32.68,33.36],['kim',33.44,33.6],['göndərir?',33.64,34.48],['Odoo',34.56,34.88],['özü!',34.96,35.68],['Günü',35.76,35.92],['siz',35.96,36.08],['seçirsiniz:',36.16,37.04],['məsələn,',37.07,37.68],['3',37.72,37.84],['gün',37.92,38],['əvvəl',38.08,38.48],['və',38.64,38.88],['7',38.96,39.2],['gün',39.28,39.44],['sonra.',39.56,40.16],['Biz',40.24,40.56],['rəsmi',40.6,41.04],['Odoo',41.12,41.28],['partnyoruyuq.',41.36,42.32],['Sualınız',42.36,42.8],['varsa,',42.88,43.44],['bizə',43.52,43.64],['yazın.',43.68,44.24]],
+  }[M];
+  // Subtitle lines: break after sentence ends and before a line gets longer than 26 characters.
+  const LINES = [[]];
+  for (const w of W) {
+    const l = LINES.at(-1), len = l.map(x => x[0]).join(' ').length;
+    if (l.length && (len + 1 + w[0].length > 26 || /[.?!:]$/.test(l.at(-1)[0]))) LINES.push([w]); else l.push(w);
+  }
+  const clamp = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+  const ease = t => 1 - Math.pow(1-t, 3);
+  const $ = id => document.getElementById(id);
+  const scenes = [...document.querySelectorAll('.scene')];
+  const items = [...document.querySelectorAll('[data-' + M + ']')].map(el => [el, el.dataset[M] / SPEED * 30]);
+
+  window.setFrame = function(f) {
+    for (const el of scenes) {
+      const i = CUTS.findIndex(c => c[0] === el.id);
+      const a = i < 0 ? 1e9 : CUTS[i][1], b = i + 1 < CUTS.length ? CUTS[i+1][1] : TOTAL;
+      el.style.opacity = f < a || f >= b ? 0 : Math.min(a ? clamp((f-a+1)/5) : 1, b === TOTAL ? 1 : clamp((b-f)/4));
+    }
+    for (const [el, s] of items) {
+      const t = ease(clamp((f - s) / 8));
+      el.style.opacity = t; el.style.transform = `translateY(${(1-t)*50}px)`;
+    }
+    $('bar').style.width = (920 * f / (TOTAL-1)) + 'px';
+    $('num').style.transform = `scale(${f < CUTS[1][1] ? 1 + 0.04*Math.abs(Math.sin(f/7)) : 1})`;
+    // Subtitles: a line stays until the next one starts; a word turns gold when spoken.
+    const s = f / 30 * SPEED, i = LINES.findLastIndex(l => s >= l[0][1]);
+    const line = i < 0 || s > W.at(-1)[2] + .2 ? null : LINES[i];
+    $('cap').innerHTML = line ? '<div>' + line.map(w => `<span style="color:${s >= w[1] ? 'var(--gold)' : '#fff'}">${w[0]}</span>`).join(' ') + '</div>' : '';
+    let fl = 0; for (const [,c] of CUTS) if (c && f >= c && f < c+4) fl = 0.35*(1-(f-c)/4);
+    $('flash').style.opacity = fl;
+    const L = 10; // fade back to the hook look (loop)
+    if (f > TOTAL-L) { const t = (f-(TOTAL-L))/L; $('cta').style.opacity = 1-t; $('hook').style.opacity = t; $('loop').style.opacity = 0; }
+  };
+  window.TOTAL = TOTAL;
+  setFrame(0);
+</script>
+</body>
+</html>
