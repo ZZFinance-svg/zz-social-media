@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<!-- 2027-01-02 evening reel: simplified tax for couriers, taxis and beauty salons, 2027 series part 8 (last), Law 535-VIIQD.
+     reel.html#ig = 15 s, #tt = 9 s, #fb = 51 s. Scene and element times (CUTS, data-ig / data-tt / data-fb) are in raw voice seconds;
+     at() maps them to video time (atempo speed-up, plus a pause before the closing sentence for the "end of series" scene).
+     Real Pixabay video background (even date): transparent page, render.js composites it over the video. -->
+<style>
+  :root { --blue:#113057; --gold:#EEAD2C; --white:#ffffff; --soft:#c9d4e3; --red:#ff7d72; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:transparent;
+    font-family:'Montserrat', 'Inter', sans-serif; color:var(--white); }
+  .scene { position:absolute; inset:0; padding:230px 80px 500px; display:flex; flex-direction:column;
+    justify-content:center; opacity:0; }
+  .brand { position:absolute; top:120px; left:80px; right:80px; display:flex; justify-content:space-between;
+    font-weight:700; font-size:34px; letter-spacing:2px; color:var(--gold); z-index:2; }
+  .brand span:last-child { color:var(--soft); font-weight:500; letter-spacing:0; }
+  .bar { position:absolute; left:80px; height:8px; background:var(--gold); border-radius:4px; top:180px; z-index:2; }
+  .flash { position:absolute; inset:0; background:var(--gold); opacity:0; pointer-events:none; }
+  .kicker { font-size:50px; font-weight:800; color:var(--blue); background:var(--gold); align-self:flex-start;
+    padding:14px 28px; border-radius:16px; margin-bottom:46px; }
+  .huge { font-size:206px; white-space:nowrap; font-weight:900; line-height:1.1; color:var(--gold); align-self:flex-start; transform-origin:left center; }
+  h1 { font-size:108px; line-height:1.1; font-weight:900; }
+  h2 { font-size:80px; line-height:1.16; font-weight:800; }
+  .gold { color:var(--gold); } .red { color:var(--red); }
+  .sub { font-size:56px; line-height:1.3; font-weight:700; color:var(--soft); margin-top:34px; }
+  .src { font-size:36px; font-weight:600; color:var(--soft); margin-top:30px; }
+  .loop { font-size:52px; white-space:nowrap; font-weight:800; color:var(--blue); background:var(--white); align-self:flex-start;
+    padding:16px 30px; border-radius:18px; margin-top:50px; }
+  .q { font-size:56px; line-height:1.28; font-weight:800; background:rgba(17,48,87,.75);
+    border:4px solid var(--gold); border-radius:28px; padding:32px 38px; }
+  .row { display:flex; justify-content:space-between; align-items:center; white-space:nowrap; font-size:58px; font-weight:700;
+    background:rgba(255,255,255,.12); border-radius:24px; padding:32px 36px; margin-top:26px; }
+  .row b { font-size:64px; font-weight:900; }
+  .row.on { background:var(--gold); color:var(--blue); }
+  .send { font-size:50px; font-weight:800; color:var(--gold); margin-top:30px; }
+  .contact { margin-top:20px; font-size:48px; font-weight:700; line-height:1.45; }
+  .contact small { font-size:40px; color:var(--soft); }
+  .cap { position:absolute; left:40px; right:40px; top:1480px; height:120px; display:flex; align-items:center;
+    justify-content:center; font-size:52px; font-weight:800; white-space:nowrap; z-index:3; }
+  .cap div { background:rgba(5,16,32,.82); border-radius:20px; padding:16px 30px; }
+</style>
+</head>
+<body>
+  <div class="brand"><span>Z AND Z FINANCE</span><span>@z_z_finance</span></div>
+  <div class="bar" id="bar"></div>
+
+  <!-- Hook, visible on frame 0 + open loop -->
+  <div class="scene" id="hook">
+    <div class="kicker" style="font-size:40px;white-space:nowrap">2027 dəyişiklikləri — 8-ci hissə</div>
+    <h1>Kuryersiniz?</h1>
+    <div class="huge" id="num" style="margin:20px 0">15 AZN</div>
+    <h1 style="font-size:92px">vergi, hər ay</h1>
+    <div class="loop" id="loop" data-ig="3.28" data-tt="1.3" data-fb="3.2">Bəs Bakıda? 👀</div>
+  </div>
+
+  <!-- FB only: who pays the fixed amount -->
+  <div class="scene" id="who">
+    <div class="kicker">🛵 KİMƏ AİDDİR?</div>
+    <h2 data-fb="5.7">Kuryer və sifariş <span class="gold">çatdırılması</span></h2>
+    <div class="row" data-fb="6.3"><span>Təkbaşına işləyir</span><b>✅</b></div>
+    <div class="row" data-fb="7.3"><span>İşçi cəlb edir</span><b>❌</b></div>
+    <div class="row" data-fb="9.6"><span>Avtomobillə yükdaşıma</span><b>❌</b></div>
+    <p class="src" data-fb="10.2">Maddə 220.10, Qanun 535-VIIQD</p>
+  </div>
+
+  <!-- Taxi -->
+  <div class="scene" id="taxi">
+    <div class="kicker">🚕 TAKSİ</div>
+    <h2 data-ig="4.6" data-fb="12.2">Sifariş operatoru ilə işləyirsiniz?</h2>
+    <div class="huge" data-ig="6.1" data-fb="16" style="font-size:280px">1%</div>
+    <h2 data-ig="6.4" data-fb="16.7">gəlirdən, operator tutur</h2>
+    <div class="row on" data-fb="17.7"><span>1 000 AZN gəlir</span><b>10 AZN</b></div>
+    <p class="src" data-ig="6.6" data-fb="17">Maddə 220.6-1, Qanun 535-VIIQD</p>
+  </div>
+
+  <!-- Salon: who can choose (FB) / who + rates (IG) -->
+  <div class="scene" id="salon">
+    <div class="kicker">💇 GÖZƏLLİK SALONU</div>
+    <h2 data-ig="7.5" data-fb="21.1">12 ayda dövriyyə <span class="gold" style="white-space:nowrap">200 000 AZN-dən</span> çoxdur?</h2>
+    <div class="row" data-ig="8.6"><span>Nağd ödəniş</span><b>8%</b></div>
+    <div class="row on" data-ig="9.9"><span>💳 POS-terminal</span><b>6%</b></div>
+    <div class="row on" data-fb="23.9"><span>📅 5 il müddətinə</span></div>
+    <h2 data-fb="24.9" style="margin-top:44px">Sadələşdirilmiş vergi seçə bilərsiniz</h2>
+    <p class="src" data-ig="10.1" data-fb="25.2">Maddə 218.1.2.3, 220.1-1, Qanun 535-VIIQD</p>
+  </div>
+
+  <!-- FB only: rates -->
+  <div class="scene" id="rates">
+    <div class="kicker">💇 SALONUN VERGİSİ</div>
+    <div class="row" data-fb="26.8" style="font-size:66px;padding:50px 40px"><span>Nağd</span><b style="font-size:130px">8%</b></div>
+    <div class="row on" data-fb="28.7" style="font-size:66px;padding:50px 40px"><span>💳 Kartla (POS)</span><b style="font-size:130px">6%</b></div>
+    <p class="src" data-fb="29.6">Maddə 220.1-1, Qanun 535-VIIQD</p>
+  </div>
+
+  <!-- FB only: worked example -->
+  <div class="scene" id="diff">
+    <div class="kicker">NÜMUNƏ</div>
+    <h2 data-fb="30.65">Ayda <span class="gold">30 000 AZN</span> dövriyyə</h2>
+    <div class="row" data-fb="31.3"><span>Hamısı nağd</span><b>2 400 AZN</b></div>
+    <div class="row" data-fb="31.8"><span>Hamısı kartla</span><b>1 800 AZN</b></div>
+    <div class="row on" data-fb="32.3"><span>Fərq</span><b>600 AZN</b></div>
+  </div>
+
+  <!-- FB only: POS condition -->
+  <div class="scene" id="warn">
+    <div class="kicker" style="background:var(--red)">⚠️ DİQQƏT!</div>
+    <h2 data-fb="34.6">6% üçün<br><span class="gold" style="white-space:nowrap">POS-terminal</span></h2>
+    <h2 data-fb="35.3" style="margin-top:20px">kassa aparatına</h2>
+    <h1 data-fb="36.1" class="gold" style="margin-top:20px">qoşulmalıdır</h1>
+    <p class="src" data-fb="36.3">Vergi Məcəlləsi, maddə 220.1-1</p>
+  </div>
+
+  <!-- FB only: back to the open question -->
+  <div class="scene" id="ask">
+    <h1 data-fb="37.35">Bəs <span class="gold">Bakıda</span></h1>
+    <h1 data-fb="38">kuryer nə qədər ödəyir?</h1>
+  </div>
+
+  <!-- Answer -->
+  <div class="scene" id="ans">
+    <div class="kicker">CAVAB</div>
+    <h1 data-ig="11.1" data-tt="3.4" data-fb="39.5">🛵 Bakıda</h1>
+    <div class="huge" data-ig="12" data-tt="5.3" data-fb="41.2" style="font-size:230px">30 AZN</div>
+    <div class="row on" data-ig="11.5" data-tt="4.2" data-fb="39.9"><span>15 AZN × əmsal 2</span></div>
+    <p class="src" data-ig="12.3" data-tt="5.6" data-fb="41.6">Maddə 220.10, 220.11; Qanun 535-VIIQD</p>
+  </div>
+
+  <!-- FB only: coefficients by city -->
+  <div class="scene" id="coef">
+    <div class="kicker">KURYER, AYLIQ VERGİ</div>
+    <div class="row on" data-fb="42.3"><span>Bakı</span><b>30 AZN</b></div>
+    <div class="row" data-fb="42.7" style="font-size:52px"><span>Gəncə, Sumqayıt</span><b style="font-size:58px">22,50 AZN</b></div>
+    <div class="row" data-fb="44"><span>Şirvan, Lənkəran</span><b>15 AZN</b></div>
+    <div class="row" data-fb="44.7"><span>Digər rayonlar</span><b>7,50 AZN</b></div>
+    <p class="src" data-fb="44.8">Vergi Məcəlləsi, maddə 220.11 (əmsallar)</p>
+  </div>
+
+  <!-- End of the series -->
+  <div class="scene" id="end">
+    <h1 class="gold">Seriyanın sonu</h1>
+    <h2 style="margin-top:40px;font-size:66px">Yeni dəyişikliklər qəbul olunduqca paylaşacağıq</h2>
+    <div class="loop">🔔 İzləməyi unutmayın</div>
+  </div>
+
+  <!-- Choice question + share + contact -->
+  <div class="scene" id="cta">
+    <div class="q">Siz hansısınız?<br>1) 🛵 Kuryer<br>2) 🚕 Taksi sürücüsü<br>3) 💇 Salon sahibi<br><span class="gold">1, 2, 3? Şərhdə yazın 👇</span></div>
+    <div class="send">📤 Sahibkar dostunuza göndərin</div>
+    <div class="contact">📞 WhatsApp: +994 55 260 06 88<br>📲 @z_z_finance</div>
+  </div>
+  <div class="cap" id="cap"></div>
+  <div class="flash" id="flash"></div>
+
+<script>
+  const M = { '#tt':'tt', '#fb':'fb' }[location.hash] || 'ig';
+  const TOTAL = { ig:448, tt:268, fb:1536 }[M];
+  const SPEED = { ig:1.12, tt:1.08, fb:1 }[M];     // ffmpeg atempo of the voice
+  const PAUSE = { ig:13.24, tt:6.5, fb:45.72 }[M];  // raw second where the pause is inserted
+  const GAP = { ig:1.2, tt:.9, fb:2.4 }[M];         // pause length, s
+  const at = r => r / SPEED + (r >= PAUSE ? GAP : 0);
+  const CUTS = {
+    ig: [['hook',0],['taxi',4.5],['salon',7.38],['ans',11.06],['end',13.2],['cta',13.24]],
+    tt: [['hook',0],['ans',3.38],['end',6.46],['cta',6.5]],
+    fb: [['hook',0],['who',5.56],['taxi',12.13],['salon',19.53],['rates',26.74],['diff',30.6],['warn',33.8],['ask',37.3],['ans',39.46],['coef',42.26],['end',45.7],['cta',45.72]],
+  }[M].map(([k,t]) => [k, Math.round(at(t) * 30)]);
+  // [word, start s, end s] from the ElevenLabs word timings (raw), mapped to video time.
+  const W = {
+    ig: [["Kuryersiniz?",0,1.12],["Ayda",1.2,1.6],["15",1.68,1.76],["manat",1.92,2.4],["vergi!",2.52,3.2],["Bəs",3.28,3.44],["Bakıda?",3.48,4.4],["Operatorla",4.68,5.04],["işləyən",5.12,5.44],["taksidən",5.52,6.08],["1",6.16,6.24],["faiz",6.32,6.56],["tutulur.",6.64,7.36],["İri",7.4,7.52],["gözəllik",7.6,8.08],["salonuna",8.2,8.64],["8",8.72,9.04],["faiz,",9.2,9.76],["kartla",9.88,10.24],["6.",10.44,11.04],["Bakıda",11.093,11.44],["kuryer",11.48,11.84],["30",12.08,12.32],["manat!",12.4,13.2],["Bizə",13.28,13.44],["yazın.",13.493,14.08]],
+    tt: [["Kuryersiniz?",0,1.2],["Ayda",1.32,1.68],["15",1.76,1.84],["manat",2,2.48],["vergi!",2.56,3.36],["Bakıda",3.4,3.76],["isə",3.84,4.16],["2",4.28,4.4],["dəfə",4.48,4.72],["çox:",4.76,5.28],["30",5.4,5.6],["manat.",5.68,6.48],["Sualınız",6.52,6.96],["varsa,",7.04,7.6],["bizə",7.68,7.84],["yazın.",7.88,8.48]],
+    fb: [["Kuryersiniz?",0,1.12],["Ayda",1.24,1.44],["15",1.6,1.76],["manat",1.84,2.32],["vergi!",2.4,3],["Bəs",3.2,3.36],["Bakıda?",3.4,3.92],["Cavab",4.32,4.64],["sondadır.",4.76,5.52],["Bu",5.6,5.68],["qayda",5.72,6.08],["təkbaşına,",6.24,7.12],["işçisiz",7.24,7.68],["çalışan",7.76,8.08],["kuryerə",8.16,8.56],["aiddir.",8.6,9.44],["Avtomobillə",9.52,10.16],["yükdaşıma",10.24,10.72],["bura",10.8,10.96],["daxil",11,11.36],["deyil.",11.44,12.08],["Taksi",12.187,12.4],["sürücüsüsünüz?",12.44,13.6],["Sifariş",13.64,14.04],["operatoru",14.08,14.64],["sizə",14.68,14.96],["ödədiyi",15,15.44],["gəlirdən",15.48,15.92],["1",16.08,16.24],["faiz",16.32,16.64],["vergi",16.76,16.96],["tutur.",17.04,17.68],["Min",17.76,17.84],["manatdan",17.92,18.4],["10",18.64,18.72],["manat.",18.8,19.52],["Gözəllik",19.56,19.92],["salonunuz",20,20.48],["var?",20.64,21.12],["İllik",21.16,21.44],["dövriyyəniz",21.52,22.16],["200",22.24,22.32],["min",22.4,22.64],["manatı",22.72,23.04],["keçibsə,",23.12,23.84],["5",23.92,24.08],["il",24.16,24.24],["sadələşdirilmiş",24.32,25.2],["vergi",25.32,25.52],["seçə",25.6,25.76],["bilərsiniz:",25.84,26.72],["nağd",26.8,27.04],["ödənişə",27.08,27.52],["8",27.56,27.84],["faiz,",27.92,28.56],["kartla",28.68,28.88],["ödənişə",28.96,29.52],["6",29.64,29.76],["faiz.",29.84,30.56],["30",30.64,30.88],["min",30.96,31.04],["manat",31.12,31.36],["dövriyyədə",31.44,31.92],["fərq",32,32.32],["600",32.4,32.64],["manatdır!",32.72,33.76],["Diqqət!",33.84,34.48],["POS-terminal",34.6,35.2],["kassa",35.28,35.52],["aparatına",35.6,36.08],["qoşulmalıdır.",36.107,37.28],["Bəs",37.333,37.48],["Bakıda",37.52,37.84],["kuryer",37.92,38.24],["nə",38.32,38.4],["qədər",38.44,38.64],["ödəyir?",38.68,39.44],["Əmsal",39.48,39.92],["2-dir:",40,40.72],["ayda",40.8,41.2],["30",41.32,41.52],["manat!",41.68,42.24],["Gəncə",42.28,42.6],["və",42.64,42.72],["Sumqayıtda",42.84,43.36],["isə",43.44,43.6],["22",43.84,44.08],["manat",44.16,44.64],["50",44.68,44.88],["qəpik.",44.96,45.68],["Sualınız",45.76,46.16],["varsa,",46.28,46.8],["bizə",46.88,47.04],["yazın.",47.08,47.68]],
+  }[M].map(([w,a,b]) => [w, at(a), a < PAUSE ? b / SPEED : at(b)]);
+  // Elements made for another version only are removed.
+  for (const el of document.querySelectorAll('[data-ig],[data-tt],[data-fb]')) if (!(M in el.dataset)) el.style.display = 'none';
+  // Subtitle lines: break after sentence ends and before a line gets longer than 26 characters.
+  const LINES = [[]];
+  for (const w of W) {
+    const l = LINES.at(-1), len = l.map(x => x[0]).join(' ').length;
+    if (l.length && (len + 1 + w[0].length > 26 || /[.?!:]$/.test(l.at(-1)[0]))) LINES.push([w]); else l.push(w);
+  }
+  const clamp = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+  const ease = t => 1 - Math.pow(1-t, 3);
+  const $ = id => document.getElementById(id);
+  const scenes = [...document.querySelectorAll('.scene')];
+  const items = [...document.querySelectorAll('[data-' + M + ']')].map(el => [el, at(+el.dataset[M]) * 30]);
+
+  window.setFrame = function(f) {
+    for (const el of scenes) {
+      const i = CUTS.findIndex(c => c[0] === el.id);
+      const a = i < 0 ? 1e9 : CUTS[i][1], b = i + 1 < CUTS.length ? CUTS[i+1][1] : TOTAL;
+      el.style.opacity = f < a || f >= b ? 0 : Math.min(a ? clamp((f-a+1)/5) : 1, b === TOTAL ? 1 : clamp((b-f)/4));
+    }
+    for (const [el, s] of items) {
+      const t = ease(clamp((f - s) / 8));
+      el.style.opacity = t; el.style.transform = `translateY(${(1-t)*50}px)`;
+    }
+    $('bar').style.width = (920 * f / (TOTAL-1)) + 'px';
+    $('num').style.transform = `scale(${f < CUTS[1][1] ? 1 + 0.04*Math.abs(Math.sin(f/7)) : 1})`;
+    // Subtitles: a line stays until the next one starts; a word turns gold when spoken.
+    const s = f / 30, i = LINES.findLastIndex(l => s >= l[0][1]);
+    const line = i < 0 || $('end').style.opacity > 0 || s > W.at(-1)[2] + .2 ? null : LINES[i];
+    $('cap').innerHTML = line ? '<div>' + line.map(w => `<span style="color:${s >= w[1] ? 'var(--gold)' : '#fff'}">${w[0]}</span>`).join(' ') + '</div>' : '';
+    let fl = 0; for (const [,c] of CUTS) if (c && f >= c && f < c+4) fl = 0.35*(1-(f-c)/4);
+    $('flash').style.opacity = fl;
+    const L = 10; // fade back to the hook look (loop)
+    if (f > TOTAL-L) { const t = (f-(TOTAL-L))/L; $('cta').style.opacity = 1-t; $('hook').style.opacity = t; $('loop').style.opacity = 0; }
+  };
+  window.TOTAL = TOTAL;
+  setFrame(0);
+</script>
+</body>
+</html>
